@@ -9,7 +9,8 @@ import java.util.List;
 import net.runelite.api.gameval.ItemID;
 
 /**
- * Supplies to bring when the task data lists none. Rule: always Food; Antivenom if the monster is venomous,
+ * Supplies to bring when the task data lists none. Rule: always Food (picked by {@link PrepModel} with
+ * {@link FoodItems#pick}, listed first); Antivenom if the monster is venomous,
  * otherwise Antipoison if it is poisonous; Prayer potions when the selected location has no known safespot and
  * the monster's max hit is 10 or more.
  */
@@ -33,11 +34,14 @@ final class Supplies
 	{
 	}
 
-	/** @param monster null when the task has no bundled monster data (then only Food is suggested) */
+	/**
+	 * Everything but the food, which is one chosen item rather than a list of variants.
+	 *
+	 * @param monster null when the task has no bundled monster data (then only Food is suggested)
+	 */
 	static List<ItemNeed> derive(Monster monster, boolean hasSafespot)
 	{
 		List<ItemNeed> out = new ArrayList<>();
-		out.add(need("Food", new ArrayList<>(FoodItems.ids())));
 		if (monster == null)
 		{
 			return out;

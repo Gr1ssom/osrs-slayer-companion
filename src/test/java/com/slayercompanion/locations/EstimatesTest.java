@@ -1,6 +1,7 @@
 package com.slayercompanion.locations;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
 
 import com.slayercompanion.data.Drop;
 import com.slayercompanion.data.Location;
@@ -29,6 +30,42 @@ public class EstimatesTest
 		l.setOverheadSeconds(0);
 		l.setKillSpeedFactor(2.0);
 		assertEquals(3600 / 20.0 * 2, Estimates.killsPerHour(5, m, l), 0.01);
+	}
+
+	@Test
+	public void fewSpawnsLowersXpPerHour()
+	{
+		Monster m = new Monster();
+		m.setHitpoints(100);
+		m.setSlayerXp(100);
+		Location plain = new Location();
+		plain.setOverheadSeconds(4);
+		plain.setKillSpeedFactor(1.0);
+		Location few = new Location();
+		few.setOverheadSeconds(4);
+		few.setKillSpeedFactor(1.0);
+		few.getTags().add(Location.FEW_SPAWNS_TAG);
+
+		double plainXp = Estimates.xpPerHour(Estimates.killsPerHour(5, m, plain), m);
+		double fewXp = Estimates.xpPerHour(Estimates.killsPerHour(5, m, few), m);
+		assertTrue(fewXp < plainXp);
+		assertEquals(plainXp * Estimates.FEW_SPAWNS_FACTOR, fewXp, 0.01);
+	}
+
+	@Test
+	public void fewSpawnsDropsTheMultiCannonBonusInsteadOfStacking()
+	{
+		Monster m = new Monster();
+		m.setHitpoints(100);
+		Location few = new Location();
+		few.setOverheadSeconds(0);
+		few.setKillSpeedFactor(1.4);
+		few.getTags().add(Location.FEW_SPAWNS_TAG);
+		assertEquals(3600 / 20.0 * Estimates.FEW_SPAWNS_FACTOR, Estimates.killsPerHour(5, m, few), 0.01);
+
+		// A slow spot (factor below 1) keeps its own slowdown on top.
+		few.setKillSpeedFactor(0.8);
+		assertEquals(3600 / 20.0 * 0.8 * Estimates.FEW_SPAWNS_FACTOR, Estimates.killsPerHour(5, m, few), 0.01);
 	}
 
 	@Test

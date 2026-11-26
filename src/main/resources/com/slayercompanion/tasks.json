@@ -45,7 +45,8 @@
   "locationIds": [
    "aberrant-spectres--slayer-tower-first-floor",
    "aberrant-spectres--stronghold-slayer-cave",
-   "aberrant-spectres--catacombs-of-kourend"
+   "aberrant-spectres--catacombs-of-kourend",
+   "aberrant-spectres--deepfin-mine"
   ]
  },
  {
@@ -54,7 +55,11 @@
   "monsterIds": [
    415,
    7241,
-   11239
+   11239,
+   5886,
+   5889,
+   5891,
+   5908
   ],
   "masters": [
    "Chaeldar"
@@ -65,7 +70,8 @@
    "abyssal-demons--slayer-tower-second-floor",
    "abyssal-demons--slayer-tower-basement",
    "abyssal-demons--catacombs-of-kourend",
-   "abyssal-demons--wilderness-slayer-cave"
+   "abyssal-demons--wilderness-slayer-cave",
+   "abyssal-demons--abyssal-nexus-abyssal-sire"
   ]
  },
  {
@@ -86,7 +92,11 @@
    3180,
    3181,
    3182,
-   3183
+   3183,
+   3162,
+   3163,
+   3164,
+   3165
   ],
   "masters": [
    "Chaeldar"
@@ -94,7 +104,9 @@
   "requiredItems": [],
   "recommendedSupplies": [],
   "locationIds": [
-   "aviansie--god-wars-dungeon"
+   "aviansie--god-wars-dungeon",
+   "aviansie--god-wars-dungeon-kree-arra",
+   "aviansie--wilderness-god-wars-dungeon"
   ]
  },
  {
@@ -124,7 +136,8 @@
   "recommendedSupplies": [],
   "locationIds": [
    "basilisks--fremennik-slayer-dungeon",
-   "basilisks--jormungand-s-prison"
+   "basilisks--jormungand-s-prison",
+   "basilisks--jormungand-s-prison-basilisk-knights"
   ]
  },
  {
@@ -134,7 +147,11 @@
    240,
    7243,
    7242,
-   7874
+   7874,
+   3132,
+   7286,
+   7144,
+   7147
   ],
   "masters": [
    "Chaeldar"
@@ -146,7 +163,12 @@
    "black-demons--chasm-of-fire",
    "black-demons--catacombs-of-kourend",
    "black-demons--wilderness-slayer-cave",
-   "black-demons--brimhaven-dungeon"
+   "black-demons--brimhaven-dungeon",
+   "black-demons--charred-dungeon",
+   "black-demons--god-wars-dungeon-balfrug-kreeyath",
+   "black-demons--catacombs-of-kourend-skotizo",
+   "black-demons--crash-site-cavern-demonic-gorillas",
+   "black-demons--edgeville-dungeon-wilderness"
   ]
  },
  {
@@ -165,7 +187,12 @@
   "locationIds": [
    "bloodveld--slayer-tower-first-floor",
    "bloodveld--slayer-tower-basement",
-   "bloodveld--stronghold-slayer-cave"
+   "bloodveld--stronghold-slayer-cave",
+   "bloodveld--catacombs-of-kourend-mutated-bloodveld",
+   "bloodveld--meiyerditch-laboratories",
+   "bloodveld--buccaneers-laboratory",
+   "bloodveld--iorwerth-dungeon",
+   "bloodveld--wilderness-god-wars-dungeon"
   ]
  },
  {
@@ -182,7 +209,11 @@
    5880,
    5881,
    5882,
-   7273
+   7273,
+   14103,
+   14104,
+   13795,
+   8059
   ],
   "masters": [
    "Chaeldar"
@@ -202,7 +233,13 @@
   "locationIds": [
    "blue-dragons--taverley-dungeon",
    "blue-dragons--taverley-dungeon-upper-level-task-only",
-   "blue-dragons--catacombs-of-kourend"
+   "blue-dragons--catacombs-of-kourend",
+   "blue-dragons--ruins-of-tapoyauik",
+   "blue-dragons--isle-of-souls-dungeon",
+   "blue-dragons--myths-guild-dungeon",
+   "blue-dragons--ogre-enclave",
+   "blue-dragons--dragon-nest",
+   "blue-dragons--ungael-vorkath"
   ]
  },
  {
@@ -258,7 +295,9 @@
   "name": "Cave kraken",
   "monsterIds": [
    492,
-   493
+   493,
+   494,
+   496
   ],
   "masters": [
    "Chaeldar"
@@ -266,7 +305,8 @@
   "requiredItems": [],
   "recommendedSupplies": [],
   "locationIds": [
-   "cave-kraken--kraken-cove"
+   "cave-kraken--kraken-cove",
+   "cave-kraken--kraken-cove-kraken"
   ]
  },
  {
@@ -282,7 +322,9 @@
    13790,
    8297,
    8298,
-   8299
+   8299,
+   7266,
+   7267
   ],
   "masters": [
    "Chaeldar"
@@ -292,7 +334,9 @@
   "locationIds": [
    "crabs--rock-crabs-north-of-rellekka",
    "crabs--sand-crabs-hosidius-southern-coast",
-   "crabs--ammonite-crabs-mushroom-forest"
+   "crabs--ammonite-crabs-mushroom-forest",
+   "crabs--swamp-crabs-haunted-woods",
+   "crabs--king-sand-crabs-catacombs-of-kourend"
   ]
  },
  {
@@ -321,8 +365,12 @@
    973,
    7259,
    7260,
-   2264,
-   3184
+   3184,
+   2259,
+   3185,
+   2265,
+   2266,
+   2267
   ],
   "masters": [
    "Chaeldar"
@@ -332,7 +380,9 @@
   "locationIds": [
    "dagannoth--lighthouse-dungeon",
    "dagannoth--jormungand-s-prison",
-   "dagannoth--catacombs-of-kourend"
+   "dagannoth--catacombs-of-kourend",
+   "dagannoth--waterbirth-island-dungeon-entrance-hall",
+   "dagannoth--waterbirth-island-dungeon-dagannoth-kings"
   ]
  },
  {
@@ -397,7 +447,14 @@
    9502,
    3428,
    8760,
-   7029
+   7029,
+   9182,
+   9183,
+   9184,
+   9185,
+   9186,
+   9187,
+   9188
   ],
   "masters": [
    "Chaeldar"
@@ -406,7 +463,9 @@
   "recommendedSupplies": [],
   "locationIds": [
    "elves--lletya",
-   "elves--iorwerth-dungeon"
+   "elves--iorwerth-dungeon",
+   "elves--prifddinas-gate-and-market-guards",
+   "elves--iorwerth-camp"
   ]
  },
  {
@@ -437,7 +496,8 @@
   "monsterIds": [
    2075,
    7252,
-   7251
+   7251,
+   12596
   ],
   "masters": [
    "Chaeldar"
@@ -448,7 +508,13 @@
    "fire-giants--waterfall-dungeon",
    "fire-giants--stronghold-slayer-cave",
    "fire-giants--catacombs-of-kourend",
-   "fire-giants--karuulm-slayer-dungeon"
+   "fire-giants--karuulm-slayer-dungeon",
+   "fire-giants--brimhaven-dungeon",
+   "fire-giants--giants-den",
+   "fire-giants--isle-of-souls-dungeon",
+   "fire-giants--charred-dungeon",
+   "fire-giants--asgarnian-ice-dungeon-branda-the-fire-queen",
+   "fire-giants--deep-wilderness-dungeon"
   ]
  },
  {
@@ -477,7 +543,8 @@
    }
   ],
   "locationIds": [
-   "fossil-island-wyverns--wyvern-cave-task-only"
+   "fossil-island-wyverns--wyvern-cave-task-only",
+   "fossil-island-wyverns--wyvern-cave"
   ]
  },
  {
@@ -485,7 +552,10 @@
   "name": "Gargoyles",
   "monsterIds": [
    412,
-   1543
+   1543,
+   7851,
+   7887,
+   7852
   ],
   "masters": [
    "Chaeldar"
@@ -502,7 +572,8 @@
   "recommendedSupplies": [],
   "locationIds": [
    "gargoyles--slayer-tower-top-floor",
-   "gargoyles--slayer-tower-basement"
+   "gargoyles--slayer-tower-basement",
+   "gargoyles--slayer-tower-roof-grotesque-guardians"
   ]
  },
  {
@@ -513,7 +584,14 @@
    7245,
    7244,
    7871,
-   7246
+   7246,
+   13599,
+   13600,
+   13601,
+   13602,
+   3129,
+   3130,
+   7286
   ],
   "masters": [
    "Chaeldar"
@@ -525,7 +603,14 @@
    "greater-demons--chasm-of-fire",
    "greater-demons--catacombs-of-kourend",
    "greater-demons--wilderness-slayer-cave",
-   "greater-demons--karuulm-slayer-dungeon"
+   "greater-demons--karuulm-slayer-dungeon",
+   "greater-demons--isle-of-souls-dungeon",
+   "greater-demons--ogre-enclave",
+   "greater-demons--ancient-guthixian-temple-tormented-demons",
+   "greater-demons--god-wars-dungeon-k-ril-tsutsaroth",
+   "greater-demons--catacombs-of-kourend-skotizo",
+   "greater-demons--lava-maze-dungeon",
+   "greater-demons--demonic-ruins"
   ]
  },
  {
@@ -543,7 +628,8 @@
   "recommendedSupplies": [],
   "locationIds": [
    "gryphons--gryphon-dungeon-western",
-   "gryphons--gryphon-dungeon-task-only-eastern"
+   "gryphons--gryphon-dungeon-task-only-eastern",
+   "gryphons--shellbane-gryphon-cave-shellbane-gryphon"
   ]
  },
  {
@@ -552,7 +638,12 @@
   "monsterIds": [
    104,
    3133,
-   7877
+   7877,
+   5862,
+   6613,
+   6614,
+   12107,
+   12108
   ],
   "masters": [
    "Chaeldar"
@@ -565,7 +656,12 @@
    "hellhounds--witchaven-dungeon",
    "hellhounds--catacombs-of-kourend",
    "hellhounds--wilderness-slayer-cave",
-   "hellhounds--karuulm-slayer-dungeon"
+   "hellhounds--karuulm-slayer-dungeon",
+   "hellhounds--buccaneers-laboratory",
+   "hellhounds--cerberus-lair-cerberus",
+   "hellhounds--vet-ion-s-rest-skeleton-hellhounds",
+   "hellhounds--skeletal-tomb-skeleton-hellhounds",
+   "hellhounds--outside-the-resource-area"
   ]
  },
  {
@@ -583,7 +679,8 @@
    11243,
    11244,
    11245,
-   7277
+   7277,
+   13799
   ],
   "masters": [
    "Chaeldar"
@@ -593,7 +690,9 @@
   "locationIds": [
    "jellies--fremennik-slayer-dungeon",
    "jellies--wilderness-slayer-cave",
-   "jellies--catacombs-of-kourend-warped-jellies"
+   "jellies--catacombs-of-kourend-warped-jellies",
+   "jellies--ruins-of-tapoyauik-chilled-jellies",
+   "jellies--grimstone-dungeon-chilled-jellies"
   ]
  },
  {
@@ -635,7 +734,8 @@
   "recommendedSupplies": [],
   "locationIds": [
    "kalphite--kalphite-lair",
-   "kalphite--kalphite-cave-task-only"
+   "kalphite--kalphite-cave-task-only",
+   "kalphite--kalphite-lair-kalphite-queen"
   ]
  },
  {
@@ -667,7 +767,8 @@
   "recommendedSupplies": [],
   "locationIds": [
    "kurask--fremennik-slayer-dungeon",
-   "kurask--iorwerth-dungeon"
+   "kurask--iorwerth-dungeon",
+   "kurask--kurask-lair"
   ]
  },
  {
@@ -677,7 +778,8 @@
    2005,
    7247,
    7248,
-   7865
+   7865,
+   3131
   ],
   "masters": [
    "Chaeldar"
@@ -688,7 +790,15 @@
    "lesser-demons--chasm-of-fire",
    "lesser-demons--catacombs-of-kourend",
    "lesser-demons--wilderness-slayer-cave",
-   "lesser-demons--taverley-dungeon"
+   "lesser-demons--taverley-dungeon",
+   "lesser-demons--karamja-volcano-dungeon",
+   "lesser-demons--sisterhood-sanctuary",
+   "lesser-demons--isle-of-souls-dungeon",
+   "lesser-demons--charred-dungeon",
+   "lesser-demons--god-wars-dungeon-zakl-n-gritch",
+   "lesser-demons--lava-maze",
+   "lesser-demons--demonic-ruins",
+   "lesser-demons--king-black-dragon-lair-entrance"
   ]
  },
  {
@@ -699,7 +809,8 @@
    12879,
    13728,
    14420,
-   14421
+   14421,
+   13685
   ],
   "masters": [
    "Chaeldar"
@@ -708,7 +819,9 @@
   "recommendedSupplies": [],
   "locationIds": [
    "lesser-nagua--neypotzli",
-   "lesser-nagua--ruins-of-tapoyauik"
+   "lesser-nagua--ruins-of-tapoyauik",
+   "lesser-nagua--crypt-of-tonali-sun-chamber",
+   "lesser-nagua--ruins-of-tapoyauik-amoxliatl"
   ]
  },
  {
@@ -730,7 +843,9 @@
   "locationIds": [
    "lizardmen--lizardman-canyon-east",
    "lizardmen--shayzien-s-wall",
-   "lizardmen--lizardman-temple-beneath-molch"
+   "lizardmen--lizardman-temple-beneath-molch",
+   "lizardmen--lizardman-caves-shamans-task-only",
+   "lizardmen--lizardman-canyon-west-shamans"
   ]
  },
  {
@@ -765,7 +880,8 @@
   "locationIds": [
    "mutated-zygomites--zanaris-east-of-the-furnace",
    "mutated-zygomites--zanaris-near-the-cosmic-altar",
-   "mutated-zygomites--mushroom-forest-fossil-island"
+   "mutated-zygomites--mushroom-forest-fossil-island",
+   "mutated-zygomites--stalker-den-ancient-zygomites"
   ]
  },
  {
@@ -786,7 +902,9 @@
    "nechryael--slayer-tower-top-floor",
    "nechryael--slayer-tower-basement",
    "nechryael--catacombs-of-kourend-greater-nechryael",
-   "nechryael--wilderness-slayer-cave-greater-nechryael"
+   "nechryael--wilderness-slayer-cave-greater-nechryael",
+   "nechryael--iorwerth-dungeon-greater-nechryael",
+   "nechryael--charred-dungeon"
   ]
  },
  {
@@ -860,7 +978,8 @@
   "recommendedSupplies": [],
   "locationIds": [
    "spiritual-creatures--god-wars-dungeon",
-   "spiritual-creatures--wilderness-god-wars-dungeon"
+   "spiritual-creatures--wilderness-god-wars-dungeon",
+   "spiritual-creatures--god-wars-dungeon-ancient-prison"
   ]
  },
  {
@@ -888,7 +1007,11 @@
   "recommendedSupplies": [],
   "locationIds": [
    "trolls--death-plateau",
-   "trolls--ice-path"
+   "trolls--ice-path",
+   "trolls--northern-jatizso-and-neitiznot-ice-trolls",
+   "trolls--south-of-mount-quidamortem",
+   "trolls--troll-stronghold-outside",
+   "trolls--wyrmscraig-cavern"
   ]
  },
  {
@@ -930,7 +1053,8 @@
    2173,
    2154,
    2168,
-   2161
+   2161,
+   7679
   ],
   "masters": [
    "Chaeldar"
@@ -940,7 +1064,8 @@
   "locationIds": [
    "tzhaar--tzhaar-city-tzhaar-ket",
    "tzhaar--tzhaar-city-tzhaar-xil",
-   "tzhaar--tzhaar-city-tzhaar-mej"
+   "tzhaar--tzhaar-city-tzhaar-mej",
+   "tzhaar--mor-ul-rek-inner-city-tzhaar-ket-lvl-221"
   ]
  },
  {
@@ -956,7 +1081,17 @@
    3694,
    4436,
    9731,
-   3692
+   3692,
+   9756,
+   9757,
+   9758,
+   9759,
+   9760,
+   9761,
+   9762,
+   9763,
+   3709,
+   3710
   ],
   "masters": [
    "Chaeldar"
@@ -966,7 +1101,11 @@
   "locationIds": [
    "vampyres--haunted-woods",
    "vampyres--burgh-de-rott-west",
-   "vampyres--god-wars-dungeon"
+   "vampyres--god-wars-dungeon",
+   "vampyres--darkmeyer-vyrewatch-sentinels",
+   "vampyres--meiyerditch-vyrewatch",
+   "vampyres--slepe-vyrewatch",
+   "vampyres--burgh-de-rott-east-juvinates"
   ]
  },
  {
@@ -992,7 +1131,10 @@
   "name": "Wyrms",
   "monsterIds": [
    8610,
-   8611
+   8611,
+   16296,
+   16297,
+   15500
   ],
   "masters": [
    "Chaeldar"
@@ -1001,7 +1143,10 @@
   "recommendedSupplies": [],
   "locationIds": [
    "wyrms--karuulm-slayer-dungeon-lower-level",
-   "wyrms--karuulm-slayer-dungeon-task-only-area"
+   "wyrms--karuulm-slayer-dungeon-task-only-area",
+   "wyrms--wyrmscraig-wyrmling-nest",
+   "wyrms--wyrmscraig-cavern",
+   "wyrms--charred-dungeon-lava-strykewyrms"
   ]
  }
 ]

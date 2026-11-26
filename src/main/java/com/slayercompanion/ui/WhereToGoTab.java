@@ -4,6 +4,7 @@ import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;
+import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.GridBagConstraints;
@@ -207,6 +208,14 @@ class WhereToGoTab extends Ui.Column
 			c.setRaised();
 		}
 		c.addRow(Ui.wrapped(r.getName(), nameFont(), Ui.FAINT, CARD_INNER));
+		if (r.isBoss())
+		{
+			JPanel boss = new JPanel(new FlowLayout(FlowLayout.LEFT, 0, 0));
+			boss.setOpaque(false);
+			boss.setBorder(BorderFactory.createEmptyBorder(3, 0, 2, 0));
+			boss.add(new TagPill(WhereToGoModel.BOSS.getText(), TagPill.Kind.BOSS));
+			c.addRow(boss);
+		}
 		for (WhereToGoModel.Tag t : r.getTags())
 		{
 			JLabel why = Ui.label(Ui.wrapHtml(t.getText(), Ui.sans(Font.PLAIN, 11), CARD_INNER - 14, false),
@@ -246,6 +255,8 @@ class WhereToGoTab extends Ui.Column
 				return TagPill.Kind.GOLD;
 			case RISK:
 				return TagPill.Kind.BAD;
+			case BOSS:
+				return TagPill.Kind.BOSS;
 			default:
 				return TagPill.Kind.NEUTRAL;
 		}

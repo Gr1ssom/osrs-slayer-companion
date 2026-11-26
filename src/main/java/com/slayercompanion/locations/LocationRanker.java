@@ -66,7 +66,10 @@ public final class LocationRanker
 			out.add(r);
 		}
 
-		Comparator<RankedLocation> order = Comparator.comparing((RankedLocation r) -> !r.isUsable());
+		// Usable Wilderness spots sink below every usable safe one: never the Best pick on an ordinary task
+		// unless nothing else is usable (Konar's Wilderness assignment locks the rest, so it still wins).
+		Comparator<RankedLocation> order = Comparator.comparing((RankedLocation r) -> !r.isUsable())
+			.thenComparing(r -> r.isUsable() && r.getLocation().isWilderness());
 		if (safespotMatters)
 		{
 			order = order.thenComparing(r -> !r.isHasSafespot());

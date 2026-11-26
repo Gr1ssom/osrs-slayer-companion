@@ -4,11 +4,16 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
+import com.slayercompanion.data.ItemNeed;
 import com.slayercompanion.data.Location;
+import com.slayercompanion.data.Monster;
+import com.slayercompanion.gear.OwnedItems;
 import com.slayercompanion.data.WorldPointDto;
 import com.slayercompanion.gear.Style;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.HashMap;
+import java.util.Map;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
@@ -77,6 +82,56 @@ public class LocationRankerTest
 		List<RankedLocation> r = rank(Arrays.asList(a), Style.MELEE, OPEN,
 			Optional.of("Nowhere Land"), Collections.emptySet());
 		assertTrue(r.get(0).isUsable());
+	}
+
+	private static Location wild(String id, String name, int x, int y)
+	{
+		Location l = loc(id, name, x, y, 0);
+		l.setTags(new java.util.ArrayList<>(Arrays.asList("Wilderness")));
+		return l;
+	}
+
+	@Test
+	public void closerWildernessSpotRanksBelowFartherSafeSpot()
+	{
+		Location ruins = wild("ruins", "Demonic Ruins", 3001, 3000);
+		Location far = loc("far", "Brimhaven Dungeon", 3100, 3000, 0);
+		List<RankedLocation> r = rank(Arrays.asList(ruins, far), Style.MELEE, OPEN, Optional.empty(),
+			Collections.emptySet());
+		assertEquals("far", r.get(0).getLocation().getId());
+		assertTrue(r.get(0).isRecommended());
+		assertEquals("ruins", r.get(1).getLocation().getId());
+		assertTrue(r.get(1).isUsable());
+		assertFalse(r.get(1).isRecommended());
+		// The Wilderness spot is nearer, so the pick is not "Closest".
+		assertFalse(r.get(0).getWhy().contains("Closest"));
+	}
+
+	@Test
+	public void bestWildernessSpotRecommendedWhenOnlyWildernessUsable()
+	{
+		Location near = wild("near", "Lava Maze", 3010, 3000);
+		Location far = wild("far", "Demonic Ruins", 3100, 3000);
+		Location locked = loc("locked", "Safe Dungeon", 3001, 3000, 0);
+		List<RankedLocation> r = rank(Arrays.asList(far, locked, near), Style.MELEE,
+			l -> l == locked ? Optional.of("Needs a quest") : Optional.empty(), Optional.empty(), Collections.emptySet());
+		assertEquals("near", r.get(0).getLocation().getId());
+		assertTrue(r.get(0).isRecommended());
+		assertEquals("Closest", r.get(0).getWhy());
+		assertEquals("far", r.get(1).getLocation().getId());
+		assertEquals("locked", r.get(2).getLocation().getId());
+	}
+
+	@Test
+	public void konarWildernessAssignmentStillChosen()
+	{
+		Location ruins = wild("ruins", "Demonic Ruins", 3100, 3000);
+		Location safe = loc("safe", "Chasm of Fire", 3001, 3000, 0);
+		List<RankedLocation> r = rank(Arrays.asList(safe, ruins), Style.MELEE, OPEN,
+			Optional.of("Demonic Ruins"), Collections.emptySet());
+		assertEquals("ruins", r.get(0).getLocation().getId());
+		assertTrue(r.get(0).isRecommended());
+		assertFalse(r.get(1).isUsable());
 	}
 
 	@Test
@@ -201,5 +256,66 @@ public class LocationRankerTest
 		assertEquals(60, r.get(0).getTravelSeconds(), 0.001);
 		assertTrue(r.get(0).isTravelRouted());
 		assertFalse(r.get(1).isTravelRouted());
+	}
+
+	@Test
+	public void bossLocationRanksAlongsideNormalSpotsAndLocksOnItsRequirements()
+	{
+		Location spot = loc("gargoyles--slayer-tower", "Slayer Tower", 3420, 3540, 0);
+		spot.setKillSpeedFactor(1);
+		Location boss = loc("gargoyles--grotesque-guardians", "Grotesque Guardians", 3428, 3538, 2);
+		boss.setTags(Arrays.asList("Boss", "Single-combat"));
+		boss.setKillSpeedFactor(1);
+		boss.setOverheadSeconds(120);
+		Map<String, Integer> skills = new HashMap<>();
+		skills.put("slayer", 75);
+		boss.setSkillReqs(skills);
+		ItemNeed key = new ItemNeed();
+		key.setName("brittle key");
+		key.getItemIds().add(21726);
+		boss.setItemReqs(Collections.singletonList(key));
+		assertTrue(boss.isBoss());
+		assertFalse(spot.isBoss());
+
+		Monster gargoyle = new Monster();
+		gargoyle.setHitpoints(105);
+		gargoyle.setSlayerXp(105);
+		Monster dusk = new Monster();
+		dusk.setHitpoints(1350);
+		dusk.setSlayerXp(1350);
+		Function<Location, Monster> monster = l -> l == boss ? dusk : gargoyle;
+
+		OwnedItems noKey = new OwnedItems();
+		OwnedItems withKey = new OwnedItems();
+		withKey.updateInventory(Collections.singletonMap(21726, 1));
+		for (int slayer : new int[]{74, 75})
+		{
+			for (OwnedItems owned : Arrays.asList(noKey, withKey))
+			{
+				int level = slayer;
+				List<RankedLocation> r = LocationRanker.rank(Arrays.asList(boss, spot), Style.MELEE, PLAYER,
+					l -> Requirements.lockReason(l, s -> "slayer".equals(s) ? level : -1, q -> true, q -> q, owned),
+					Optional.empty(), l -> false,
+					l -> Estimates.xpPerHour(Estimates.killsPerHour(10, monster.apply(l), l), monster.apply(l)),
+					l -> 0);
+				assertEquals(2, r.size());
+				RankedLocation b = r.stream().filter(x -> x.getLocation() == boss).findFirst().get();
+				if (slayer < 75)
+				{
+					assertEquals("Needs 75 Slayer", b.getLockedReason());
+				}
+				else if (owned == noKey)
+				{
+					assertEquals("Needs brittle key", b.getLockedReason());
+				}
+				else
+				{
+					assertTrue(b.isUsable());
+					assertTrue(b.getXpPerHour() > 0);
+					assertTrue(Double.isFinite(b.getXpPerHour()));
+				}
+				assertTrue(r.get(0).isUsable());
+			}
+		}
 	}
 }

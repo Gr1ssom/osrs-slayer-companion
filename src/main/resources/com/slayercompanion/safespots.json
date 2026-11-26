@@ -22,5 +22,17 @@
   "note": "OSRS Wiki (Slayer task/Skeletal Wyvern): stand one tile north-west of Steve/Pieve (NPC at 3060,9559) after the wyverns lose aggression (about 10 minutes); use Ranged or Magic.",
   "verified": false,
   "source": "builtin"
+ },
+ {
+  "locationId": "lesser-demons--chasm-of-fire",
+  "monsterId": 2005,
+  "tile": {
+   "x": 1433,
+   "y": 10073,
+   "plane": 2
+  },
+  "note": "Player-submitted (GitHub issue #3): lesser demon safespot in the Chasm of Fire; the player's own note just says Lesser Demon.",
+  "verified": true,
+  "source": "builtin"
  }
 ]

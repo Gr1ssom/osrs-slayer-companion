@@ -23,7 +23,8 @@ public class BundledDataTest
 
 	private static final String DIR = "/com/slayercompanion/";
 	private static final Set<String> ALLOWED_TAGS = new HashSet<>(java.util.Arrays.asList(
-		"Safespot", "Multi-combat", "Single-combat", "Catacombs bonus drops", "Wilderness", "Cannon allowed"));
+		"Safespot", "Multi-combat", "Single-combat", "Catacombs bonus drops", "Wilderness", "Cannon allowed", Location.BOSS_TAG,
+		Location.FEW_SPAWNS_TAG));
 
 	private static <T> List<T> read(String file, java.lang.reflect.Type type) throws Exception
 	{
@@ -118,18 +119,22 @@ public class BundledDataTest
 			{
 				assertTrue(l.getId() + " has tag " + tag, ALLOWED_TAGS.contains(tag));
 			}
-			assertTrue(l.getId(), l.getTags().contains("Multi-combat") ^ l.getTags().contains("Single-combat"));
+			// Combat type is left off where the wiki doesn't state it (mostly boss rooms), but never both.
+			assertFalse(l.getId(), l.getTags().contains("Multi-combat") && l.getTags().contains("Single-combat"));
 		}
 	}
 
 	@Test
-	public void builtinSafespotsAreUnverified() throws Exception
+	public void builtinSafespotsAreUnverifiedUnlessAPlayerSubmittedThem() throws Exception
 	{
 		for (Safespot s : safespots())
 		{
 			assertEquals("builtin", s.getSource());
-			assertFalse(s.isVerified());
 			assertFalse(s.getNote() == null || s.getNote().isEmpty());
+			if (s.isVerified())
+			{
+				assertTrue("a verified builtin spot credits the player who tested it", s.getNote().startsWith("Player-submitted"));
+			}
 		}
 	}
 
@@ -145,8 +150,11 @@ public class BundledDataTest
 	public void kalphiteCaveRoutesToItsOwnEntranceNotTheNeighbouringDungeon() throws Exception
 	{
 		Location cave = locations().stream().filter(l -> l.getId().equals("kalphite--kalphite-cave-task-only")).findFirst().get();
-		assertEquals(3321, cave.routeTarget().getX());
-		assertEquals(3122, cave.routeTarget().getY());
+		// The entrance is a real in-cave tile Shortest Path reaches through the cave at 3321,3122,
+		// so it routes there directly instead of to the Kalphite Lair tunnel (x 3483, plane 2).
+		assertEquals(3316, cave.routeTarget().getX());
+		assertEquals(9502, cave.routeTarget().getY());
+		assertEquals(0, cave.routeTarget().getPlane());
 	}
 
 	@Test

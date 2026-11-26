@@ -14,6 +14,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
+import net.runelite.api.ItemID;
 import org.junit.Test;
 
 public class PrepModelTest
@@ -232,22 +233,87 @@ public class PrepModelTest
 		// Max hit 11, not poisonous: Food, plus Prayer potions only without a safespot.
 		PrepModel safe = PrepModel.build(Samples.task(Samples.fireGiants(), 50, 50), giant, true, owned,
 			Style.MELEE, Optional.empty(), Optional.empty(), false, NOW);
-		assertEquals(java.util.Arrays.asList("Food"), bringNames(safe));
+		assertEquals(java.util.Arrays.asList("Food: Shark"), bringNames(safe));
 		assertEquals("214 in bank", safe.getBring().get(0).getStatus());
+		assertEquals(Samples.SHARK, safe.getBring().get(0).getItemId());
 		PrepModel unsafe = PrepModel.build(Samples.task(Samples.fireGiants(), 50, 50), giant, false, owned,
 			Style.MELEE, Optional.empty(), Optional.empty(), false, NOW);
-		assertEquals(java.util.Arrays.asList("Food", "Prayer potions"), bringNames(unsafe));
+		assertEquals(java.util.Arrays.asList("Food: Shark", "Prayer potions"), bringNames(unsafe));
 		assertEquals("Missing", unsafe.getBring().get(1).getStatus());
 
 		giant.setPoisonous(true);
 		giant.setMaxHit(5);
-		assertEquals(java.util.Arrays.asList("Food", "Antipoison"), bringNames(PrepModel.build(
+		assertEquals(java.util.Arrays.asList("Food: Shark", "Antipoison"), bringNames(PrepModel.build(
 			Samples.task(Samples.fireGiants(), 50, 50), giant, false, owned, Style.MELEE, Optional.empty(),
 			Optional.empty(), false, NOW)));
 		giant.setVenomous(true);
-		assertEquals(java.util.Arrays.asList("Food", "Antivenom"), bringNames(PrepModel.build(
+		assertEquals(java.util.Arrays.asList("Food: Shark", "Antivenom"), bringNames(PrepModel.build(
 			Samples.task(Samples.fireGiants(), 50, 50), giant, false, owned, Style.MELEE, Optional.empty(),
 			Optional.empty(), false, NOW)));
+	}
+
+	private static OwnedItems bank(int... idCountPairs)
+	{
+		java.util.Map<Integer, Integer> items = new java.util.HashMap<>();
+		for (int i = 0; i < idCountPairs.length; i += 2)
+		{
+			items.put(idCountPairs[i], idCountPairs[i + 1]);
+		}
+		OwnedItems o = new OwnedItems();
+		o.updateBank(items, NOW);
+		return o;
+	}
+
+	private static PrepModel.BringLine food(OwnedItems owned, boolean wilderness)
+	{
+		PrepModel m = PrepModel.build(Samples.task(Samples.fireGiants(), 50, 50), Samples.fireGiant(), true, owned,
+			Style.MELEE, Optional.empty(), Optional.empty(), null, true, NOW, null, wilderness);
+		PrepModel.BringLine line = m.getBring().get(0);
+		// The line and the bank tab agree: the pictured food is the one laid out in the setup.
+		assertTrue(m.getHighlightIds().contains(line.getItemId()) || !line.isHave());
+		assertEquals(line.getItemId(), m.getSetupLayout()[0]);
+		for (int id : com.slayercompanion.session.FoodItems.ids())
+		{
+			assertEquals("only the chosen food is highlighted", id == line.getItemId() && line.isHave(),
+				m.getHighlightIds().contains(id));
+		}
+		return line;
+	}
+
+	@Test
+	public void foodLineNamesTheBestFoodWithATripsWorth()
+	{
+		// Reporter's bank: thousands of weak food, a few hundred sharks.
+		PrepModel.BringLine line = food(bank(ItemID.SALMON, 5000, ItemID.SHARK, 400,
+			ItemID.POTATO_WITH_CHEESE, 8), false);
+		assertEquals("Food: Shark", line.getName());
+		assertEquals("400 in bank", line.getStatus());
+		assertEquals(ItemID.SHARK, line.getItemId());
+	}
+
+	@Test
+	public void foodFallsBackToBestOwnedWhenNoneHasATripsWorth()
+	{
+		PrepModel.BringLine line = food(bank(ItemID.LOBSTER, 19, ItemID.MANTA_RAY, 3, ItemID.TROUT, 10), false);
+		assertEquals("Food: Manta ray", line.getName());
+		assertEquals("3 in bank", line.getStatus());
+
+		// A trip's worth of something weaker beats a handful of something better.
+		assertEquals("Food: Lobster", food(bank(ItemID.LOBSTER, 20, ItemID.MANTA_RAY, 3), false).getName());
+	}
+
+	@Test
+	public void blightedFoodOnlyCountsInTheWilderness()
+	{
+		OwnedItems owned = bank(ItemID.BLIGHTED_MANTA_RAY, 300, ItemID.LOBSTER, 100);
+		assertEquals("Food: Lobster", food(owned, false).getName());
+		assertEquals("Food: Blighted manta ray", food(owned, true).getName());
+
+		PrepModel.BringLine none = food(bank(ItemID.BLIGHTED_KARAMBWAN, 50), false);
+		assertEquals("Food", none.getName());
+		assertEquals("Missing", none.getStatus());
+		assertFalse(none.isHave());
+		assertEquals(ItemID.SHARK, none.getItemId());
 	}
 
 	@Test

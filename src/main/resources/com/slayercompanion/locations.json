@@ -65,6 +65,30 @@
   "bonusGpPerKill": 2.97
  },
  {
+  "id": "aberrant-spectres--deepfin-mine",
+  "name": "Deepfin Mine",
+  "taskId": "aberrant-spectres",
+  "monsterId": 2,
+  "entrance": {
+   "x": 2055,
+   "y": 9209,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed"
+  ],
+  "skillReqs": {
+   "sailing": 67
+  },
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.2,
+  "bonusGpPerKill": 0.0
+ },
+ {
   "id": "abyssal-demons--slayer-tower-second-floor",
   "name": "Slayer Tower (second floor)",
   "taskId": "abyssal-demons",
@@ -153,6 +177,29 @@
   "bonusGpPerKill": 0.0
  },
  {
+  "id": "abyssal-demons--abyssal-nexus-abyssal-sire",
+  "name": "Abyssal Nexus (Abyssal Sire)",
+  "taskId": "abyssal-demons",
+  "monsterId": 5886,
+  "entrance": {
+   "x": 3039,
+   "y": 4800,
+   "plane": 0
+  },
+  "tags": [
+   "Boss",
+   "Multi-combat"
+  ],
+  "skillReqs": {
+   "slayer": 85
+  },
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 90.0,
+  "killSpeedFactor": 0.8,
+  "bonusGpPerKill": 0.0
+ },
+ {
   "id": "aviansie--god-wars-dungeon",
   "name": "God Wars Dungeon",
   "taskId": "aviansie",
@@ -177,6 +224,73 @@
    "x": 2855,
    "y": 5283,
    "plane": 2
+  }
+ },
+ {
+  "id": "aviansie--god-wars-dungeon-kree-arra",
+  "name": "God Wars Dungeon (Kree'arra)",
+  "taskId": "aviansie",
+  "monsterId": 3162,
+  "entrance": {
+   "x": 2832,
+   "y": 5302,
+   "plane": 2
+  },
+  "tags": [
+   "Boss",
+   "Multi-combat"
+  ],
+  "skillReqs": {
+   "ranged": 70
+  },
+  "questReqs": [
+   "DEATH_PLATEAU"
+  ],
+  "itemReqs": [
+   {
+    "name": "mith grapple (with a crossbow)",
+    "itemIds": [
+     9419
+    ]
+   }
+  ],
+  "overheadSeconds": 120.0,
+  "killSpeedFactor": 0.8,
+  "bonusGpPerKill": 0.0,
+  "route": {
+   "x": 2846,
+   "y": 5296,
+   "plane": 2
+  }
+ },
+ {
+  "id": "aviansie--wilderness-god-wars-dungeon",
+  "name": "Wilderness God Wars Dungeon",
+  "taskId": "aviansie",
+  "monsterId": 3181,
+  "entrance": {
+   "x": 3025,
+   "y": 10152,
+   "plane": 0
+  },
+  "tags": [
+   "Multi-combat",
+   "Wilderness"
+  ],
+  "skillReqs": {},
+  "anySkillReqs": {
+   "agility": 60,
+   "strength": 60
+  },
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.2,
+  "bonusGpPerKill": 0.0,
+  "route": {
+   "x": 3066,
+   "y": 10150,
+   "plane": 0
   }
  },
  {
@@ -224,6 +338,31 @@
   "bonusGpPerKill": 0.0
  },
  {
+  "id": "basilisks--jormungand-s-prison-basilisk-knights",
+  "name": "Jormungand's Prison (Basilisk Knights)",
+  "taskId": "basilisks",
+  "monsterId": 9293,
+  "entrance": {
+   "x": 2434,
+   "y": 10387,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot"
+  ],
+  "skillReqs": {
+   "slayer": 60
+  },
+  "questReqs": [
+   "THE_FREMENNIK_EXILES"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
   "id": "black-demons--taverley-dungeon",
   "name": "Taverley Dungeon",
   "taskId": "black-demons",
@@ -256,7 +395,7 @@
    "plane": 0
   },
   "tags": [
-   "Multi-combat",
+   "Single-combat",
    "Safespot",
    "Cannon allowed"
   ],
@@ -285,7 +424,8 @@
   "tags": [
    "Multi-combat",
    "Safespot",
-   "Catacombs bonus drops"
+   "Catacombs bonus drops",
+   "Few spawns"
   ],
   "skillReqs": {},
   "questReqs": [],
@@ -308,7 +448,8 @@
    "Multi-combat",
    "Safespot",
    "Cannon allowed",
-   "Wilderness"
+   "Wilderness",
+   "Few spawns"
   ],
   "skillReqs": {},
   "questReqs": [],
@@ -330,7 +471,151 @@
   "tags": [
    "Single-combat",
    "Safespot",
-   "Cannon allowed"
+   "Cannon allowed",
+   "Few spawns"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.2,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "black-demons--charred-dungeon",
+  "name": "Charred Dungeon",
+  "taskId": "black-demons",
+  "monsterId": 240,
+  "entrance": {
+   "x": 2696,
+   "y": 8885,
+   "plane": 0
+  },
+  "tags": [
+   "Multi-combat",
+   "Safespot",
+   "Cannon allowed",
+   "Few spawns"
+  ],
+  "skillReqs": {
+   "sailing": 60
+  },
+  "questReqs": [],
+  "itemReqs": [
+   {
+    "name": "rope",
+    "itemIds": [
+     954
+    ]
+   }
+  ],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.4,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "black-demons--god-wars-dungeon-balfrug-kreeyath",
+  "name": "God Wars Dungeon (Balfrug Kreeyath)",
+  "taskId": "black-demons",
+  "monsterId": 3132,
+  "entrance": {
+   "x": 2921,
+   "y": 5319,
+   "plane": 2
+  },
+  "tags": [
+   "Boss",
+   "Multi-combat"
+  ],
+  "skillReqs": {
+   "hitpoints": 70
+  },
+  "questReqs": [
+   "DEATH_PLATEAU"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 150.0,
+  "killSpeedFactor": 0.8,
+  "bonusGpPerKill": 0.0,
+  "route": {
+   "x": 2925,
+   "y": 5333,
+   "plane": 2
+  }
+ },
+ {
+  "id": "black-demons--catacombs-of-kourend-skotizo",
+  "name": "Catacombs of Kourend (Skotizo)",
+  "taskId": "black-demons",
+  "monsterId": 7286,
+  "entrance": {
+   "x": 1666,
+   "y": 10051,
+   "plane": 0
+  },
+  "tags": [
+   "Boss"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [
+   {
+    "name": "dark totem",
+    "itemIds": [
+     19685
+    ]
+   }
+  ],
+  "overheadSeconds": 60.0,
+  "killSpeedFactor": 0.9,
+  "bonusGpPerKill": 0.0,
+  "route": {
+   "x": 1665,
+   "y": 10051,
+   "plane": 0
+  }
+ },
+ {
+  "id": "black-demons--crash-site-cavern-demonic-gorillas",
+  "name": "Crash Site Cavern (demonic gorillas)",
+  "taskId": "black-demons",
+  "monsterId": 7144,
+  "entrance": {
+   "x": 2072,
+   "y": 5651,
+   "plane": 0
+  },
+  "tags": [],
+  "skillReqs": {},
+  "questReqs": [
+   "MONKEY_MADNESS_II"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 15.0,
+  "killSpeedFactor": 0.8,
+  "bonusGpPerKill": 0.0,
+  "route": {
+   "x": 2436,
+   "y": 3519,
+   "plane": 0
+  }
+ },
+ {
+  "id": "black-demons--edgeville-dungeon-wilderness",
+  "name": "Edgeville Dungeon (Wilderness)",
+  "taskId": "black-demons",
+  "monsterId": 240,
+  "entrance": {
+   "x": 3088,
+   "y": 9961,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed",
+   "Wilderness",
+   "Few spawns"
   ],
   "skillReqs": {},
   "questReqs": [],
@@ -409,6 +694,137 @@
   "bonusGpPerKill": 0.0
  },
  {
+  "id": "bloodveld--catacombs-of-kourend-mutated-bloodveld",
+  "name": "Catacombs of Kourend (mutated bloodveld)",
+  "taskId": "bloodveld",
+  "monsterId": 7276,
+  "entrance": {
+   "x": 1672,
+   "y": 10071,
+   "plane": 0
+  },
+  "tags": [
+   "Multi-combat",
+   "Safespot",
+   "Catacombs bonus drops"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.2,
+  "bonusGpPerKill": 2.79
+ },
+ {
+  "id": "bloodveld--meiyerditch-laboratories",
+  "name": "Meiyerditch Laboratories",
+  "taskId": "bloodveld",
+  "monsterId": 7276,
+  "entrance": {
+   "x": 3594,
+   "y": 9742,
+   "plane": 0
+  },
+  "tags": [
+   "Multi-combat",
+   "Safespot",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [
+   "SINS_OF_THE_FATHER"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.4,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "bloodveld--buccaneers-laboratory",
+  "name": "Buccaneers' Laboratory",
+  "taskId": "bloodveld",
+  "monsterId": 7276,
+  "entrance": {
+   "x": 2092,
+   "y": 10096,
+   "plane": 0
+  },
+  "tags": [
+   "Multi-combat",
+   "Safespot",
+   "Cannon allowed"
+  ],
+  "skillReqs": {
+   "sailing": 76
+  },
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.4,
+  "bonusGpPerKill": 0.0,
+  "route": {
+   "x": 2074,
+   "y": 3688,
+   "plane": 0
+  }
+ },
+ {
+  "id": "bloodveld--iorwerth-dungeon",
+  "name": "Iorwerth Dungeon",
+  "taskId": "bloodveld",
+  "monsterId": 7276,
+  "entrance": {
+   "x": 3239,
+   "y": 12433,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [
+   "SONG_OF_THE_ELVES"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.2,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "bloodveld--wilderness-god-wars-dungeon",
+  "name": "Wilderness God Wars Dungeon",
+  "taskId": "bloodveld",
+  "monsterId": 3138,
+  "entrance": {
+   "x": 3036,
+   "y": 10139,
+   "plane": 0
+  },
+  "tags": [
+   "Multi-combat",
+   "Safespot",
+   "Wilderness",
+   "Few spawns"
+  ],
+  "skillReqs": {},
+  "anySkillReqs": {
+   "agility": 60,
+   "strength": 60
+  },
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.2,
+  "bonusGpPerKill": 0.0,
+  "route": {
+   "x": 3066,
+   "y": 10150,
+   "plane": 0
+  }
+ },
+ {
   "id": "blue-dragons--taverley-dungeon",
   "name": "Taverley Dungeon",
   "taskId": "blue-dragons",
@@ -465,7 +881,8 @@
   "tags": [
    "Single-combat",
    "Safespot",
-   "Catacombs bonus drops"
+   "Catacombs bonus drops",
+   "Few spawns"
   ],
   "skillReqs": {},
   "questReqs": [],
@@ -473,6 +890,163 @@
   "overheadSeconds": 4.0,
   "killSpeedFactor": 1.0,
   "bonusGpPerKill": 3.61
+ },
+ {
+  "id": "blue-dragons--ruins-of-tapoyauik",
+  "name": "Ruins of Tapoyauik",
+  "taskId": "blue-dragons",
+  "monsterId": 14103,
+  "entrance": {
+   "x": 1588,
+   "y": 9611,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot"
+  ],
+  "skillReqs": {},
+  "questReqs": [
+   "THE_HEART_OF_DARKNESS"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "blue-dragons--isle-of-souls-dungeon",
+  "name": "Isle of Souls Dungeon",
+  "taskId": "blue-dragons",
+  "monsterId": 265,
+  "entrance": {
+   "x": 2122,
+   "y": 9300,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed",
+   "Few spawns"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.2,
+  "bonusGpPerKill": 0.0,
+  "route": {
+   "x": 2310,
+   "y": 2918,
+   "plane": 0
+  }
+ },
+ {
+  "id": "blue-dragons--myths-guild-dungeon",
+  "name": "Myths' Guild Dungeon",
+  "taskId": "blue-dragons",
+  "monsterId": 265,
+  "entrance": {
+   "x": 1928,
+   "y": 8973,
+   "plane": 1
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed",
+   "Few spawns"
+  ],
+  "skillReqs": {},
+  "questReqs": [
+   "DRAGON_SLAYER_II"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.2,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "blue-dragons--ogre-enclave",
+  "name": "Ogre Enclave",
+  "taskId": "blue-dragons",
+  "monsterId": 265,
+  "entrance": {
+   "x": 2579,
+   "y": 9445,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [
+   "WATCHTOWER"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.2,
+  "bonusGpPerKill": 0.0,
+  "route": {
+   "x": 2502,
+   "y": 3037,
+   "plane": 0
+  }
+ },
+ {
+  "id": "blue-dragons--dragon-nest",
+  "name": "Dragon Nest",
+  "taskId": "blue-dragons",
+  "monsterId": 265,
+  "entrance": {
+   "x": 1290,
+   "y": 3135,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed",
+   "Few spawns"
+  ],
+  "skillReqs": {},
+  "questReqs": [
+   "CHILDREN_OF_THE_SUN"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.2,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "blue-dragons--ungael-vorkath",
+  "name": "Ungael (Vorkath)",
+  "taskId": "blue-dragons",
+  "monsterId": 8059,
+  "entrance": {
+   "x": 2269,
+   "y": 4062,
+   "plane": 0
+  },
+  "tags": [
+   "Boss"
+  ],
+  "skillReqs": {},
+  "questReqs": [
+   "DRAGON_SLAYER_II"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 40.0,
+  "killSpeedFactor": 0.9,
+  "bonusGpPerKill": 0.0,
+  "route": {
+   "x": 2641,
+   "y": 3697,
+   "plane": 0
+  }
  },
  {
   "id": "brine-rats--brine-rat-cavern",
@@ -496,12 +1070,7 @@
   "itemReqs": [],
   "overheadSeconds": 4.0,
   "killSpeedFactor": 1.2,
-  "bonusGpPerKill": 0.0,
-  "route": {
-   "x": 2743,
-   "y": 3732,
-   "plane": 0
-  }
+  "bonusGpPerKill": 0.0
  },
  {
   "id": "cave-horrors--mos-le-harmless-cave",
@@ -538,14 +1107,40 @@
    "plane": 0
   },
   "tags": [
-   "Single-combat",
-   "Cannon allowed"
+   "Single-combat"
   ],
   "skillReqs": {},
   "questReqs": [],
   "itemReqs": [],
   "overheadSeconds": 4.0,
   "killSpeedFactor": 1.2,
+  "bonusGpPerKill": 0.0,
+  "route": {
+   "x": 2278,
+   "y": 3611,
+   "plane": 0
+  }
+ },
+ {
+  "id": "cave-kraken--kraken-cove-kraken",
+  "name": "Kraken Cove (Kraken)",
+  "taskId": "cave-kraken",
+  "monsterId": 494,
+  "entrance": {
+   "x": 2278,
+   "y": 10034,
+   "plane": 0
+  },
+  "tags": [
+   "Boss"
+  ],
+  "skillReqs": {
+   "slayer": 87
+  },
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 8.0,
+  "killSpeedFactor": 1.0,
   "bonusGpPerKill": 0.0,
   "route": {
    "x": 2278,
@@ -584,8 +1179,7 @@
    "plane": 0
   },
   "tags": [
-   "Single-combat",
-   "Cannon allowed"
+   "Single-combat"
   ],
   "skillReqs": {},
   "questReqs": [],
@@ -618,6 +1212,49 @@
   "bonusGpPerKill": 0.0
  },
  {
+  "id": "crabs--swamp-crabs-haunted-woods",
+  "name": "Swamp crabs (Haunted Woods)",
+  "taskId": "crabs",
+  "monsterId": 8297,
+  "entrance": {
+   "x": 3635,
+   "y": 3426,
+   "plane": 0
+  },
+  "tags": [
+   "Multi-combat"
+  ],
+  "skillReqs": {},
+  "questReqs": [
+   "PRIEST_IN_PERIL"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.2,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "crabs--king-sand-crabs-catacombs-of-kourend",
+  "name": "King Sand Crabs (Catacombs of Kourend)",
+  "taskId": "crabs",
+  "monsterId": 7266,
+  "entrance": {
+   "x": 1711,
+   "y": 9995,
+   "plane": 0
+  },
+  "tags": [
+   "Multi-combat",
+   "Catacombs bonus drops"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.2,
+  "bonusGpPerKill": 3.07
+ },
+ {
   "id": "custodian-stalkers--stalker-den-single-combat",
   "name": "Stalker Den (single-combat)",
   "taskId": "custodian-stalkers",
@@ -629,7 +1266,8 @@
   },
   "tags": [
    "Single-combat",
-   "Safespot"
+   "Safespot",
+   "Few spawns"
   ],
   "skillReqs": {
    "slayer": 54
@@ -687,7 +1325,8 @@
    "plane": 0
   },
   "tags": [
-   "Single-combat"
+   "Multi-combat",
+   "Cannon allowed"
   ],
   "skillReqs": {},
   "questReqs": [
@@ -744,6 +1383,58 @@
   "bonusGpPerKill": 2.14
  },
  {
+  "id": "dagannoth--waterbirth-island-dungeon-entrance-hall",
+  "name": "Waterbirth Island Dungeon (entrance hall)",
+  "taskId": "dagannoth",
+  "monsterId": 3185,
+  "entrance": {
+   "x": 2473,
+   "y": 10141,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "bonusGpPerKill": 0.0,
+  "route": {
+   "x": 2523,
+   "y": 3739,
+   "plane": 0
+  }
+ },
+ {
+  "id": "dagannoth--waterbirth-island-dungeon-dagannoth-kings",
+  "name": "Waterbirth Island Dungeon (Dagannoth Kings)",
+  "taskId": "dagannoth",
+  "monsterId": 2267,
+  "entrance": {
+   "x": 1911,
+   "y": 4367,
+   "plane": 0
+  },
+  "tags": [
+   "Boss",
+   "Multi-combat"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 30.0,
+  "killSpeedFactor": 0.8,
+  "bonusGpPerKill": 0.0,
+  "route": {
+   "x": 2523,
+   "y": 3739,
+   "plane": 0
+  }
+ },
+ {
   "id": "dust-devils--smoke-dungeon",
   "name": "Smoke Dungeon",
   "taskId": "dust-devils",
@@ -755,8 +1446,7 @@
   },
   "tags": [
    "Multi-combat",
-   "Safespot",
-   "Cannon allowed"
+   "Safespot"
   ],
   "skillReqs": {},
   "questReqs": [],
@@ -823,7 +1513,8 @@
   "tags": [
    "Single-combat",
    "Safespot",
-   "Cannon allowed"
+   "Cannon allowed",
+   "Few spawns"
   ],
   "skillReqs": {},
   "questReqs": [],
@@ -854,12 +1545,57 @@
   "itemReqs": [],
   "overheadSeconds": 4.0,
   "killSpeedFactor": 1.2,
-  "bonusGpPerKill": 0.0,
-  "route": {
-   "x": 3225,
-   "y": 6046,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "elves--prifddinas-gate-and-market-guards",
+  "name": "Prifddinas (gate and market guards)",
+  "taskId": "elves",
+  "monsterId": 9182,
+  "entrance": {
+   "x": 3281,
+   "y": 6082,
    "plane": 0
-  }
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [
+   "SONG_OF_THE_ELVES"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.2,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "elves--iorwerth-camp",
+  "name": "Iorwerth Camp",
+  "taskId": "elves",
+  "monsterId": 3429,
+  "entrance": {
+   "x": 2197,
+   "y": 3251,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed"
+  ],
+  "skillReqs": {
+   "agility": 45
+  },
+  "questReqs": [
+   "REGICIDE"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.2,
+  "bonusGpPerKill": 0.0
  },
  {
   "id": "fever-spiders--braindeath-island",
@@ -911,12 +1647,7 @@
   "itemReqs": [],
   "overheadSeconds": 4.0,
   "killSpeedFactor": 1.2,
-  "bonusGpPerKill": 0.0,
-  "route": {
-   "x": 2513,
-   "y": 3465,
-   "plane": 0
-  }
+  "bonusGpPerKill": 0.0
  },
  {
   "id": "fire-giants--stronghold-slayer-cave",
@@ -999,6 +1730,163 @@
   }
  },
  {
+  "id": "fire-giants--brimhaven-dungeon",
+  "name": "Brimhaven Dungeon",
+  "taskId": "fire-giants",
+  "monsterId": 2075,
+  "entrance": {
+   "x": 2635,
+   "y": 9562,
+   "plane": 1
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.2,
+  "bonusGpPerKill": 0.0,
+  "route": {
+   "x": 2713,
+   "y": 9564,
+   "plane": 0
+  }
+ },
+ {
+  "id": "fire-giants--giants-den",
+  "name": "Giants' Den",
+  "taskId": "fire-giants",
+  "monsterId": 7252,
+  "entrance": {
+   "x": 1455,
+   "y": 9902,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed",
+   "Catacombs bonus drops"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.2,
+  "bonusGpPerKill": 2.49
+ },
+ {
+  "id": "fire-giants--isle-of-souls-dungeon",
+  "name": "Isle of Souls Dungeon",
+  "taskId": "fire-giants",
+  "monsterId": 2075,
+  "entrance": {
+   "x": 2119,
+   "y": 9327,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.2,
+  "bonusGpPerKill": 0.0,
+  "route": {
+   "x": 2310,
+   "y": 2918,
+   "plane": 0
+  }
+ },
+ {
+  "id": "fire-giants--charred-dungeon",
+  "name": "Charred Dungeon",
+  "taskId": "fire-giants",
+  "monsterId": 2075,
+  "entrance": {
+   "x": 2636,
+   "y": 8886,
+   "plane": 0
+  },
+  "tags": [
+   "Multi-combat",
+   "Safespot",
+   "Cannon allowed"
+  ],
+  "skillReqs": {
+   "sailing": 60
+  },
+  "questReqs": [],
+  "itemReqs": [
+   {
+    "name": "rope",
+    "itemIds": [
+     954
+    ]
+   }
+  ],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.4,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "fire-giants--asgarnian-ice-dungeon-branda-the-fire-queen",
+  "name": "Asgarnian Ice Dungeon (Branda the Fire Queen)",
+  "taskId": "fire-giants",
+  "monsterId": 12596,
+  "entrance": {
+   "x": 2954,
+   "y": 9577,
+   "plane": 0
+  },
+  "tags": [
+   "Boss"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 90.0,
+  "killSpeedFactor": 0.8,
+  "bonusGpPerKill": 0.0,
+  "route": {
+   "x": 2954,
+   "y": 9576,
+   "plane": 0
+  }
+ },
+ {
+  "id": "fire-giants--deep-wilderness-dungeon",
+  "name": "Deep Wilderness Dungeon",
+  "taskId": "fire-giants",
+  "monsterId": 2075,
+  "entrance": {
+   "x": 3049,
+   "y": 10338,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed",
+   "Wilderness",
+   "Few spawns"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.2,
+  "bonusGpPerKill": 0.0
+ },
+ {
   "id": "fossil-island-wyverns--wyvern-cave-task-only",
   "name": "Wyvern Cave (task only)",
   "taskId": "fossil-island-wyverns",
@@ -1026,6 +1914,30 @@
    "y": 3853,
    "plane": 0
   }
+ },
+ {
+  "id": "fossil-island-wyverns--wyvern-cave",
+  "name": "Wyvern Cave",
+  "taskId": "fossil-island-wyverns",
+  "monsterId": 7792,
+  "entrance": {
+   "x": 3609,
+   "y": 10251,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat"
+  ],
+  "skillReqs": {
+   "slayer": 66
+  },
+  "questReqs": [
+   "BONE_VOYAGE"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "bonusGpPerKill": 0.0
  },
  {
   "id": "gargoyles--slayer-tower-top-floor",
@@ -1075,6 +1987,33 @@
   }
  },
  {
+  "id": "gargoyles--slayer-tower-roof-grotesque-guardians",
+  "name": "Slayer Tower roof (Grotesque Guardians)",
+  "taskId": "gargoyles",
+  "monsterId": 7851,
+  "entrance": {
+   "x": 3426,
+   "y": 3542,
+   "plane": 2
+  },
+  "tags": [
+   "Boss"
+  ],
+  "skillReqs": {
+   "slayer": 75
+  },
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 90.0,
+  "killSpeedFactor": 0.9,
+  "bonusGpPerKill": 0.0,
+  "route": {
+   "x": 3425,
+   "y": 3542,
+   "plane": 2
+  }
+ },
+ {
   "id": "greater-demons--brimhaven-dungeon-upper-level",
   "name": "Brimhaven Dungeon (upper level)",
   "taskId": "greater-demons",
@@ -1112,7 +2051,7 @@
    "plane": 0
   },
   "tags": [
-   "Multi-combat",
+   "Single-combat",
    "Safespot",
    "Cannon allowed"
   ],
@@ -1210,6 +2149,195 @@
   }
  },
  {
+  "id": "greater-demons--isle-of-souls-dungeon",
+  "name": "Isle of Souls Dungeon",
+  "taskId": "greater-demons",
+  "monsterId": 2025,
+  "entrance": {
+   "x": 2165,
+   "y": 9333,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.2,
+  "bonusGpPerKill": 0.0,
+  "route": {
+   "x": 2310,
+   "y": 2918,
+   "plane": 0
+  }
+ },
+ {
+  "id": "greater-demons--ogre-enclave",
+  "name": "Ogre Enclave",
+  "taskId": "greater-demons",
+  "monsterId": 2025,
+  "entrance": {
+   "x": 2615,
+   "y": 9426,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed",
+   "Few spawns"
+  ],
+  "skillReqs": {},
+  "questReqs": [
+   "WATCHTOWER"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.2,
+  "bonusGpPerKill": 0.0,
+  "route": {
+   "x": 2502,
+   "y": 3037,
+   "plane": 0
+  }
+ },
+ {
+  "id": "greater-demons--ancient-guthixian-temple-tormented-demons",
+  "name": "Ancient Guthixian Temple (tormented demons)",
+  "taskId": "greater-demons",
+  "monsterId": 13599,
+  "entrance": {
+   "x": 4117,
+   "y": 4385,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat"
+  ],
+  "skillReqs": {},
+  "questReqs": [
+   "WHILE_GUTHIX_SLEEPS"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 10.0,
+  "killSpeedFactor": 0.9,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "greater-demons--god-wars-dungeon-k-ril-tsutsaroth",
+  "name": "God Wars Dungeon (K'ril Tsutsaroth)",
+  "taskId": "greater-demons",
+  "monsterId": 3129,
+  "entrance": {
+   "x": 2925,
+   "y": 5322,
+   "plane": 2
+  },
+  "tags": [
+   "Boss",
+   "Multi-combat"
+  ],
+  "skillReqs": {
+   "hitpoints": 70
+  },
+  "questReqs": [
+   "DEATH_PLATEAU"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 120.0,
+  "killSpeedFactor": 0.8,
+  "bonusGpPerKill": 0.0,
+  "route": {
+   "x": 2925,
+   "y": 5333,
+   "plane": 2
+  }
+ },
+ {
+  "id": "greater-demons--catacombs-of-kourend-skotizo",
+  "name": "Catacombs of Kourend (Skotizo)",
+  "taskId": "greater-demons",
+  "monsterId": 7286,
+  "entrance": {
+   "x": 1666,
+   "y": 10051,
+   "plane": 0
+  },
+  "tags": [
+   "Boss"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [
+   {
+    "name": "dark totem",
+    "itemIds": [
+     19685
+    ]
+   }
+  ],
+  "overheadSeconds": 60.0,
+  "killSpeedFactor": 0.9,
+  "bonusGpPerKill": 0.0,
+  "route": {
+   "x": 1665,
+   "y": 10051,
+   "plane": 0
+  }
+ },
+ {
+  "id": "greater-demons--lava-maze-dungeon",
+  "name": "Lava Maze Dungeon",
+  "taskId": "greater-demons",
+  "monsterId": 2025,
+  "entrance": {
+   "x": 3030,
+   "y": 10259,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed",
+   "Wilderness",
+   "Few spawns"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.2,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "greater-demons--demonic-ruins",
+  "name": "Demonic Ruins",
+  "taskId": "greater-demons",
+  "monsterId": 2025,
+  "entrance": {
+   "x": 3287,
+   "y": 3894,
+   "plane": 0
+  },
+  "tags": [
+   "Multi-combat",
+   "Safespot",
+   "Cannon allowed",
+   "Wilderness",
+   "Few spawns"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.4,
+  "bonusGpPerKill": 0.0
+ },
+ {
   "id": "gryphons--gryphon-dungeon-western",
   "name": "Gryphon dungeon (western)",
   "taskId": "gryphons",
@@ -1220,7 +2348,7 @@
    "plane": 0
   },
   "tags": [
-   "Single-combat",
+   "Multi-combat",
    "Safespot",
    "Cannon allowed"
   ],
@@ -1233,7 +2361,12 @@
   "itemReqs": [],
   "overheadSeconds": 4.0,
   "killSpeedFactor": 1.2,
-  "bonusGpPerKill": 0.0
+  "bonusGpPerKill": 0.0,
+  "route": {
+   "x": 3110,
+   "y": 8871,
+   "plane": 0
+  }
  },
  {
   "id": "gryphons--gryphon-dungeon-task-only-eastern",
@@ -1259,6 +2392,43 @@
   "overheadSeconds": 4.0,
   "killSpeedFactor": 1.4,
   "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "gryphons--shellbane-gryphon-cave-shellbane-gryphon",
+  "name": "Shellbane Gryphon Cave (shellbane gryphon)",
+  "taskId": "gryphons",
+  "monsterId": 14860,
+  "entrance": {
+   "x": 3176,
+   "y": 2477,
+   "plane": 0
+  },
+  "tags": [
+   "Boss"
+  ],
+  "skillReqs": {
+   "slayer": 51,
+   "sailing": 45
+  },
+  "questReqs": [
+   "TROUBLED_TORTUGANS"
+  ],
+  "itemReqs": [
+   {
+    "name": "tortugan shield",
+    "itemIds": [
+     31398
+    ]
+   }
+  ],
+  "overheadSeconds": 15.0,
+  "killSpeedFactor": 0.8,
+  "bonusGpPerKill": 0.0,
+  "route": {
+   "x": 3175,
+   "y": 2477,
+   "plane": 0
+  }
  },
  {
   "id": "hellhounds--taverley-dungeon",
@@ -1324,12 +2494,7 @@
   "itemReqs": [],
   "overheadSeconds": 4.0,
   "killSpeedFactor": 1.2,
-  "bonusGpPerKill": 0.0,
-  "route": {
-   "x": 2696,
-   "y": 3282,
-   "plane": 0
-  }
+  "bonusGpPerKill": 0.0
  },
  {
   "id": "hellhounds--catacombs-of-kourend",
@@ -1413,6 +2578,123 @@
   }
  },
  {
+  "id": "hellhounds--buccaneers-laboratory",
+  "name": "Buccaneers' Laboratory",
+  "taskId": "hellhounds",
+  "monsterId": 104,
+  "entrance": {
+   "x": 2078,
+   "y": 10070,
+   "plane": 0
+  },
+  "tags": [
+   "Multi-combat",
+   "Cannon allowed",
+   "Few spawns"
+  ],
+  "skillReqs": {
+   "sailing": 76
+  },
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.4,
+  "bonusGpPerKill": 0.0,
+  "route": {
+   "x": 2074,
+   "y": 3688,
+   "plane": 0
+  }
+ },
+ {
+  "id": "hellhounds--cerberus-lair-cerberus",
+  "name": "Cerberus' Lair (Cerberus)",
+  "taskId": "hellhounds",
+  "monsterId": 5862,
+  "entrance": {
+   "x": 2873,
+   "y": 9847,
+   "plane": 0
+  },
+  "tags": [
+   "Boss"
+  ],
+  "skillReqs": {
+   "slayer": 91
+  },
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 45.0,
+  "killSpeedFactor": 0.8,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "hellhounds--vet-ion-s-rest-skeleton-hellhounds",
+  "name": "Vet'ion's Rest (Vet'ion's skeleton hellhounds)",
+  "taskId": "hellhounds",
+  "monsterId": 6613,
+  "entrance": {
+   "x": 3219,
+   "y": 3788,
+   "plane": 0
+  },
+  "tags": [
+   "Boss",
+   "Multi-combat",
+   "Wilderness"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 26.0,
+  "killSpeedFactor": 1.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "hellhounds--skeletal-tomb-skeleton-hellhounds",
+  "name": "Skeletal Tomb (Calvar'ion's skeleton hellhounds)",
+  "taskId": "hellhounds",
+  "monsterId": 12107,
+  "entrance": {
+   "x": 3164,
+   "y": 3672,
+   "plane": 0
+  },
+  "tags": [
+   "Boss",
+   "Wilderness"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 14.0,
+  "killSpeedFactor": 1.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "hellhounds--outside-the-resource-area",
+  "name": "Outside the Resource Area",
+  "taskId": "hellhounds",
+  "monsterId": 104,
+  "entrance": {
+   "x": 3176,
+   "y": 3950,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed",
+   "Wilderness"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.2,
+  "bonusGpPerKill": 0.0
+ },
+ {
   "id": "jellies--fremennik-slayer-dungeon",
   "name": "Fremennik Slayer Dungeon",
   "taskId": "jellies",
@@ -1479,6 +2761,52 @@
   "bonusGpPerKill": 2.56
  },
  {
+  "id": "jellies--ruins-of-tapoyauik-chilled-jellies",
+  "name": "Ruins of Tapoyauik (chilled jellies)",
+  "taskId": "jellies",
+  "monsterId": 13799,
+  "entrance": {
+   "x": 1654,
+   "y": 9654,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot"
+  ],
+  "skillReqs": {},
+  "questReqs": [
+   "THE_HEART_OF_DARKNESS"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "jellies--grimstone-dungeon-chilled-jellies",
+  "name": "Grimstone Dungeon (chilled jellies)",
+  "taskId": "jellies",
+  "monsterId": 13799,
+  "entrance": {
+   "x": 2902,
+   "y": 10449,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot"
+  ],
+  "skillReqs": {
+   "sailing": 87
+  },
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
   "id": "jungle-horrors--mos-le-harmless",
   "name": "Mos Le'Harmless",
   "taskId": "jungle-horrors",
@@ -1507,12 +2835,12 @@
   "taskId": "kalphite",
   "monsterId": 957,
   "entrance": {
-   "x": 3205,
+   "x": 3493,
    "y": 9510,
-   "plane": 0
+   "plane": 2
   },
   "tags": [
-   "Single-combat",
+   "Multi-combat",
    "Cannon allowed"
   ],
   "skillReqs": {},
@@ -1527,12 +2855,7 @@
   ],
   "overheadSeconds": 4.0,
   "killSpeedFactor": 1.2,
-  "bonusGpPerKill": 0.0,
-  "route": {
-   "x": 3228,
-   "y": 3107,
-   "plane": 0
-  }
+  "bonusGpPerKill": 0.0
  },
  {
   "id": "kalphite--kalphite-cave-task-only",
@@ -1540,12 +2863,12 @@
   "taskId": "kalphite",
   "monsterId": 958,
   "entrance": {
-   "x": 3379,
+   "x": 3316,
    "y": 9502,
    "plane": 0
   },
   "tags": [
-   "Single-combat",
+   "Multi-combat",
    "Cannon allowed"
   ],
   "skillReqs": {},
@@ -1553,12 +2876,35 @@
   "itemReqs": [],
   "overheadSeconds": 4.0,
   "killSpeedFactor": 1.2,
-  "bonusGpPerKill": 0.0,
-  "route": {
-   "x": 3321,
-   "y": 3122,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "kalphite--kalphite-lair-kalphite-queen",
+  "name": "Kalphite Lair (Kalphite Queen)",
+  "taskId": "kalphite",
+  "monsterId": 963,
+  "entrance": {
+   "x": 3508,
+   "y": 9493,
    "plane": 0
-  }
+  },
+  "tags": [
+   "Boss",
+   "Multi-combat"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [
+   {
+    "name": "rope",
+    "itemIds": [
+     954
+    ]
+   }
+  ],
+  "overheadSeconds": 60.0,
+  "killSpeedFactor": 0.7,
+  "bonusGpPerKill": 0.0
  },
  {
   "id": "kurask--fremennik-slayer-dungeon",
@@ -1593,8 +2939,7 @@
   },
   "tags": [
    "Single-combat",
-   "Safespot",
-   "Cannon allowed"
+   "Safespot"
   ],
   "skillReqs": {},
   "questReqs": [
@@ -1603,10 +2948,33 @@
   "itemReqs": [],
   "overheadSeconds": 4.0,
   "killSpeedFactor": 1.2,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "kurask--kurask-lair",
+  "name": "Kurask Lair",
+  "taskId": "kurask",
+  "monsterId": 410,
+  "entrance": {
+   "x": 1181,
+   "y": 9192,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot"
+  ],
+  "skillReqs": {
+   "sailing": 58
+  },
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
   "bonusGpPerKill": 0.0,
   "route": {
-   "x": 3225,
-   "y": 6046,
+   "x": 1192,
+   "y": 2784,
    "plane": 0
   }
  },
@@ -1695,6 +3063,29 @@
   "tags": [
    "Single-combat",
    "Safespot",
+   "Cannon allowed",
+   "Few spawns"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.2,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "lesser-demons--karamja-volcano-dungeon",
+  "name": "Karamja Volcano dungeon",
+  "taskId": "lesser-demons",
+  "monsterId": 2005,
+  "entrance": {
+   "x": 2836,
+   "y": 9558,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
    "Cannon allowed"
   ],
   "skillReqs": {},
@@ -1702,6 +3093,190 @@
   "itemReqs": [],
   "overheadSeconds": 4.0,
   "killSpeedFactor": 1.2,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "lesser-demons--sisterhood-sanctuary",
+  "name": "Sisterhood Sanctuary",
+  "taskId": "lesser-demons",
+  "monsterId": 2005,
+  "entrance": {
+   "x": 3849,
+   "y": 9749,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [
+   "PRIEST_IN_PERIL"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.2,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "lesser-demons--isle-of-souls-dungeon",
+  "name": "Isle of Souls Dungeon",
+  "taskId": "lesser-demons",
+  "monsterId": 2005,
+  "entrance": {
+   "x": 2152,
+   "y": 9332,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed",
+   "Few spawns"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.2,
+  "bonusGpPerKill": 0.0,
+  "route": {
+   "x": 2310,
+   "y": 2918,
+   "plane": 0
+  }
+ },
+ {
+  "id": "lesser-demons--charred-dungeon",
+  "name": "Charred Dungeon",
+  "taskId": "lesser-demons",
+  "monsterId": 2005,
+  "entrance": {
+   "x": 2631,
+   "y": 8836,
+   "plane": 0
+  },
+  "tags": [
+   "Multi-combat",
+   "Cannon allowed"
+  ],
+  "skillReqs": {
+   "sailing": 60
+  },
+  "questReqs": [],
+  "itemReqs": [
+   {
+    "name": "rope",
+    "itemIds": [
+     954
+    ]
+   }
+  ],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.4,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "lesser-demons--god-wars-dungeon-zakl-n-gritch",
+  "name": "God Wars Dungeon (Zakl'n Gritch)",
+  "taskId": "lesser-demons",
+  "monsterId": 3131,
+  "entrance": {
+   "x": 2919,
+   "y": 5327,
+   "plane": 2
+  },
+  "tags": [
+   "Boss",
+   "Multi-combat"
+  ],
+  "skillReqs": {
+   "hitpoints": 70
+  },
+  "questReqs": [
+   "DEATH_PLATEAU"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 150.0,
+  "killSpeedFactor": 0.8,
+  "bonusGpPerKill": 0.0,
+  "route": {
+   "x": 2925,
+   "y": 5333,
+   "plane": 2
+  }
+ },
+ {
+  "id": "lesser-demons--lava-maze",
+  "name": "Lava Maze",
+  "taskId": "lesser-demons",
+  "monsterId": 2005,
+  "entrance": {
+   "x": 3091,
+   "y": 3861,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed",
+   "Wilderness",
+   "Few spawns"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.2,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "lesser-demons--demonic-ruins",
+  "name": "Demonic Ruins (south-east)",
+  "taskId": "lesser-demons",
+  "monsterId": 2005,
+  "entrance": {
+   "x": 3311,
+   "y": 3845,
+   "plane": 0
+  },
+  "tags": [
+   "Multi-combat",
+   "Safespot",
+   "Cannon allowed",
+   "Wilderness",
+   "Few spawns"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.4,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "lesser-demons--king-black-dragon-lair-entrance",
+  "name": "King Black Dragon Lair entrance",
+  "taskId": "lesser-demons",
+  "monsterId": 2005,
+  "entrance": {
+   "x": 3016,
+   "y": 3848,
+   "plane": 0
+  },
+  "tags": [
+   "Multi-combat",
+   "Safespot",
+   "Cannon allowed",
+   "Wilderness",
+   "Few spawns"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.4,
   "bonusGpPerKill": 0.0
  },
  {
@@ -1726,12 +3301,7 @@
   "itemReqs": [],
   "overheadSeconds": 4.0,
   "killSpeedFactor": 1.2,
-  "bonusGpPerKill": 0.0,
-  "route": {
-   "x": 1393,
-   "y": 9567,
-   "plane": 1
-  }
+  "bonusGpPerKill": 0.0
  },
  {
   "id": "lesser-nagua--ruins-of-tapoyauik",
@@ -1744,9 +3314,7 @@
    "plane": 0
   },
   "tags": [
-   "Single-combat",
-   "Safespot",
-   "Cannon allowed"
+   "Single-combat"
   ],
   "skillReqs": {},
   "questReqs": [
@@ -1755,6 +3323,56 @@
   "itemReqs": [],
   "overheadSeconds": 4.0,
   "killSpeedFactor": 1.2,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "lesser-nagua--crypt-of-tonali-sun-chamber",
+  "name": "Crypt of Tonali (Sun Chamber)",
+  "taskId": "lesser-nagua",
+  "monsterId": 14420,
+  "entrance": {
+   "x": 1326,
+   "y": 9443,
+   "plane": 1
+  },
+  "tags": [
+   "Multi-combat",
+   "Safespot"
+  ],
+  "skillReqs": {},
+  "questReqs": [
+   "THE_FINAL_DAWN"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.2,
+  "bonusGpPerKill": 0.0,
+  "route": {
+   "x": 1309,
+   "y": 3104,
+   "plane": 0
+  }
+ },
+ {
+  "id": "lesser-nagua--ruins-of-tapoyauik-amoxliatl",
+  "name": "Ruins of Tapoyauik (Amoxliatl)",
+  "taskId": "lesser-nagua",
+  "monsterId": 13685,
+  "entrance": {
+   "x": 1616,
+   "y": 9635,
+   "plane": 0
+  },
+  "tags": [
+   "Boss"
+  ],
+  "skillReqs": {},
+  "questReqs": [
+   "THE_HEART_OF_DARKNESS"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 15.0,
+  "killSpeedFactor": 0.85,
   "bonusGpPerKill": 0.0,
   "route": {
    "x": 1693,
@@ -1821,12 +3439,54 @@
   "itemReqs": [],
   "overheadSeconds": 4.0,
   "killSpeedFactor": 1.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "lizardmen--lizardman-caves-shamans-task-only",
+  "name": "Lizardman Caves (shamans, task only)",
+  "taskId": "lizardmen",
+  "monsterId": 6766,
+  "entrance": {
+   "x": 1307,
+   "y": 9935,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
   "bonusGpPerKill": 0.0,
   "route": {
    "x": 1304,
-   "y": 3663,
+   "y": 9944,
    "plane": 0
   }
+ },
+ {
+  "id": "lizardmen--lizardman-canyon-west-shamans",
+  "name": "Lizardman Canyon (west, shamans)",
+  "taskId": "lizardmen",
+  "monsterId": 6766,
+  "entrance": {
+   "x": 1434,
+   "y": 3711,
+   "plane": 0
+  },
+  "tags": [
+   "Multi-combat",
+   "Cannon allowed",
+   "Few spawns"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.4,
+  "bonusGpPerKill": 0.0
  },
  {
   "id": "mutated-zygomites--zanaris-east-of-the-furnace",
@@ -1840,7 +3500,8 @@
   },
   "tags": [
    "Single-combat",
-   "Cannon allowed"
+   "Cannon allowed",
+   "Few spawns"
   ],
   "skillReqs": {},
   "questReqs": [
@@ -1864,7 +3525,8 @@
   "tags": [
    "Single-combat",
    "Safespot",
-   "Cannon allowed"
+   "Cannon allowed",
+   "Few spawns"
   ],
   "skillReqs": {},
   "questReqs": [
@@ -1900,10 +3562,34 @@
   "bonusGpPerKill": 0.0
  },
  {
+  "id": "mutated-zygomites--stalker-den-ancient-zygomites",
+  "name": "Stalker Den (ancient zygomites)",
+  "taskId": "mutated-zygomites",
+  "monsterId": 7797,
+  "entrance": {
+   "x": 1311,
+   "y": 9790,
+   "plane": 0
+  },
+  "tags": [
+   "Multi-combat",
+   "Safespot",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [
+   "SHADOWS_OF_CUSTODIA"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.4,
+  "bonusGpPerKill": 0.0
+ },
+ {
   "id": "nechryael--slayer-tower-top-floor",
   "name": "Slayer Tower (top floor)",
   "taskId": "nechryael",
-  "monsterId": 11,
+  "monsterId": 8,
   "entrance": {
    "x": 3443,
    "y": 3570,
@@ -1986,6 +3672,60 @@
   "skillReqs": {},
   "questReqs": [],
   "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.4,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "nechryael--iorwerth-dungeon-greater-nechryael",
+  "name": "Iorwerth Dungeon (greater nechryael)",
+  "taskId": "nechryael",
+  "monsterId": 7278,
+  "entrance": {
+   "x": 3223,
+   "y": 12427,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [
+   "SONG_OF_THE_ELVES"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.2,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "nechryael--charred-dungeon",
+  "name": "Charred Dungeon",
+  "taskId": "nechryael",
+  "monsterId": 8,
+  "entrance": {
+   "x": 2711,
+   "y": 8878,
+   "plane": 0
+  },
+  "tags": [
+   "Multi-combat",
+   "Safespot",
+   "Cannon allowed"
+  ],
+  "skillReqs": {
+   "sailing": 60
+  },
+  "questReqs": [],
+  "itemReqs": [
+   {
+    "name": "rope",
+    "itemIds": [
+     954
+    ]
+   }
+  ],
   "overheadSeconds": 4.0,
   "killSpeedFactor": 1.4,
   "bonusGpPerKill": 0.0
@@ -2074,6 +3814,10 @@
    "Wilderness"
   ],
   "skillReqs": {},
+  "anySkillReqs": {
+   "agility": 60,
+   "strength": 60
+  },
   "questReqs": [],
   "itemReqs": [],
   "overheadSeconds": 4.0,
@@ -2083,6 +3827,35 @@
    "x": 3066,
    "y": 10150,
    "plane": 0
+  }
+ },
+ {
+  "id": "spiritual-creatures--god-wars-dungeon-ancient-prison",
+  "name": "God Wars Dungeon (Ancient Prison)",
+  "taskId": "spiritual-creatures",
+  "monsterId": 11291,
+  "entrance": {
+   "x": 2873,
+   "y": 5218,
+   "plane": 0
+  },
+  "tags": [
+   "Multi-combat",
+   "Safespot"
+  ],
+  "skillReqs": {},
+  "questReqs": [
+   "DEATH_PLATEAU",
+   "THE_FROZEN_DOOR"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.2,
+  "bonusGpPerKill": 0.0,
+  "route": {
+   "x": 2884,
+   "y": 5280,
+   "plane": 2
   }
  },
  {
@@ -2126,6 +3899,101 @@
   "itemReqs": [],
   "overheadSeconds": 4.0,
   "killSpeedFactor": 1.2,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "trolls--northern-jatizso-and-neitiznot-ice-trolls",
+  "name": "Northern Jatizso and Neitiznot (ice trolls)",
+  "taskId": "trolls",
+  "monsterId": 5829,
+  "entrance": {
+   "x": 2351,
+   "y": 3865,
+   "plane": 0
+  },
+  "tags": [
+   "Multi-combat",
+   "Safespot",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [
+   "THE_FREMENNIK_TRIALS"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.4,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "trolls--south-of-mount-quidamortem",
+  "name": "South of Mount Quidamortem",
+  "taskId": "trolls",
+  "monsterId": 936,
+  "entrance": {
+   "x": 1228,
+   "y": 3500,
+   "plane": 0
+  },
+  "tags": [
+   "Multi-combat",
+   "Safespot",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.4,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "trolls--troll-stronghold-outside",
+  "name": "Troll Stronghold (outside)",
+  "taskId": "trolls",
+  "monsterId": 936,
+  "entrance": {
+   "x": 2847,
+   "y": 3676,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [
+   "DEATH_PLATEAU"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.2,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "trolls--wyrmscraig-cavern",
+  "name": "Wyrmscraig Cavern",
+  "taskId": "trolls",
+  "monsterId": 936,
+  "entrance": {
+   "x": 2587,
+   "y": 8590,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot"
+  ],
+  "skillReqs": {
+   "sailing": 62
+  },
+  "questReqs": [
+   "FALLEN_FROM_GRACE"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
   "bonusGpPerKill": 0.0
  },
  {
@@ -2210,6 +4078,38 @@
   "bonusGpPerKill": 0.0
  },
  {
+  "id": "tzhaar--mor-ul-rek-inner-city-tzhaar-ket-lvl-221",
+  "name": "Mor Ul Rek inner city (TzHaar-Ket lvl 221)",
+  "taskId": "tzhaar",
+  "monsterId": 7679,
+  "entrance": {
+   "x": 2499,
+   "y": 5099,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [
+   {
+    "name": "fire cape",
+    "itemIds": [
+     6570,
+     20445,
+     24223,
+     13329,
+     20447,
+     24134
+    ]
+   }
+  ],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
   "id": "vampyres--haunted-woods",
   "name": "Haunted Woods",
   "taskId": "vampyres",
@@ -2285,6 +4185,97 @@
    "y": 5312,
    "plane": 2
   }
+ },
+ {
+  "id": "vampyres--darkmeyer-vyrewatch-sentinels",
+  "name": "Darkmeyer (Vyrewatch Sentinels)",
+  "taskId": "vampyres",
+  "monsterId": 9756,
+  "entrance": {
+   "x": 3605,
+   "y": 3360,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat"
+  ],
+  "skillReqs": {},
+  "questReqs": [
+   "SINS_OF_THE_FATHER"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "vampyres--meiyerditch-vyrewatch",
+  "name": "Meiyerditch (vyrewatch)",
+  "taskId": "vampyres",
+  "monsterId": 3710,
+  "entrance": {
+   "x": 3626,
+   "y": 3224,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat"
+  ],
+  "skillReqs": {},
+  "questReqs": [
+   "DARKNESS_OF_HALLOWVALE"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "vampyres--slepe-vyrewatch",
+  "name": "Slepe (vyrewatch)",
+  "taskId": "vampyres",
+  "monsterId": 3709,
+  "entrance": {
+   "x": 3728,
+   "y": 3374,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot"
+  ],
+  "skillReqs": {},
+  "questReqs": [
+   "PRIEST_IN_PERIL"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "vampyres--burgh-de-rott-east-juvinates",
+  "name": "Burgh de Rott (east, juvinates)",
+  "taskId": "vampyres",
+  "monsterId": 4427,
+  "entrance": {
+   "x": 3572,
+   "y": 3216,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [
+   "IN_AID_OF_THE_MYREQUE"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.2,
+  "bonusGpPerKill": 0.0
  },
  {
   "id": "warped-creatures--poison-waste-dungeon-main-level-tortoises",
@@ -2412,5 +4403,87 @@
    "y": 3824,
    "plane": 0
   }
+ },
+ {
+  "id": "wyrms--wyrmscraig-wyrmling-nest",
+  "name": "Wyrmscraig (wyrmling nest)",
+  "taskId": "wyrms",
+  "monsterId": 16296,
+  "entrance": {
+   "x": 2603,
+   "y": 2200,
+   "plane": 0
+  },
+  "tags": [
+   "Multi-combat",
+   "Safespot",
+   "Cannon allowed"
+  ],
+  "skillReqs": {
+   "sailing": 62
+  },
+  "questReqs": [
+   "FALLEN_FROM_GRACE"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.4,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "wyrms--wyrmscraig-cavern",
+  "name": "Wyrmscraig Cavern",
+  "taskId": "wyrms",
+  "monsterId": 8611,
+  "entrance": {
+   "x": 2614,
+   "y": 8619,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Cannon allowed",
+   "Few spawns"
+  ],
+  "skillReqs": {
+   "sailing": 62
+  },
+  "questReqs": [
+   "FALLEN_FROM_GRACE"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.2,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "wyrms--charred-dungeon-lava-strykewyrms",
+  "name": "Charred Dungeon (lava strykewyrms)",
+  "taskId": "wyrms",
+  "monsterId": 15500,
+  "entrance": {
+   "x": 2726,
+   "y": 8882,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot"
+  ],
+  "skillReqs": {
+   "sailing": 60
+  },
+  "questReqs": [],
+  "itemReqs": [
+   {
+    "name": "rope",
+    "itemIds": [
+     954
+    ]
+   }
+  ],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "bonusGpPerKill": 0.0
  }
 ]

@@ -848,7 +848,8 @@ public class SlayerCompanionPlugin extends Plugin
 			upgradePrice(u.getItem().getItemId()), this::skillLevel, questsDone::contains,
 			SlayerCompanionPlugin::questName)).orElse(null);
 		prepModel = PrepModel.build(c, selectedMonster, safespot, owned, style, best, upgrade, upgradeFacts,
-			highlighting, Instant.now(), Boosts.note(stats, style));
+			highlighting, Instant.now(), Boosts.note(stats, style),
+			selectedLocation != null && selectedLocation.isWilderness());
 		showSetupInBank();
 		whereModel = WhereToGoModel.build(ranked, selectedId, task.getName(), style);
 	}
@@ -1198,12 +1199,16 @@ public class SlayerCompanionPlugin extends Plugin
 		{
 			clientThread.invoke(() ->
 			{
-				String json = SafespotExport.export(gson, safespots);
 				int count = safespots.exportableCount();
+				// Nothing to export: leave the clipboard alone and say how to mark one.
+				String json = count > 0 ? SafespotExport.export(gson, safespots) : null;
 				SlayerCompanionPanel target = panel;
 				SwingUtilities.invokeLater(() ->
 				{
-					Toolkit.getDefaultToolkit().getSystemClipboard().setContents(new StringSelection(json), null);
+					if (json != null)
+					{
+						Toolkit.getDefaultToolkit().getSystemClipboard().setContents(new StringSelection(json), null);
+					}
 					if (target != null)
 					{
 						target.showWhereMessage(WhereToGoModel.copiedMessage(count));

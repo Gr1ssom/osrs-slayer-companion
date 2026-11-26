@@ -72,4 +72,25 @@ public class RequirementsTest
 		owned.updateBank(Collections.singletonMap(22951, 1), Instant.now());
 		assertEquals(Optional.empty(), reason(l, 99, true, owned));
 	}
+
+	@Test
+	public void anyOneOfSeveralSkillsIsEnough()
+	{
+		Location l = loc();
+		java.util.Map<String, Integer> any = new java.util.HashMap<>();
+		any.put("strength", 60);
+		any.put("agility", 60);
+		l.setAnySkillReqs(any);
+		java.util.Map<String, Integer> levels = new java.util.HashMap<>();
+		levels.put("agility", 59);
+		levels.put("strength", 59);
+		java.util.function.Function<java.util.Map<String, Integer>, Optional<String>> check = lv ->
+			Requirements.lockReason(l, s -> lv.getOrDefault(s, -1), q -> true, q -> q, new OwnedItems());
+		assertEquals(Optional.of("Needs 60 Agility or 60 Strength"), check.apply(levels));
+		levels.put("strength", 60);
+		assertEquals(Optional.empty(), check.apply(levels));
+		levels.remove("strength");
+		// An unknown level never locks.
+		assertEquals(Optional.empty(), check.apply(levels));
+	}
 }

@@ -15,6 +15,8 @@ class TagPill extends JLabel
 		BLUE(Ui.BLUE, new Color(0x2f5a80)),
 		/** Yellow: bonus drops, money. */
 		GOLD(Ui.YELLOW, new Color(0x6b5a1c)),
+		/** Orange: boss. */
+		BOSS(Ui.ORANGE, new Color(0x7a4a14)),
 		/** Red: risk. */
 		BAD(Ui.BAD, new Color(0x7a2a20)),
 		NEUTRAL(Ui.MUTED, Ui.EDGE_LIGHT);

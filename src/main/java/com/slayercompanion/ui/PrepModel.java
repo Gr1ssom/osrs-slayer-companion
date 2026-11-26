@@ -10,6 +10,7 @@ import com.slayercompanion.gear.OwnedItems;
 import com.slayercompanion.gear.SetupLayout;
 import com.slayercompanion.gear.Style;
 import com.slayercompanion.gear.WeaponEffects;
+import com.slayercompanion.session.FoodItems;
 import com.slayercompanion.task.CurrentTask;
 import java.time.Duration;
 import java.time.Instant;
@@ -35,6 +36,7 @@ public class PrepModel
 	static final String OPEN_BANK = "Open your bank to load gear";
 	static final String UNTRADEABLE = "Untradeable";
 	static final String NO_REQUIREMENTS = "No requirements";
+	static final String FOOD = "Food";
 	private static final String[] SLOT_ORDER = {"weapon", "shield", "head", "body", "legs", "neck", "cape", "ammo",
 		"hands", "feet", "ring"};
 	private static final String[] MELEE_TYPES = {"stab", "slash", "crush"};
@@ -207,6 +209,15 @@ public class PrepModel
 		Style style, Optional<Loadout> bestGear, Optional<GearOptimizer.Upgrade> bestUpgrade, UpgradeFacts facts,
 		boolean highlighting, Instant now, String boostNote)
 	{
+		return build(current, monster, hasSafespot, owned, style, bestGear, bestUpgrade, facts, highlighting, now,
+			boostNote, false);
+	}
+
+	/** @param wilderness the selected location is in the Wilderness, so blighted food counts as food */
+	public static PrepModel build(CurrentTask current, Monster monster, boolean hasSafespot, OwnedItems owned,
+		Style style, Optional<Loadout> bestGear, Optional<GearOptimizer.Upgrade> bestUpgrade, UpgradeFacts facts,
+		boolean highlighting, Instant now, String boostNote, boolean wilderness)
+	{
 		Optional<Loadout> best = gateOnBank(owned, bestGear);
 		Optional<GearOptimizer.Upgrade> upgrade = gateOnBank(owned, bestUpgrade);
 		SlayerTask task = current.getTask();
@@ -221,8 +232,15 @@ public class PrepModel
 		List<BringLine> bring = new ArrayList<>();
 		List<Integer> bringIds = new ArrayList<>();
 		addBring(task.getRequiredItems(), owned, bring, highlight, bringIds);
-		addBring(task.getRecommendedSupplies().isEmpty() ? Supplies.derive(monster, hasSafespot)
-			: task.getRecommendedSupplies(), owned, bring, highlight, bringIds);
+		if (task.getRecommendedSupplies().isEmpty())
+		{
+			addFood(owned, wilderness, bring, highlight, bringIds);
+			addBring(Supplies.derive(monster, hasSafespot), owned, bring, highlight, bringIds);
+		}
+		else
+		{
+			addBring(task.getRecommendedSupplies(), owned, bring, highlight, bringIds);
+		}
 		Map<String, Integer> slotIds = new HashMap<>();
 
 		List<Slot> slots = new ArrayList<>();
@@ -293,6 +311,30 @@ public class PrepModel
 			out.add(new Need(facts.getQuestName().apply(q), facts.getQuestDone().test(q)));
 		}
 		return out;
+	}
+
+	/**
+	 * One food, not a sum of every kind: the line's count and the bank tab show the same item
+	 * ({@link FoodItems#pick}). Missing food is pictured as a shark.
+	 */
+	private static void addFood(OwnedItems owned, boolean wilderness, List<BringLine> out, Set<Integer> highlight,
+		List<Integer> setupIds)
+	{
+		Optional<FoodItems.Food> pick = FoodItems.pick(owned::count, wilderness);
+		if (pick.isPresent())
+		{
+			FoodItems.Food f = pick.get();
+			highlight.add(f.getItemId());
+			setupIds.add(f.getItemId());
+			out.add(new BringLine(FOOD + ": " + f.getDisplayName(), owned.count(f.getItemId()) + " in bank", true,
+				f.getItemId()));
+		}
+		else
+		{
+			int placeholder = FoodItems.Food.SHARK.getItemId();
+			setupIds.add(placeholder);
+			out.add(new BringLine(FOOD, "Missing", false, placeholder));
+		}
 	}
 
 	private static void addBring(List<ItemNeed> needs, OwnedItems owned, List<BringLine> out, Set<Integer> highlight,

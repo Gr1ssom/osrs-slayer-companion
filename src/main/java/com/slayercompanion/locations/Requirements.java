@@ -3,8 +3,11 @@ package com.slayercompanion.locations;
 import com.slayercompanion.data.ItemNeed;
 import com.slayercompanion.data.Location;
 import com.slayercompanion.gear.OwnedItems;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.TreeMap;
 import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.function.ToIntFunction;
@@ -30,10 +33,13 @@ public final class Requirements
 			int level = skillLevel.applyAsInt(req.getKey());
 			if (level >= 0 && level < req.getValue())
 			{
-				String skill = req.getKey().isEmpty() ? req.getKey()
-					: Character.toUpperCase(req.getKey().charAt(0)) + req.getKey().substring(1);
-				return Optional.of("Needs " + req.getValue() + " " + skill);
+				return Optional.of("Needs " + req.getValue() + " " + skillName(req.getKey()));
 			}
+		}
+		Optional<String> any = anySkillReason(l.getAnySkillReqs(), skillLevel);
+		if (any.isPresent())
+		{
+			return any;
 		}
 		for (String quest : l.getQuestReqs())
 		{
@@ -50,5 +56,30 @@ public final class Requirements
 			}
 		}
 		return Optional.empty();
+	}
+
+	/** Locked only when every alternative is known to be short ("Needs 60 Agility or 60 Strength"). */
+	private static Optional<String> anySkillReason(Map<String, Integer> any, ToIntFunction<String> skillLevel)
+	{
+		if (any == null || any.isEmpty())
+		{
+			return Optional.empty();
+		}
+		List<String> needs = new ArrayList<>();
+		for (Map.Entry<String, Integer> req : new TreeMap<>(any).entrySet())
+		{
+			int level = skillLevel.applyAsInt(req.getKey());
+			if (level < 0 || level >= req.getValue())
+			{
+				return Optional.empty();
+			}
+			needs.add(req.getValue() + " " + skillName(req.getKey()));
+		}
+		return Optional.of("Needs " + String.join(" or ", needs));
+	}
+
+	private static String skillName(String key)
+	{
+		return key.isEmpty() ? key : Character.toUpperCase(key.charAt(0)) + key.substring(1);
 	}
 }

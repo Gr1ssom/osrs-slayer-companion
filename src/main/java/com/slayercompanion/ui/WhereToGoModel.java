@@ -1,5 +1,6 @@
 package com.slayercompanion.ui;
 
+import com.slayercompanion.data.Location;
 import com.slayercompanion.gear.Style;
 import com.slayercompanion.locations.RankedLocation;
 import java.util.ArrayList;
@@ -14,10 +15,11 @@ public class WhereToGoModel
 {
 	static final String NO_SAFESPOT = "No known safespot";
 	private static final String DATA_SAFESPOT_TAG = "Safespot";
+	static final Tag BOSS = new Tag("Boss", TagKind.BOSS);
 
 	public enum TagKind
 	{
-		NORMAL, SAFE, NO_SAFE, BLUE, GOLD, RISK, LOCK
+		NORMAL, SAFE, NO_SAFE, BLUE, GOLD, RISK, LOCK, BOSS
 	}
 
 	@Value
@@ -42,6 +44,8 @@ public class WhereToGoModel
 		String why;
 		boolean locked;
 		boolean selected;
+		/** Boss-tagged location; usable rows also carry a "Boss" tag first, locked rows show it by the name. */
+		boolean boss;
 	}
 
 	boolean noTask;
@@ -75,9 +79,17 @@ public class WhereToGoModel
 		return routed ? null : "Shortest Path plugin not installed";
 	}
 
+	public static final String NO_SAFESPOTS_MESSAGE =
+		"No safespots marked yet. Shift + right-click a tile and choose 'Mark safespot' to add one.";
+
+	/** Export result; with nothing to export, says how to mark a spot instead. */
 	public static String copiedMessage(int count)
 	{
-		return "Copied " + count + " safespots";
+		if (count <= 0)
+		{
+			return NO_SAFESPOTS_MESSAGE;
+		}
+		return "Copied " + count + (count == 1 ? " safespot" : " safespots");
 	}
 
 	/** The preferred id if it is one of the rows, otherwise the recommended (top) row; null when there are none. */
@@ -122,14 +134,14 @@ public class WhereToGoModel
 			{
 				rows.add(new Row(id, r.getLocation().getName(), "—",
 					Collections.singletonList(new Tag(r.getLockedReason(), TagKind.LOCK)),
-					null, null, 0, 0, false, null, true, isSelected));
+					null, null, 0, 0, false, null, true, isSelected, r.getLocation().isBoss()));
 				continue;
 			}
 			rows.add(new Row(id, r.getLocation().getName(),
 				Format.travel(r.getTravelSeconds()) + (r.isRecommended() ? " away" : ""),
 				tags(r), Format.compact(r.getXpPerHour()), Format.compact(r.getGpPerHour()),
 				maxXp > 0 ? r.getXpPerHour() / maxXp : 0, maxGp > 0 ? r.getGpPerHour() / maxGp : 0,
-				r.isRecommended(), r.isRecommended() ? r.getWhy() : null, false, isSelected));
+				r.isRecommended(), r.isRecommended() ? r.getWhy() : null, false, isSelected, r.getLocation().isBoss()));
 		}
 		return new WhereToGoModel(false, null, taskName, taskName == null ? null : subtitle(style), rows, selected,
 			"XP/hr and GP/hr are estimates");
@@ -138,9 +150,18 @@ public class WhereToGoModel
 	private static List<Tag> tags(RankedLocation r)
 	{
 		List<Tag> out = new ArrayList<>();
+		if (r.getLocation().isBoss())
+		{
+			out.add(BOSS);
+		}
 		out.add(r.isHasSafespot() ? new Tag("Safespot", TagKind.SAFE) : new Tag(NO_SAFESPOT, TagKind.NO_SAFE));
 		for (String t : r.getLocation().getTags())
 		{
+			if (Location.BOSS_TAG.equalsIgnoreCase(t))
+			{
+				// Already shown first.
+				continue;
+			}
 			if (DATA_SAFESPOT_TAG.equalsIgnoreCase(t))
 			{
 				// Whether we can show a spot comes from the safespot store, not the wiki tag.
@@ -154,6 +175,10 @@ public class WhereToGoModel
 	/** A data tag with its short display text and colour ("Multi-combat" -> blue "Multi"). */
 	static Tag tag(String t)
 	{
+		if (Location.BOSS_TAG.equalsIgnoreCase(t))
+		{
+			return BOSS;
+		}
 		if ("Multi-combat".equalsIgnoreCase(t))
 		{
 			return new Tag("Multi", TagKind.BLUE);
@@ -165,6 +190,10 @@ public class WhereToGoModel
 		if ("Cannon allowed".equalsIgnoreCase(t))
 		{
 			return new Tag("Cannon", TagKind.NORMAL);
+		}
+		if (Location.FEW_SPAWNS_TAG.equalsIgnoreCase(t))
+		{
+			return new Tag(Location.FEW_SPAWNS_TAG, TagKind.NORMAL);
 		}
 		if ("Wilderness".equalsIgnoreCase(t))
 		{

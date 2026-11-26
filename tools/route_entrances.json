@@ -15,5 +15,19 @@
   "Waterfall Dungeon": {"x": 2511, "y": 3463, "plane": 0},
   "Brimhaven Dungeon": {"x": 2713, "y": 9564, "plane": 0},
   "Neypotzli": {"x": 1393, "y": 9567, "plane": 1},
-  "Wilderness God Wars Dungeon": {"x": 3066, "y": 10150, "plane": 0}
+  "Wilderness God Wars Dungeon": {"x": 3066, "y": 10150, "plane": 0},
+  "God Wars Dungeon (Kree'arra)": {"x": 2839, "y": 5295, "plane": 2},
+  "God Wars Dungeon (K'ril Tsutsaroth)": {"x": 2925, "y": 5332, "plane": 2},
+  "God Wars Dungeon (Balfrug Kreeyath)": {"x": 2925, "y": 5332, "plane": 2},
+  "God Wars Dungeon (Zakl'n Gritch)": {"x": 2925, "y": 5332, "plane": 2},
+  "God Wars Dungeon (Ancient Prison)": {"x": 2884, "y": 5279, "plane": 2},
+  "Isle of Souls Dungeon": {"x": 2308, "y": 2918, "plane": 0},
+  "Ogre Enclave": {"x": 2504, "y": 3037, "plane": 0},
+  "Buccaneers' Laboratory": {"x": 2075, "y": 3688, "plane": 0},
+  "Kurask Lair": {"x": 1190, "y": 2785, "plane": 0},
+  "Crypt of Tonali": {"x": 1309, "y": 3104, "plane": 0},
+  "Lizardman Caves": {"x": 1304, "y": 9944, "plane": 0},
+  "Ungael": {"x": 2641, "y": 3697, "plane": 0},
+  "Waterbirth Island Dungeon": {"x": 2519, "y": 3738, "plane": 0},
+  "Crash Site Cavern": {"x": 2436, "y": 3520, "plane": 0}
 }
