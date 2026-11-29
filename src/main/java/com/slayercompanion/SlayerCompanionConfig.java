@@ -11,6 +11,7 @@ public interface SlayerCompanionConfig extends Config
 {
 	String GROUP = "slayercompanion";
 	String MIN_LOOT_VALUE_KEY = "minLootValue";
+	String SHOW_OVERLAY_KEY = "showTaskOverlay";
 
 	/** Per-account (RS profile) keys, written with ConfigManager.setRSProfileConfiguration. */
 	String OWNED_ITEMS_KEY = "ownedItems";
@@ -46,5 +47,29 @@ public interface SlayerCompanionConfig extends Config
 	default RankBy rankBy()
 	{
 		return RankBy.FASTEST_XP;
+	}
+
+	@ConfigItem(
+		keyName = SHOW_OVERLAY_KEY,
+		name = "Show task overlay",
+		description = "A small ring on the game screen with kills left, time left and kills per hour,"
+			+ " for when the sidebar is closed. Drag it anywhere like other overlays.",
+		position = 2
+	)
+	default boolean showTaskOverlay()
+	{
+		return true;
+	}
+
+	@ConfigItem(
+		keyName = "taskOverlayWarnings",
+		name = "Overlay supply warnings",
+		description = "Show a warning under the task overlay when food, prayer, cannonballs or a finishing item"
+			+ " won't last until the task ends.",
+		position = 3
+	)
+	default boolean taskOverlayWarnings()
+	{
+		return true;
 	}
 }

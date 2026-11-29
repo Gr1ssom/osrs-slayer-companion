@@ -38,6 +38,8 @@ import com.slayercompanion.ui.BankHighlightOverlay;
 import com.slayercompanion.ui.BankSetupTab;
 import com.slayercompanion.ui.ItemManagerIcons;
 import com.slayercompanion.ui.OnTaskModel;
+import com.slayercompanion.ui.TaskOverlay;
+import com.slayercompanion.ui.TaskOverlayModel;
 import com.slayercompanion.ui.PrepModel;
 import com.slayercompanion.ui.SlayerCompanionPanel;
 import com.slayercompanion.ui.WhereToGoModel;
@@ -184,6 +186,7 @@ public class SlayerCompanionPlugin extends Plugin
 	private SafespotStore safespots;
 	private SafespotMenu safespotMenu;
 	private SafespotOverlay safespotOverlay;
+	private TaskOverlay taskOverlay;
 	private ShortestPath shortestPath;
 	private TravelTimes travelTimes = new TravelTimes();
 	private SlayerCompanionPanel panel;
@@ -283,6 +286,11 @@ public class SlayerCompanionPlugin extends Plugin
 		bankSetupTab.clearLeftovers();
 		overlayManager.add(safespotOverlay);
 		overlayManager.add(bankHighlightOverlay);
+		taskOverlay = new TaskOverlay(config::taskOverlayWarnings);
+		if (config.showTaskOverlay())
+		{
+			overlayManager.add(taskOverlay);
+		}
 
 		panel = new SlayerCompanionPanel(new PanelActions(), new ItemManagerIcons(itemManager));
 		BufferedImage icon = ImageUtil.loadImageResource(SlayerCompanionPlugin.class, "icon.png");
@@ -313,6 +321,7 @@ public class SlayerCompanionPlugin extends Plugin
 		clientThread.invoke(bankSetupTab::hide);
 		overlayManager.remove(safespotOverlay);
 		overlayManager.remove(bankHighlightOverlay);
+		overlayManager.remove(taskOverlay);
 		bankHighlightOverlay.setItems(Collections.emptySet());
 		if (navButton != null)
 		{
@@ -617,6 +626,17 @@ public class SlayerCompanionPlugin extends Plugin
 	@Subscribe
 	public void onConfigChanged(ConfigChanged e)
 	{
+		if (SlayerCompanionConfig.GROUP.equals(e.getGroup()) && SlayerCompanionConfig.SHOW_OVERLAY_KEY.equals(e.getKey()))
+		{
+			if (config.showTaskOverlay())
+			{
+				overlayManager.add(taskOverlay);
+			}
+			else
+			{
+				overlayManager.remove(taskOverlay);
+			}
+		}
 		if (SlayerCompanionConfig.GROUP.equals(e.getGroup())
 			&& (SlayerCompanionConfig.MIN_LOOT_VALUE_KEY.equals(e.getKey())
 				|| SlayerCompanionConfig.RANK_BY_KEY.equals(e.getKey())))
@@ -1249,6 +1269,10 @@ public class SlayerCompanionPlugin extends Plugin
 			return;
 		}
 		OnTaskModel onTask = onTaskModel();
+		if (taskOverlay != null)
+		{
+			taskOverlay.setModel(TaskOverlayModel.from(onTask));
+		}
 		PrepModel prep = prepModel;
 		WhereToGoModel where = whereModel;
 		SwingUtilities.invokeLater(() -> target.update(prep, where, onTask));

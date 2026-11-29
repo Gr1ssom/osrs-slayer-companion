@@ -134,6 +134,7 @@ public final class PanelShots
 		panel.update(prep, where, onTaskZygomites);
 		shoot(panel, SlayerCompanionPanel.Tab.ON_TASK, new File(dir, "ontask-supplies.png"));
 		components(new File(dir, "components.png"));
+		overlayShot(new File(dir, "overlay.png"), onTask, onTaskZygomites);
 
 		PrepModel shown = PrepModel.build(task, Samples.fireGiant(), true, owned, Style.MELEE,
 			Optional.of(Samples.meleeLoadout()), Optional.of(upgrade), true, now);
@@ -202,6 +203,33 @@ public final class PanelShots
 		return WhereToGoModel.build(ranked, null, "Dagannoth", Style.RANGED, by, true,
 			com.slayercompanion.session.CannonSetting.hint(com.slayercompanion.session.CannonSetting.Choice.AUTO,
 				com.slayercompanion.session.CannonOwnership.Source.BANK));
+	}
+
+	/**
+	 * The on-task ring overlay over a plain game-green ground: fire giants (no warning), zygomites with its
+	 * warning chip, and zygomites with warnings turned off.
+	 */
+	private static void overlayShot(File out, OnTaskModel quiet, OnTaskModel warned) throws Exception
+	{
+		int w = 300;
+		int h = 240;
+		java.awt.image.BufferedImage img = new java.awt.image.BufferedImage(w, h, java.awt.image.BufferedImage.TYPE_INT_RGB);
+		java.awt.Graphics2D g = img.createGraphics();
+		g.setPaint(new java.awt.GradientPaint(0, 0, new java.awt.Color(0x4f5a32), w, h, new java.awt.Color(0x2c331d)));
+		g.fillRect(0, 0, w, h);
+		TaskOverlay on = new TaskOverlay(() -> true);
+		TaskOverlay off = new TaskOverlay(() -> false);
+		on.setModel(TaskOverlayModel.from(quiet));
+		g.translate(10, 10);
+		on.render(g);
+		on.setModel(TaskOverlayModel.from(warned));
+		g.translate(0, 82);
+		on.render(g);
+		off.setModel(TaskOverlayModel.from(warned));
+		g.translate(0, 82);
+		off.render(g);
+		g.dispose();
+		ImageIO.write(img, "png", out);
 	}
 
 	/**
