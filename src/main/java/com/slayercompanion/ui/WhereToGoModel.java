@@ -2,6 +2,7 @@ package com.slayercompanion.ui;
 
 import com.slayercompanion.data.Location;
 import com.slayercompanion.gear.Style;
+import com.slayercompanion.locations.RankBy;
 import com.slayercompanion.locations.RankedLocation;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -46,6 +47,12 @@ public class WhereToGoModel
 		boolean selected;
 		/** Boss-tagged location; usable rows also carry a "Boss" tag first, locked rows show it by the name. */
 		boolean boss;
+		/** Plain sentence comparing this spot with the Best pick (or the Best pick with the runner-up); null for none. */
+		String tradeoff;
+		/** The rates include the player's cannon at this spot. */
+		boolean usesCannon;
+		/** Cannoning here and the extra loot covers the cannonballs. */
+		boolean cannonPays;
 	}
 
 	boolean noTask;
@@ -57,21 +64,49 @@ public class WhereToGoModel
 	List<Row> rows;
 	String selectedId;
 	String note;
+	/** The "Rank by" dropdown's current choice. */
+	RankBy rankBy;
+	/** The "Use my cannon" checkbox state. */
+	boolean useCannon;
+	/** Short line under the checkbox ("On because a cannon is in your bank"); null hides it. */
+	String cannonHint;
 
 	public static WhereToGoModel noTask()
 	{
-		return new WhereToGoModel(true, PrepModel.NO_TASK, null, null, Collections.emptyList(), null, null);
+		return new WhereToGoModel(true, PrepModel.NO_TASK, null, null, Collections.emptyList(), null, null,
+			RankBy.FASTEST_XP, false, null);
+	}
+
+	/** Header subtitle for the travel-time order. */
+	public static String subtitle(Style style)
+	{
+		return subtitle(style, RankBy.CLOSEST);
 	}
 
 	/** Header subtitle: the combat style and how the list is ordered (mirrors LocationRanker). */
-	public static String subtitle(Style style)
+	public static String subtitle(Style style, RankBy rankBy)
 	{
+		RankBy by = rankBy == null ? RankBy.FASTEST_XP : rankBy;
+		String order;
+		switch (by)
+		{
+			case MOST_PROFIT:
+				order = "sorted by most profit";
+				break;
+			case CLOSEST:
+				order = style == null || style == Style.MELEE ? "sorted by travel time"
+					: "safespots first, then travel time";
+				break;
+			default:
+				order = "sorted by fastest XP";
+				break;
+		}
 		if (style == null)
 		{
-			return "Sorted by travel time";
+			return Format.capitalize(order);
 		}
 		String name = style.name().charAt(0) + style.name().substring(1).toLowerCase();
-		return name + (style == Style.MELEE ? " · sorted by travel time" : " · safespots first, then travel time");
+		return name + " · " + order;
 	}
 
 	public static String takeMeThereMessage(boolean routed)
@@ -110,9 +145,21 @@ public class WhereToGoModel
 		return build(ranked, preferredId, null, null);
 	}
 
-	/** @param taskName shown as the header title (null for no header); style picks the subtitle. */
+	/** Travel-time order, no cannon. @param taskName shown as the header title (null for no header). */
 	public static WhereToGoModel build(List<RankedLocation> ranked, String preferredId, String taskName, Style style)
 	{
+		return build(ranked, preferredId, taskName, style, RankBy.CLOSEST, false, null);
+	}
+
+	/**
+	 * @param taskName   shown as the header title (null for no header); style and rankBy pick the subtitle
+	 * @param useCannon  the "Use my cannon" switch: adds "No cannon" to spots that don't allow one
+	 * @param cannonHint line under the switch; null hides it
+	 */
+	public static WhereToGoModel build(List<RankedLocation> ranked, String preferredId, String taskName, Style style,
+		RankBy rankBy, boolean useCannon, String cannonHint)
+	{
+		RankBy by = rankBy == null ? RankBy.FASTEST_XP : rankBy;
 		String selected = effectiveSelection(ranked, preferredId);
 		double maxXp = 0;
 		double maxGp = 0;
@@ -121,7 +168,7 @@ public class WhereToGoModel
 			if (r.isUsable())
 			{
 				maxXp = Math.max(maxXp, r.getXpPerHour());
-				maxGp = Math.max(maxGp, r.getGpPerHour());
+				maxGp = Math.max(maxGp, gp(r));
 			}
 		}
 
@@ -134,20 +181,37 @@ public class WhereToGoModel
 			{
 				rows.add(new Row(id, r.getLocation().getName(), "—",
 					Collections.singletonList(new Tag(r.getLockedReason(), TagKind.LOCK)),
-					null, null, 0, 0, false, null, true, isSelected, r.getLocation().isBoss()));
+					null, null, 0, 0, false, null, true, isSelected, r.getLocation().isBoss(), null, false, false));
 				continue;
 			}
 			rows.add(new Row(id, r.getLocation().getName(),
 				Format.travel(r.getTravelSeconds()) + (r.isRecommended() ? " away" : ""),
-				tags(r), Format.compact(r.getXpPerHour()), Format.compact(r.getGpPerHour()),
-				maxXp > 0 ? r.getXpPerHour() / maxXp : 0, maxGp > 0 ? r.getGpPerHour() / maxGp : 0,
-				r.isRecommended(), r.isRecommended() ? r.getWhy() : null, false, isSelected, r.getLocation().isBoss()));
+				tags(r, useCannon), Format.compact(r.getXpPerHour()), Format.compact(gp(r)),
+				maxXp > 0 ? r.getXpPerHour() / maxXp : 0, maxGp > 0 ? Math.max(0, gp(r)) / maxGp : 0,
+				r.isRecommended(), r.isRecommended() ? r.getWhy() : null, false, isSelected, r.getLocation().isBoss(),
+				r.getTradeoff(), r.isUsesCannon(), r.isUsesCannon() && r.isCannonPaysForItself()));
 		}
-		return new WhereToGoModel(false, null, taskName, taskName == null ? null : subtitle(style), rows, selected,
-			"XP/hr and GP/hr are estimates");
+		return new WhereToGoModel(false, null, taskName, taskName == null ? null : subtitle(style, by), rows, selected,
+			estimatesNote(ranked), by, useCannon, cannonHint);
 	}
 
-	private static List<Tag> tags(RankedLocation r)
+	private static String estimatesNote(List<RankedLocation> ranked)
+	{
+		return ranked.stream().anyMatch(RankedLocation::isUsesCannon)
+			? "XP/hr and GP/hr are estimates. With a cannon, GP is profit after cannonballs."
+			: "XP/hr and GP/hr are estimates";
+	}
+
+	/** The GP/hr shown: profit after cannonballs where the spot uses a cannon, otherwise loot. */
+	static double gp(RankedLocation r)
+	{
+		return r.isUsesCannon() ? r.getProfitPerHour() : r.getGpPerHour();
+	}
+
+	static final Tag CANNON_PAYS = new Tag("Cannon pays for itself", TagKind.SAFE);
+	static final Tag NO_CANNON = new Tag("No cannon", TagKind.RISK);
+
+	private static List<Tag> tags(RankedLocation r, boolean useCannon)
 	{
 		List<Tag> out = new ArrayList<>();
 		if (r.getLocation().isBoss())
@@ -168,6 +232,15 @@ public class WhereToGoModel
 				continue;
 			}
 			out.add(tag(t));
+		}
+		if (r.isUsesCannon() && r.isCannonPaysForItself())
+		{
+			out.add(CANNON_PAYS);
+		}
+		else if (useCannon && !r.isUsesCannon())
+		{
+			// The switch is on but this spot can't take a cannon: say why it's slower.
+			out.add(NO_CANNON);
 		}
 		return out;
 	}

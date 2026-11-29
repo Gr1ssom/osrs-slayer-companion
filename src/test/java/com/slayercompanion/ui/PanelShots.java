@@ -93,6 +93,16 @@ public final class PanelShots
 			public void sendSafespots()
 			{
 			}
+
+			@Override
+			public void setRankBy(com.slayercompanion.locations.RankBy rankBy)
+			{
+			}
+
+			@Override
+			public void setUseCannon(boolean on)
+			{
+			}
 		}, new TestIcons());
 
 		Instant now = Instant.parse("2026-01-01T12:00:00Z");
@@ -143,6 +153,55 @@ public final class PanelShots
 		panel.update(noBank, WhereToGoModel.noTask(), OnTaskModel.noTask());
 		shoot(panel, SlayerCompanionPanel.Tab.PREP, new File(dir, "prep-nobank.png"));
 		shoot(panel, SlayerCompanionPanel.Tab.ON_TASK, new File(dir, "notask.png"));
+
+		for (com.slayercompanion.locations.RankBy by : new com.slayercompanion.locations.RankBy[]{
+			com.slayercompanion.locations.RankBy.FASTEST_XP, com.slayercompanion.locations.RankBy.MOST_PROFIT})
+		{
+			panel.update(noBank, dagannoth(by), OnTaskModel.noTask());
+			panel.showWhereMessage(null);
+			shoot(panel, SlayerCompanionPanel.Tab.WHERE, new File(dir,
+				by == com.slayercompanion.locations.RankBy.FASTEST_XP ? "where-cannon-fastest.png"
+					: "where-cannon-profit.png"));
+		}
+	}
+
+	/**
+	 * Dagannoth (ranged) with the cannon on, ranked by the real LocationRanker over the bundled spots: Lighthouse
+	 * (cannon), Catacombs, Waterbirth, and Jormungand's Prison locked behind The Fremennik Exiles. Rates are
+	 * illustrative: 27k XP/hr at kill-speed 1.0, loot about 8 gp per XP (10 in the Catacombs with bonus drops),
+	 * steel cannonballs at 160 gp.
+	 */
+	private static WhereToGoModel dagannoth(com.slayercompanion.locations.RankBy by)
+	{
+		GameData data = GameData.load(GSON, "/com/slayercompanion");
+		java.util.List<com.slayercompanion.data.Location> spots = new java.util.ArrayList<>();
+		for (com.slayercompanion.data.Location l : data.locations("dagannoth"))
+		{
+			if (!l.isBoss())
+			{
+				spots.add(l);
+			}
+		}
+		Map<String, Double> travel = Map.of("dagannoth--lighthouse-dungeon", 95.0,
+			"dagannoth--catacombs-of-kourend", 150.0, "dagannoth--jormungand-s-prison", 130.0,
+			"dagannoth--waterbirth-island-dungeon-entrance-hall", 170.0);
+		java.util.function.ToDoubleBiFunction<com.slayercompanion.data.Location, Boolean> xp = (l, cannon) ->
+			27_000 * (cannon ? l.getCannonSpeedFactor() : l.getKillSpeedFactor());
+		java.util.List<com.slayercompanion.locations.RankedLocation> ranked =
+			com.slayercompanion.locations.LocationRanker.rank(spots, Style.RANGED,
+				new net.runelite.api.coords.WorldPoint(3200, 3200, 0),
+				l -> l.getId().equals("dagannoth--jormungand-s-prison") ? Optional.of("Needs The Fremennik Exiles")
+					: Optional.empty(),
+				Optional.empty(),
+				l -> l.getId().equals("dagannoth--catacombs-of-kourend")
+					|| l.getId().startsWith("dagannoth--waterbirth"),
+				l -> java.util.OptionalDouble.of(travel.getOrDefault(l.getId(), 200.0)),
+				by, true, 160,
+				xp,
+				(l, cannon) -> xp.applyAsDouble(l, cannon) * (l.getId().contains("catacombs") ? 10.0 : 8.0));
+		return WhereToGoModel.build(ranked, null, "Dagannoth", Style.RANGED, by, true,
+			com.slayercompanion.session.CannonSetting.hint(com.slayercompanion.session.CannonSetting.Choice.AUTO,
+				com.slayercompanion.session.CannonOwnership.Source.BANK));
 	}
 
 	/**

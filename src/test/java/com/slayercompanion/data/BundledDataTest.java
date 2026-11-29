@@ -125,6 +125,29 @@ public class BundledDataTest
 	}
 
 	@Test
+	public void cannonNumbersMatchTheCannonTag() throws Exception
+	{
+		int cannonSpots = 0;
+		for (Location l : locations())
+		{
+			boolean tagged = l.getTags().contains(Location.CANNON_TAG);
+			assertEquals(l.getId() + " cannonSpeedFactor set iff tagged", tagged, l.getCannonSpeedFactor() > 0);
+			assertEquals(l.getId(), tagged, l.isCannonAllowed());
+			if (tagged)
+			{
+				cannonSpots++;
+				assertTrue(l.getId() + " cannon is no slower than no cannon", l.getCannonSpeedFactor() >= l.getKillSpeedFactor());
+				assertTrue(l.getId() + " cannonballs/hr", l.getCannonballsPerHour() > 0 && l.getCannonballsPerHour() <= 2000);
+			}
+			else
+			{
+				assertEquals(l.getId() + " cannonballs/hr", 0, l.getCannonballsPerHour(), 0);
+			}
+		}
+		assertTrue(cannonSpots > 0);
+	}
+
+	@Test
 	public void builtinSafespotsAreUnverifiedUnlessAPlayerSubmittedThem() throws Exception
 	{
 		for (Safespot s : safespots())

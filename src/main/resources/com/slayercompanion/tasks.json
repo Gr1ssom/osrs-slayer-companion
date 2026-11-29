@@ -336,7 +336,9 @@
    "crabs--sand-crabs-hosidius-southern-coast",
    "crabs--ammonite-crabs-mushroom-forest",
    "crabs--swamp-crabs-haunted-woods",
-   "crabs--king-sand-crabs-catacombs-of-kourend"
+   "crabs--king-sand-crabs-catacombs-of-kourend",
+   "crabs--ammonite-crabs-fossil-island-volcano",
+   "crabs--ammonite-crabs-wyvern-cave-northern"
   ]
  },
  {
@@ -658,6 +660,7 @@
    "hellhounds--wilderness-slayer-cave",
    "hellhounds--karuulm-slayer-dungeon",
    "hellhounds--buccaneers-laboratory",
+   "hellhounds--charred-dungeon",
    "hellhounds--cerberus-lair-cerberus",
    "hellhounds--vet-ion-s-rest-skeleton-hellhounds",
    "hellhounds--skeletal-tomb-skeleton-hellhounds",
@@ -998,7 +1001,11 @@
    1877,
    5828,
    5829,
-   5830
+   5830,
+   5823,
+   5824,
+   5825,
+   5826
   ],
   "masters": [
    "Chaeldar"
@@ -1011,7 +1018,8 @@
    "trolls--northern-jatizso-and-neitiznot-ice-trolls",
    "trolls--south-of-mount-quidamortem",
    "trolls--troll-stronghold-outside",
-   "trolls--wyrmscraig-cavern"
+   "trolls--wyrmscraig-cavern",
+   "trolls--ice-troll-caves-frenzied-ice-trolls"
   ]
  },
  {
@@ -1054,7 +1062,9 @@
    2154,
    2168,
    2161,
-   7679
+   7679,
+   2167,
+   2169
   ],
   "masters": [
    "Chaeldar"
@@ -1091,7 +1101,12 @@
    9762,
    9763,
    3709,
-   3710
+   3710,
+   15765,
+   15766,
+   15767,
+   15768,
+   15769
   ],
   "masters": [
    "Chaeldar"
@@ -1105,7 +1120,9 @@
    "vampyres--darkmeyer-vyrewatch-sentinels",
    "vampyres--meiyerditch-vyrewatch",
    "vampyres--slepe-vyrewatch",
-   "vampyres--burgh-de-rott-east-juvinates"
+   "vampyres--burgh-de-rott-east-juvinates",
+   "vampyres--apsul-hunting-ground-venators",
+   "vampyres--virer-hunting-ground-venators"
   ]
  },
  {
@@ -1134,7 +1151,9 @@
    8611,
    16296,
    16297,
-   15500
+   15500,
+   13031,
+   13032
   ],
   "masters": [
    "Chaeldar"
@@ -1146,7 +1165,8 @@
    "wyrms--karuulm-slayer-dungeon-task-only-area",
    "wyrms--wyrmscraig-wyrmling-nest",
    "wyrms--wyrmscraig-cavern",
-   "wyrms--charred-dungeon-lava-strykewyrms"
+   "wyrms--charred-dungeon-lava-strykewyrms",
+   "wyrms--neypotzli-earthbound-cavern-wyrmlings"
   ]
  }
 ]

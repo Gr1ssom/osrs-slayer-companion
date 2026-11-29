@@ -18,13 +18,16 @@ import com.slayercompanion.integration.ShortestPath;
 import com.slayercompanion.integration.TravelTimes;
 import com.slayercompanion.locations.Estimates;
 import com.slayercompanion.locations.LocationRanker;
+import com.slayercompanion.locations.RankBy;
 import com.slayercompanion.locations.RankedLocation;
 import com.slayercompanion.locations.Requirements;
 import com.slayercompanion.safespot.SafespotExport;
 import com.slayercompanion.safespot.SafespotMenu;
 import com.slayercompanion.safespot.SafespotOverlay;
 import com.slayercompanion.safespot.SafespotStore;
+import com.slayercompanion.session.CannonOwnership;
 import com.slayercompanion.session.CannonRunway;
+import com.slayercompanion.session.CannonSetting;
 import com.slayercompanion.session.FoodItems;
 import com.slayercompanion.session.SlayerPoints;
 import com.slayercompanion.session.SupplyTracker;
@@ -71,6 +74,7 @@ import net.runelite.api.Client;
 import net.runelite.api.GameState;
 import net.runelite.api.Item;
 import net.runelite.api.ItemComposition;
+import net.runelite.api.ItemID;
 import net.runelite.api.ItemContainer;
 import net.runelite.api.NPC;
 import net.runelite.api.Player;
@@ -97,6 +101,7 @@ import net.runelite.client.callback.ClientThread;
 import net.runelite.client.config.ConfigManager;
 import net.runelite.client.eventbus.EventBus;
 import net.runelite.client.eventbus.Subscribe;
+import net.runelite.client.events.ConfigChanged;
 import net.runelite.client.events.NpcLootReceived;
 import net.runelite.client.events.PluginMessage;
 import net.runelite.client.events.RuneScapeProfileChanged;
@@ -149,6 +154,8 @@ public class SlayerCompanionPlugin extends Plugin
 	private ClientThread clientThread;
 	@Inject
 	private ConfigManager configManager;
+	@Inject
+	private SlayerCompanionConfig config;
 	@Inject
 	private ItemManager itemManager;
 	@Inject
@@ -229,6 +236,11 @@ public class SlayerCompanionPlugin extends Plugin
 	private Set<Integer> catalogueIds;
 	/** Quest states run client scripts, so they are read on login and on the periodic refresh only. */
 	private final Map<String, Boolean> questCache = new HashMap<>();
+	/** "Use my cannon" switch and last known cannon ownership, saved per account. */
+	private final CannonSetting cannon = new CannonSetting();
+	/** The bank container arrived since the profile loaded, so "no cannon found" can be trusted. */
+	private boolean bankReadThisSession;
+	private boolean cannonPlaced;
 
 	@Provides
 	SlayerCompanionConfig provideConfig(ConfigManager configManager)
@@ -347,6 +359,13 @@ public class SlayerCompanionPlugin extends Plugin
 			owned.updateWorn(toMap(worn));
 		}
 		ownedVersion++;
+
+		bankReadThisSession = false;
+		cannon.setChoice(CannonSetting.Choice.parse(configManager.getRSProfileConfiguration(
+			SlayerCompanionConfig.GROUP, SlayerCompanionConfig.CANNON_CHOICE_KEY)));
+		cannon.setSource(CannonOwnership.parse(configManager.getRSProfileConfiguration(
+			SlayerCompanionConfig.GROUP, SlayerCompanionConfig.CANNON_OWNED_KEY)));
+		updateCannonOwnership();
 
 		safespots.load(configManager.getRSProfileConfiguration(SlayerCompanionConfig.GROUP,
 			SlayerCompanionConfig.SAFESPOTS_KEY));
@@ -473,6 +492,7 @@ public class SlayerCompanionPlugin extends Plugin
 		if (id == InventoryID.BANK)
 		{
 			owned.updateBank(items, Instant.now());
+			bankReadThisSession = true;
 		}
 		else if (id == InventoryID.INV)
 		{
@@ -519,6 +539,7 @@ public class SlayerCompanionPlugin extends Plugin
 		}
 		planDirty = true;
 		saveOwned();
+		updateCannonOwnership();
 	}
 
 	@Subscribe
@@ -592,6 +613,21 @@ public class SlayerCompanionPlugin extends Plugin
 		}
 	}
 
+	/** "Minimum loot value" changes GP/hr; config events can come from the Swing thread. */
+	@Subscribe
+	public void onConfigChanged(ConfigChanged e)
+	{
+		if (SlayerCompanionConfig.GROUP.equals(e.getGroup())
+			&& (SlayerCompanionConfig.MIN_LOOT_VALUE_KEY.equals(e.getKey())
+				|| SlayerCompanionConfig.RANK_BY_KEY.equals(e.getKey())))
+		{
+			clientThread.invoke(() ->
+			{
+				planDirty = true;
+			});
+		}
+	}
+
 	/** Shortest Path's route times arrive one location at a time; re-rank as each lands. */
 	@Subscribe
 	public void onPluginMessage(PluginMessage e)
@@ -628,8 +664,13 @@ public class SlayerCompanionPlugin extends Plugin
 		}
 		flushSupplies();
 		// After the supply snapshot, so the cannon and carried balls are read on the same tick.
-		session.onCannon(CannonRunway.isPlaced(client.getVarpValue(CannonRunway.STATE_VARP)),
-			client.getVarpValue(CannonRunway.AMMO_VARP));
+		boolean placed = CannonRunway.isPlaced(client.getVarpValue(CannonRunway.STATE_VARP));
+		session.onCannon(placed, client.getVarpValue(CannonRunway.AMMO_VARP));
+		if (placed != cannonPlaced)
+		{
+			cannonPlaced = placed;
+			updateCannonOwnership();
+		}
 		readWeaponAttack();
 		push();
 	}
@@ -727,6 +768,92 @@ public class SlayerCompanionPlugin extends Plugin
 		return out;
 	}
 
+	// ---- cannon ----
+
+	/**
+	 * Whether the location ranking should count a cannon: the player's ON/OFF choice, else (AUTO) whether they
+	 * own one. Client thread.
+	 */
+	public boolean useCannon()
+	{
+		return cannon.useCannon();
+	}
+
+	/** Short line for under the "Use my cannon" switch, e.g. "On because a cannon is in your bank". */
+	public String cannonHint()
+	{
+		return cannon.hint();
+	}
+
+	public CannonSetting.Choice cannonChoice()
+	{
+		return cannon.choice();
+	}
+
+	/** The player ticked or unticked "Use my cannon". Safe from any thread. */
+	public void setUseCannon(boolean on)
+	{
+		setCannonChoice(on ? CannonSetting.Choice.ON : CannonSetting.Choice.OFF);
+	}
+
+	/** Sets AUTO, ON or OFF, saves it and refreshes the panel. Safe from any thread. */
+	public void setCannonChoice(CannonSetting.Choice choice)
+	{
+		clientThread.invoke(() ->
+		{
+			if (cannon.setChoice(choice))
+			{
+				if (configManager.getRSProfileKey() != null)
+				{
+					configManager.setRSProfileConfiguration(SlayerCompanionConfig.GROUP,
+						SlayerCompanionConfig.CANNON_CHOICE_KEY, choice.name());
+				}
+				planDirty = true;
+			}
+		});
+	}
+
+	// ---- rank by ----
+
+	/** The Where to go "Rank by" choice; Fastest XP until the player picks another. */
+	public RankBy rankBy()
+	{
+		RankBy r = config.rankBy();
+		return r == null ? RankBy.FASTEST_XP : r;
+	}
+
+	/** The player picked a "Rank by" option. Saves it and refreshes the panel. Safe from any thread. */
+	public void setRankBy(RankBy rankBy)
+	{
+		if (rankBy == null)
+		{
+			return;
+		}
+		clientThread.invoke(() ->
+		{
+			if (rankBy != rankBy())
+			{
+				configManager.setConfiguration(SlayerCompanionConfig.GROUP, SlayerCompanionConfig.RANK_BY_KEY, rankBy);
+				planDirty = true;
+			}
+		});
+	}
+
+	/** Re-reads cannon ownership from bank, carried items and the placed varp; saves and refreshes on change. */
+	private void updateCannonOwnership()
+	{
+		CannonOwnership.Source found = CannonOwnership.find(owned::bankCount, owned::carriedCount, cannonPlaced);
+		if (cannon.observe(found, bankReadThisSession))
+		{
+			if (configManager.getRSProfileKey() != null)
+			{
+				configManager.setRSProfileConfiguration(SlayerCompanionConfig.GROUP,
+					SlayerCompanionConfig.CANNON_OWNED_KEY, cannon.source().name());
+			}
+			planDirty = true;
+		}
+	}
+
 	// ---- task ----
 
 	private void readTask()
@@ -822,9 +949,10 @@ public class SlayerCompanionPlugin extends Plugin
 				l -> Requirements.lockReason(l, this::skillLevel, questsDone::contains, SlayerCompanionPlugin::questName, owned),
 				c.getKonarLocation().filter(s -> !s.trim().isEmpty()),
 				l -> safespots.hasAny(l.getId()),
-				l -> xpPerHour(stats, l, key),
-				l -> gpPerHour(stats, l, key),
-				l -> travelTimes.seconds(l.getId()));
+				l -> travelTimes.seconds(l.getId()),
+				rankBy(), useCannon(), itemManager.getItemPrice(ItemID.STEEL_CANNONBALL),
+				(l, cannon) -> xpPerHour(stats, l, key, cannon),
+				(l, cannon) -> gpPerHour(stats, l, key, cannon));
 		}
 
 		String selectedId = WhereToGoModel.effectiveSelection(ranked, preferredLocationId);
@@ -851,7 +979,8 @@ public class SlayerCompanionPlugin extends Plugin
 			highlighting, Instant.now(), Boosts.note(stats, style),
 			selectedLocation != null && selectedLocation.isWilderness());
 		showSetupInBank();
-		whereModel = WhereToGoModel.build(ranked, selectedId, task.getName(), style);
+		whereModel = WhereToGoModel.build(ranked, selectedId, task.getName(), style, rankBy(), useCannon(),
+			cannonHint());
 	}
 
 	/** Bank Tags tab when available, else the highlight overlay. */
@@ -975,19 +1104,37 @@ public class SlayerCompanionPlugin extends Plugin
 		return DpsCalculator.dps(stats, l, m, true);
 	}
 
-	private double xpPerHour(CombatStats stats, Location l, String key)
+	private double xpPerHour(CombatStats stats, Location l, String key, boolean cannon)
 	{
 		return data.monster(l.getMonsterId())
-			.map(m -> Estimates.xpPerHour(Estimates.killsPerHour(dps(stats, m, key), m, l), m))
+			.map(m -> Estimates.xpPerHour(Estimates.killsPerHour(dps(stats, m, key), m, l, cannon, safespotting(l)), m))
 			.orElse(0.0);
 	}
 
-	private double gpPerHour(CombatStats stats, Location l, String key)
+	/** Ranging or maging at a spot with a safespot: nothing attacks you, so a cannon fires at every monster. */
+	private boolean safespotting(Location l)
+	{
+		return style != Style.MELEE && l.hasSafespotTag();
+	}
+
+	/** Loot GP/hr before cannonballs; LocationRanker subtracts those. */
+	private double gpPerHour(CombatStats stats, Location l, String key, boolean cannon)
 	{
 		return data.monster(l.getMonsterId())
-			.map(m -> Estimates.gpPerHour(Estimates.killsPerHour(dps(stats, m, key), m, l),
-				Estimates.gpPerKill(m, itemManager::getItemPrice), l))
+			.map(m -> Estimates.gpPerHour(Estimates.killsPerHour(dps(stats, m, key), m, l, cannon, safespotting(l)),
+				Estimates.gpPerKill(m, itemManager::getItemPrice, this::worthPickingUp), l))
 			.orElse(0.0);
+	}
+
+	/**
+	 * Whether a player would pick this drop up: anything that stacks (coins, runes, seeds, noted items),
+	 * otherwise only if one is worth at least the "Minimum loot value" setting. Client thread only
+	 * (item compositions); rebuildPlan runs from onGameTick or a clientThread.invoke.
+	 */
+	private boolean worthPickingUp(int itemId)
+	{
+		ItemComposition item = itemManager.getItemComposition(itemId);
+		return item.isStackable() || item.getNote() != -1 || itemManager.getItemPrice(itemId) >= config.minLootValue();
 	}
 
 	/** Real levels, assuming the best prayer the account has unlocked and the standard potion for the style. */
@@ -1149,6 +1296,18 @@ public class SlayerCompanionPlugin extends Plugin
 				style = s;
 				planDirty = true;
 			});
+		}
+
+		@Override
+		public void setRankBy(RankBy rankBy)
+		{
+			SlayerCompanionPlugin.this.setRankBy(rankBy);
+		}
+
+		@Override
+		public void setUseCannon(boolean on)
+		{
+			SlayerCompanionPlugin.this.setUseCannon(on);
 		}
 
 		@Override

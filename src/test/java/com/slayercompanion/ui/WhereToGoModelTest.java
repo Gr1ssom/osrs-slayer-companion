@@ -5,6 +5,10 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
+import com.slayercompanion.data.Location;
+import com.slayercompanion.gear.Style;
+import com.slayercompanion.locations.RankBy;
+import com.slayercompanion.locations.RankedLocation;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
@@ -160,5 +164,108 @@ public class WhereToGoModelTest
 		assertEquals("Ranged · safespots first, then travel time",
 			WhereToGoModel.subtitle(com.slayercompanion.gear.Style.RANGED));
 		assertNull(WhereToGoModel.build(Samples.fireGiantRanking(), null).getTitle());
+	}
+
+	@Test
+	public void subtitleFollowsRankBy()
+	{
+		Style ranged = Style.RANGED;
+		assertEquals("Ranged · sorted by fastest XP", WhereToGoModel.subtitle(ranged, RankBy.FASTEST_XP));
+		assertEquals("Ranged · sorted by most profit", WhereToGoModel.subtitle(ranged, RankBy.MOST_PROFIT));
+		assertEquals("Ranged · safespots first, then travel time", WhereToGoModel.subtitle(ranged, RankBy.CLOSEST));
+		assertEquals("Melee · sorted by travel time", WhereToGoModel.subtitle(Style.MELEE, RankBy.CLOSEST));
+		assertEquals("Sorted by fastest XP", WhereToGoModel.subtitle(null, null));
+
+		WhereToGoModel m = WhereToGoModel.build(cannonRanking(), null, "Dagannoth", ranged, RankBy.MOST_PROFIT, true,
+			"On because a cannon is in your bank");
+		assertEquals("Ranged · sorted by most profit", m.getSubtitle());
+		assertEquals(RankBy.MOST_PROFIT, m.getRankBy());
+		assertTrue(m.isUseCannon());
+		assertEquals("On because a cannon is in your bank", m.getCannonHint());
+	}
+
+	@Test
+	public void cannonPillsFollowTheSwitch()
+	{
+		WhereToGoModel on = WhereToGoModel.build(cannonRanking(), null, "Dagannoth", Style.RANGED,
+			RankBy.FASTEST_XP, true, null);
+		List<String> lighthouse = texts(on.getRows().get(0));
+		assertTrue(lighthouse.contains("Cannon"));
+		assertTrue(lighthouse.contains("Cannon pays for itself"));
+		assertFalse(lighthouse.contains("No cannon"));
+		assertTrue(on.getRows().get(0).isCannonPays());
+		List<String> catacombs = texts(on.getRows().get(1));
+		assertTrue(catacombs.contains("No cannon"));
+		assertFalse(catacombs.contains("Cannon pays for itself"));
+		assertEquals(TagPill.Kind.BAD, WhereToGoTab.pillKind(WhereToGoModel.NO_CANNON.getKind()));
+		assertEquals(TagPill.Kind.OK, WhereToGoTab.pillKind(WhereToGoModel.CANNON_PAYS.getKind()));
+		// A cannon spot whose balls cost more than the extra loot: no "pays" pill.
+		assertFalse(texts(on.getRows().get(2)).contains("Cannon pays for itself"));
+		assertFalse(texts(on.getRows().get(2)).contains("No cannon"));
+
+		WhereToGoModel off = WhereToGoModel.build(cannonRanking(false), null, "Dagannoth", Style.RANGED,
+			RankBy.FASTEST_XP, false, null);
+		for (WhereToGoModel.Row r : off.getRows())
+		{
+			assertFalse(texts(r).contains("No cannon"));
+			assertFalse(texts(r).contains("Cannon pays for itself"));
+			assertFalse(r.isCannonPays());
+		}
+	}
+
+	@Test
+	public void gpShowsProfitAfterCannonballsWhenCannoning()
+	{
+		WhereToGoModel m = WhereToGoModel.build(cannonRanking(), null, "Dagannoth", Style.RANGED,
+			RankBy.FASTEST_XP, true, null);
+		// Lighthouse: 400k loot - 160k balls; Catacombs: plain loot; Jormungand: 100k loot - 140k balls.
+		assertEquals("240k", m.getRows().get(0).getGpText());
+		assertEquals("300k", m.getRows().get(1).getGpText());
+		assertEquals("-40k", m.getRows().get(2).getGpText());
+		assertEquals(240.0 / 300.0, m.getRows().get(0).getGpFraction(), 1e-9);
+		assertEquals(1.0, m.getRows().get(1).getGpFraction(), 1e-9);
+		assertEquals(0.0, m.getRows().get(2).getGpFraction(), 1e-9);
+		assertEquals("About twice as fast.", m.getRows().get(0).getTradeoff());
+		assertTrue(m.getNote().contains("profit after cannonballs"));
+	}
+
+	private static List<String> texts(WhereToGoModel.Row r)
+	{
+		return r.getTags().stream().map(WhereToGoModel.Tag::getText).collect(Collectors.toList());
+	}
+
+	private static List<RankedLocation> cannonRanking()
+	{
+		return cannonRanking(true);
+	}
+
+	/** Lighthouse (cannon pays), Catacombs (no cannon allowed), Jormungand (cannon costs more than it earns). */
+	private static List<RankedLocation> cannonRanking(boolean on)
+	{
+		RankedLocation lighthouse = cannonSpot("dagannoth--lighthouse-dungeon", "Lighthouse Dungeon", true, on,
+			60_000, 400_000, 160_000, 200_000, true);
+		lighthouse.setTradeoff("About twice as fast.");
+		RankedLocation catacombs = Samples.ranked(Samples.location("dagannoth--catacombs-of-kourend",
+			"Catacombs of Kourend", Arrays.asList("Multi-combat", "Catacombs bonus drops")),
+			true, null, true, 150, 32_000, 300_000, false, null);
+		catacombs.setProfitPerHour(300_000);
+		RankedLocation jormungand = cannonSpot("dagannoth--jormungand-s-prison", "Jormungand's Prison", false, on,
+			50_000, 100_000, 140_000, 60_000, false);
+		return Arrays.asList(lighthouse, catacombs, jormungand);
+	}
+
+	private static RankedLocation cannonSpot(String id, String name, boolean recommended, boolean on, double xp,
+		double loot, double balls, double plainProfit, boolean pays)
+	{
+		Location l = Samples.location(id, name, Arrays.asList("Multi-combat", Location.CANNON_TAG));
+		l.setCannonSpeedFactor(2.0);
+		RankedLocation r = Samples.ranked(l, true, null, false, 100, xp, loot, recommended,
+			recommended ? "Fastest with your cannon" : null);
+		r.setUsesCannon(on);
+		r.setCannonCostPerHour(on ? balls : 0);
+		r.setProfitPerHour(on ? loot - balls : loot);
+		r.setNoCannonProfitPerHour(plainProfit);
+		r.setCannonPaysForItself(on && pays);
+		return r;
 	}
 }

@@ -318,4 +318,240 @@ public class LocationRankerTest
 			}
 		}
 	}
+
+	// ---- rank by XP / profit, cannon ----
+
+	/** Dagannoth-like: 70 HP, 70 XP, 5 DPS + 4 s overhead = 200 kills/hr before the spot's factor. */
+	private static final Monster DAGANNOTH = dagannoth();
+	private static final double BALL_PRICE = 210;
+
+	private static Monster dagannoth()
+	{
+		Monster m = new Monster();
+		m.setHitpoints(70);
+		m.setSlayerXp(70);
+		return m;
+	}
+
+	private static Location lighthouse()
+	{
+		Location l = loc("lighthouse", "Lighthouse Dungeon", 3100, 3000, 0);
+		l.setOverheadSeconds(4);
+		l.setKillSpeedFactor(1.2);
+		l.setCannonSpeedFactor(2.0);
+		l.setCannonballsPerHour(1000);
+		l.setTags(new java.util.ArrayList<>(Arrays.asList("Multi-combat", Location.CANNON_TAG)));
+		return l;
+	}
+
+	private static Location catacombs()
+	{
+		Location l = loc("catacombs", "Catacombs of Kourend", 3001, 3000, 0);
+		l.setOverheadSeconds(4);
+		l.setKillSpeedFactor(1.2);
+		l.setBonusGpPerKill(1000);
+		l.setTags(new java.util.ArrayList<>(Arrays.asList("Multi-combat")));
+		return l;
+	}
+
+	/** 2,000 gp of loot a kill, plus the spot's bonus; Lighthouse with cannon 400 kills/hr, others 240. */
+	private static List<RankedLocation> dagannothRank(RankBy by, boolean cannon)
+	{
+		return LocationRanker.rank(Arrays.asList(catacombs(), lighthouse()), Style.MELEE, PLAYER, OPEN,
+			Optional.empty(), l -> false, l -> java.util.OptionalDouble.empty(), by, cannon, BALL_PRICE,
+			(l, c) -> Estimates.xpPerHour(Estimates.killsPerHour(5, DAGANNOTH, l, c), DAGANNOTH),
+			(l, c) -> Estimates.gpPerHour(Estimates.killsPerHour(5, DAGANNOTH, l, c), 2000, l));
+	}
+
+	private static RankedLocation byId(List<RankedLocation> r, String id)
+	{
+		return r.stream().filter(x -> x.getLocation().getId().equals(id)).findFirst().get();
+	}
+
+	@Test
+	public void fastestXpPicksLighthouseWithCannonOverCatacombs()
+	{
+		List<RankedLocation> r = dagannothRank(RankBy.FASTEST_XP, true);
+		RankedLocation top = r.get(0);
+		assertEquals("lighthouse", top.getLocation().getId());
+		assertTrue(top.isRecommended());
+		assertTrue(top.isUsesCannon());
+		assertEquals(400 * 70, top.getXpPerHour(), 0.01);
+		assertEquals(240 * 70, top.getNoCannonXpPerHour(), 0.01);
+		assertEquals(210_000, top.getCannonCostPerHour(), 0.01);
+		assertEquals(800_000 - 210_000, top.getProfitPerHour(), 0.01);
+		assertEquals("Fastest with your cannon", top.getWhy());
+		assertFalse(byId(r, "catacombs").isUsesCannon());
+	}
+
+	@Test
+	public void withoutCannonTheTieGoesToTheCloserSpot()
+	{
+		// Both 240 kills/hr: XP ties, so the shorter trip wins.
+		List<RankedLocation> r = dagannothRank(RankBy.FASTEST_XP, false);
+		assertEquals("catacombs", r.get(0).getLocation().getId());
+		assertFalse(r.get(1).isUsesCannon());
+		assertEquals(0, r.get(1).getCannonCostPerHour(), 0.001);
+		assertEquals("Fastest", r.get(0).getWhy());
+	}
+
+	@Test
+	public void mostProfitPicksCatacombs()
+	{
+		List<RankedLocation> r = dagannothRank(RankBy.MOST_PROFIT, true);
+		assertEquals("catacombs", r.get(0).getLocation().getId());
+		assertEquals(240 * 3000, r.get(0).getProfitPerHour(), 0.01);
+		assertEquals("Most profit", r.get(0).getWhy());
+		assertEquals("lighthouse", r.get(1).getLocation().getId());
+	}
+
+	@Test
+	public void cannonPaysForItselfWhenExtraLootCoversBalls()
+	{
+		RankedLocation lh = byId(dagannothRank(RankBy.FASTEST_XP, true), "lighthouse");
+		// 590k with cannon after balls vs 480k without.
+		assertEquals(480_000, lh.getNoCannonProfitPerHour(), 0.01);
+		assertTrue(lh.isCannonPaysForItself());
+		assertFalse(byId(dagannothRank(RankBy.FASTEST_XP, true), "catacombs").isCannonPaysForItself());
+
+		// Cheap loot: 400 x 500 - 210k = -10k with the cannon, 120k without.
+		List<RankedLocation> poor = LocationRanker.rank(Arrays.asList(lighthouse()), Style.MELEE, PLAYER, OPEN,
+			Optional.empty(), l -> false, l -> java.util.OptionalDouble.empty(), RankBy.FASTEST_XP, true, BALL_PRICE,
+			(l, c) -> Estimates.xpPerHour(Estimates.killsPerHour(5, DAGANNOTH, l, c), DAGANNOTH),
+			(l, c) -> Estimates.gpPerHour(Estimates.killsPerHour(5, DAGANNOTH, l, c), 500, l));
+		assertTrue(poor.get(0).isUsesCannon());
+		assertFalse(poor.get(0).isCannonPaysForItself());
+	}
+
+	private static List<RankedLocation> rankBy(List<Location> locs, Style style, RankBy by, Set<String> safe,
+		Map<String, Double> xp, Map<String, Double> profit)
+	{
+		return LocationRanker.rank(locs, style, PLAYER, OPEN, Optional.empty(), l -> safe.contains(l.getId()),
+			l -> java.util.OptionalDouble.empty(), by, false, 0,
+			(l, c) -> xp.getOrDefault(l.getId(), 0.0), (l, c) -> profit.getOrDefault(l.getId(), 0.0));
+	}
+
+	private static Map<String, Double> values(Object... kv)
+	{
+		Map<String, Double> m = new HashMap<>();
+		for (int i = 0; i < kv.length; i += 2)
+		{
+			m.put((String) kv[i], ((Number) kv[i + 1]).doubleValue());
+		}
+		return m;
+	}
+
+	@Test
+	public void nearTieOnProfitGoesToTheFasterSpot()
+	{
+		Location rich = loc("rich", "Rich", 3001, 3000, 0);
+		Location quick = loc("quick", "Quick", 3100, 3000, 0);
+		// 95k is within 10% of 100k, and 30k XP/hr beats 20k.
+		List<RankedLocation> r = rankBy(Arrays.asList(rich, quick), Style.MELEE, RankBy.MOST_PROFIT,
+			Collections.emptySet(), values("rich", 20_000, "quick", 30_000), values("rich", 100_000, "quick", 95_000));
+		assertEquals("quick", r.get(0).getLocation().getId());
+		assertEquals("Faster, similar profit", r.get(0).getWhy());
+
+		// 85k is more than 10% behind: profit decides.
+		r = rankBy(Arrays.asList(rich, quick), Style.MELEE, RankBy.MOST_PROFIT,
+			Collections.emptySet(), values("rich", 20_000, "quick", 30_000), values("rich", 100_000, "quick", 85_000));
+		assertEquals("rich", r.get(0).getLocation().getId());
+		assertEquals("Most profit", r.get(0).getWhy());
+	}
+
+	@Test
+	public void ordersTheWholeListByMeasure()
+	{
+		Location a = loc("a", "A", 3001, 3000, 0);
+		Location b = loc("b", "B", 3002, 3000, 0);
+		Location c = loc("c", "C", 3003, 3000, 0);
+		List<RankedLocation> r = rankBy(Arrays.asList(a, b, c), Style.MELEE, RankBy.FASTEST_XP,
+			Collections.emptySet(), values("a", 10_000, "b", 30_000, "c", 20_000), values());
+		assertEquals(Arrays.asList("b", "c", "a"), ids(r));
+		assertEquals("Fastest", r.get(0).getWhy());
+	}
+
+	@Test
+	public void closestIgnoresXpAndProfit()
+	{
+		Location near = loc("near", "Near", 3001, 3000, 0);
+		Location far = loc("far", "Far", 3100, 3000, 0);
+		List<RankedLocation> r = rankBy(Arrays.asList(far, near), Style.MELEE, RankBy.CLOSEST,
+			Collections.emptySet(), values("far", 90_000, "near", 10_000), values("far", 900_000));
+		assertEquals("near", r.get(0).getLocation().getId());
+		assertEquals("Closest", r.get(0).getWhy());
+	}
+
+	@Test
+	public void safespotBreaksNearTiesForRangedOnly()
+	{
+		Location open = loc("open", "Open", 3001, 3000, 0);
+		Location safe = loc("safe", "Safe", 3100, 3000, 0);
+		Set<String> safespots = new HashSet<>(Arrays.asList("safe"));
+		// 28k is within 10% of 30k: the safespot wins for ranged.
+		Map<String, Double> close = values("open", 30_000, "safe", 28_000);
+		List<RankedLocation> ranged = rankBy(Arrays.asList(open, safe), Style.RANGED, RankBy.FASTEST_XP, safespots,
+			close, values());
+		assertEquals("safe", ranged.get(0).getLocation().getId());
+		assertEquals("Nearly fastest · Safespot", ranged.get(0).getWhy());
+		assertEquals("open", rankBy(Arrays.asList(open, safe), Style.MELEE, RankBy.FASTEST_XP, safespots,
+			close, values()).get(0).getLocation().getId());
+		// 20k is not a near tie: speed wins even for ranged.
+		assertEquals("open", rankBy(Arrays.asList(open, safe), Style.RANGED, RankBy.FASTEST_XP, safespots,
+			values("open", 30_000, "safe", 20_000), values()).get(0).getLocation().getId());
+	}
+
+	@Test
+	public void wildernessStillSinksWhenRankingByXp()
+	{
+		Location ruins = wild("ruins", "Demonic Ruins", 3001, 3000);
+		Location slow = loc("slow", "Slow Dungeon", 3100, 3000, 0);
+		List<RankedLocation> r = rankBy(Arrays.asList(ruins, slow), Style.MELEE, RankBy.FASTEST_XP,
+			Collections.emptySet(), values("ruins", 90_000, "slow", 10_000), values("ruins", 900_000));
+		assertEquals("slow", r.get(0).getLocation().getId());
+		assertEquals("Fastest", r.get(0).getWhy());
+		assertEquals("ruins", r.get(1).getLocation().getId());
+		assertTrue(r.get(1).isUsable());
+	}
+
+	@Test
+	public void konarStillWinsWhenRankingByProfit()
+	{
+		Location ruins = wild("ruins", "Demonic Ruins", 3100, 3000);
+		Location rich = loc("rich", "Chasm of Fire", 3001, 3000, 0);
+		List<RankedLocation> r = LocationRanker.rank(Arrays.asList(rich, ruins), Style.MELEE, PLAYER, OPEN,
+			Optional.of("Demonic Ruins"), l -> false, l -> java.util.OptionalDouble.empty(), RankBy.MOST_PROFIT,
+			false, 0, (l, c) -> l == rich ? 90_000 : 1_000, (l, c) -> l == rich ? 900_000 : 1_000);
+		assertEquals("ruins", r.get(0).getLocation().getId());
+		assertTrue(r.get(0).isRecommended());
+		assertFalse(r.get(1).isUsable());
+		assertEquals("Not your Konar location", r.get(1).getLockedReason());
+		assertEquals(null, r.get(1).getTradeoff());
+	}
+
+	@Test
+	public void tradeoffSentencesForDagannoth()
+	{
+		List<RankedLocation> fast = dagannothRank(RankBy.FASTEST_XP, true);
+		assertEquals("About 70% faster than Catacombs of Kourend. Cannonballs cost about 210k an hour;"
+			+ " the extra kills earn that back and a bit more.", fast.get(0).getTradeoff());
+		assertEquals("About 40% slower, but nothing to buy, and it makes the most money. Pick this to save cash.",
+			fast.get(1).getTradeoff());
+
+		List<RankedLocation> profit = dagannothRank(RankBy.MOST_PROFIT, true);
+		assertEquals("About 40% slower than Lighthouse Dungeon. No cannonballs to buy, and it makes about 130k"
+			+ " more an hour.", profit.get(0).getTradeoff());
+		assertEquals("About 70% faster with your cannon and still makes money after balls."
+			+ " Makes about 130k less an hour.", profit.get(1).getTradeoff());
+	}
+
+	private static List<String> ids(List<RankedLocation> r)
+	{
+		List<String> out = new java.util.ArrayList<>();
+		for (RankedLocation x : r)
+		{
+			out.add(x.getLocation().getId());
+		}
+		return out;
+	}
 }

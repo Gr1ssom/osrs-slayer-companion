@@ -1,6 +1,7 @@
 package com.slayercompanion.ui;
 
 import com.slayercompanion.gear.Style;
+import com.slayercompanion.locations.RankBy;
 import java.awt.BorderLayout;
 import java.awt.Dimension;
 import java.awt.GridLayout;
@@ -32,6 +33,12 @@ public class SlayerCompanionPanel extends PluginPanel
 		void takeMeThere();
 
 		void sendSafespots();
+
+		/** The player picked a "Rank by" option. */
+		void setRankBy(RankBy rankBy);
+
+		/** The player ticked or unticked "Use my cannon". */
+		void setUseCannon(boolean on);
 	}
 
 	public enum Tab
@@ -68,7 +75,8 @@ public class SlayerCompanionPanel extends PluginPanel
 		setBackground(Ui.BG);
 
 		prep = new PrepTab(icons, actions::selectStyle, actions::toggleBankHighlight);
-		where = new WhereToGoTab(icons, actions::selectLocation, actions::takeMeThere, actions::sendSafespots);
+		where = new WhereToGoTab(icons, actions::selectLocation, actions::takeMeThere, actions::sendSafespots,
+			actions::setRankBy, actions::setUseCannon);
 		onTask = new OnTaskTab(icons);
 
 		add(tabBar(), BorderLayout.NORTH);

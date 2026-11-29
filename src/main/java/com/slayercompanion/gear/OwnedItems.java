@@ -50,6 +50,19 @@ public class OwnedItems
 		return bank.getOrDefault(id, 0) + inventory.getOrDefault(id, 0) + worn.getOrDefault(id, 0);
 	}
 
+	/** Quantity in the bank as last seen. */
+	public int bankCount(int itemId)
+	{
+		return bank.getOrDefault(canonical.applyAsInt(itemId), 0);
+	}
+
+	/** Quantity in the inventory plus worn. */
+	public int carriedCount(int itemId)
+	{
+		int id = canonical.applyAsInt(itemId);
+		return inventory.getOrDefault(id, 0) + worn.getOrDefault(id, 0);
+	}
+
 	/** Whether the item (or a variant of it) is equipped right now. */
 	public boolean isWorn(int itemId)
 	{

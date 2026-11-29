@@ -10,9 +10,14 @@ import java.awt.Graphics;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
+import com.slayercompanion.locations.RankBy;
 import java.util.function.Consumer;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import javax.swing.BorderFactory;
 import javax.swing.Icon;
+import javax.swing.JCheckBox;
+import javax.swing.JComboBox;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
@@ -22,21 +27,39 @@ class WhereToGoTab extends Ui.Column
 	/** Width inside a card: the section's inner width less the card's 1px edge and 8px padding. */
 	private static final int CARD_INNER = Ui.INNER_WIDTH - 18;
 	private static final Color LOCKED_BG = new Color(0x26201a);
+	private static final Color TRADEOFF_BG = new Color(0x241e17);
+	private static final Color TRADEOFF_TEXT = new Color(0xe8dcbc);
+	/** Inside the tradeoff box: card width less its 2px left edge and 6px padding each side. */
+	private static final int TRADEOFF_INNER = CARD_INNER - 14;
+	/** Inside the Rank by box: the list width less its 1px edge and 6px padding. */
+	private static final int CONTROLS_INNER = Ui.INNER_WIDTH - 14;
+	/** Figures and the key phrases in a tradeoff sentence, shown in the gold text colour. */
+	private static final Pattern KEY_FIGURE = Pattern.compile(
+		"\\d[\\d.,]*(?:k|m|%(?: faster| slower)?| times as fast)?|twice as fast|half the (?:speed|time)"
+			+ "|a third of the (?:speed|time)|a quarter of the time|nothing to buy|the most money",
+		Pattern.CASE_INSENSITIVE);
 
 	private final IconSource icons;
 	private final Consumer<String> onSelect;
 	private final Runnable onTakeMeThere;
 	private final Runnable onSendSafespots;
+	private final Consumer<RankBy> onRankBy;
+	private final Consumer<Boolean> onUseCannon;
 	private WhereToGoModel model;
 	private String actionMessage;
+	/** True while the tab is rebuilt from the model, so setting the controls' state doesn't call back. */
+	private boolean rebuilding;
 
-	WhereToGoTab(IconSource icons, Consumer<String> onSelect, Runnable onTakeMeThere, Runnable onSendSafespots)
+	WhereToGoTab(IconSource icons, Consumer<String> onSelect, Runnable onTakeMeThere, Runnable onSendSafespots,
+		Consumer<RankBy> onRankBy, Consumer<Boolean> onUseCannon)
 	{
 		super(0);
 		this.icons = icons;
 		this.onSelect = onSelect;
 		this.onTakeMeThere = onTakeMeThere;
 		this.onSendSafespots = onSendSafespots;
+		this.onRankBy = onRankBy;
+		this.onUseCannon = onUseCannon;
 	}
 
 	void show(WhereToGoModel m)
@@ -54,10 +77,18 @@ class WhereToGoTab extends Ui.Column
 
 	private void refresh()
 	{
-		removeAll();
-		if (model != null)
+		rebuilding = true;
+		try
 		{
-			rebuild(model);
+			removeAll();
+			if (model != null)
+			{
+				rebuild(model);
+			}
+		}
+		finally
+		{
+			rebuilding = false;
 		}
 		revalidate();
 		repaint();
@@ -79,6 +110,7 @@ class WhereToGoTab extends Ui.Column
 		list.setBorder(BorderFactory.createCompoundBorder(
 			BorderFactory.createMatteBorder(0, 0, 2, 0, Ui.SECTION_LINE),
 			BorderFactory.createEmptyBorder(Ui.PAD, Ui.PAD, Ui.PAD, Ui.PAD)));
+		list.addRow(controls(m));
 		for (WhereToGoModel.Row r : m.getRows())
 		{
 			list.addRow(r.isLocked() ? locked(r) : card(r));
@@ -109,6 +141,92 @@ class WhereToGoTab extends Ui.Column
 		top.add(text, BorderLayout.CENTER);
 		hero.addRow(top);
 		return hero;
+	}
+
+	/** "Rank by" dropdown and "Use my cannon" checkbox with its hint, in a small lighter box. */
+	private JPanel controls(WhereToGoModel m)
+	{
+		Ui.Column box = new Ui.Column(5);
+		box.setOpaque(true);
+		box.setBackground(Ui.HEADER_BG);
+		box.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createLineBorder(Ui.EDGE_DARK),
+			BorderFactory.createEmptyBorder(6, 6, 6, 6)));
+
+		JPanel rank = new JPanel(new BorderLayout(6, 0));
+		rank.setOpaque(false);
+		rank.add(Ui.label("Rank by", Ui.sans(Font.PLAIN, 11), Ui.MUTED), BorderLayout.WEST);
+		JComboBox<RankBy> drop = new JComboBox<>(RankBy.values());
+		drop.setSelectedItem(m.getRankBy());
+		drop.setFont(Ui.sans(Font.PLAIN, 11));
+		drop.setForeground(Ui.TEXT);
+		drop.setBackground(Ui.CARD);
+		drop.setFocusable(false);
+		drop.setToolTipText("Which spot is the Best pick, and the order of the rest");
+		drop.addActionListener(e ->
+		{
+			Object picked = drop.getSelectedItem();
+			if (!rebuilding && picked instanceof RankBy && picked != model.getRankBy())
+			{
+				onRankBy.accept((RankBy) picked);
+			}
+		});
+		rank.add(drop, BorderLayout.EAST);
+		box.addRow(rank);
+
+		JCheckBox cannon = new JCheckBox("Use my cannon", m.isUseCannon());
+		cannon.setOpaque(false);
+		cannon.setFont(Ui.sans(Font.PLAIN, 11));
+		cannon.setForeground(Ui.MUTED);
+		cannon.setFocusable(false);
+		cannon.setBorder(BorderFactory.createEmptyBorder());
+		cannon.setIconTextGap(6);
+		Ui.aa(cannon);
+		cannon.addItemListener(e ->
+		{
+			if (!rebuilding && cannon.isSelected() != model.isUseCannon())
+			{
+				onUseCannon.accept(cannon.isSelected());
+			}
+		});
+		box.addRow(cannon);
+		if (m.getCannonHint() != null)
+		{
+			box.addRow(Ui.wrapped(m.getCannonHint(), Ui.small(), Ui.FAINT, CONTROLS_INNER));
+		}
+		return box;
+	}
+
+	/** The card's plain tradeoff sentence in a lightly inset box with a left edge. */
+	private static JPanel tradeoff(String text)
+	{
+		JPanel box = new JPanel(new BorderLayout());
+		box.setOpaque(true);
+		box.setBackground(TRADEOFF_BG);
+		box.setBorder(BorderFactory.createCompoundBorder(BorderFactory.createMatteBorder(0, 2, 0, 0, Ui.EDGE_LIGHT),
+			BorderFactory.createEmptyBorder(5, 6, 5, 6)));
+		Font font = Ui.sans(Font.PLAIN, 11);
+		box.add(Ui.label(highlight(Ui.wrapHtml(text, font, TRADEOFF_INNER, false)), font, TRADEOFF_TEXT),
+			BorderLayout.CENTER);
+		JPanel wrap = new JPanel(new BorderLayout());
+		wrap.setOpaque(false);
+		wrap.setBorder(BorderFactory.createEmptyBorder(6, 0, 0, 0));
+		wrap.add(box, BorderLayout.CENTER);
+		return wrap;
+	}
+
+	/** Gold key figures in wrapped tradeoff html (same font, so the line breaks still fit). */
+	static String highlight(String html)
+	{
+		String body = html.substring("<html>".length(), html.length() - "</html>".length());
+		Matcher matcher = KEY_FIGURE.matcher(body);
+		StringBuffer out = new StringBuffer("<html>");
+		while (matcher.find())
+		{
+			matcher.appendReplacement(out, "<font color='" + Ui.hex(Ui.TEXT) + "'>" + Matcher.quoteReplacement(
+				matcher.group()) + "</font>");
+		}
+		matcher.appendTail(out);
+		return out.append("</html>").toString();
 	}
 
 	private Card card(WhereToGoModel.Row r)
@@ -179,6 +297,10 @@ class WhereToGoTab extends Ui.Column
 		c.addRow(tags);
 
 		c.addRow(bars(r));
+		if (r.getTradeoff() != null)
+		{
+			c.addRow(tradeoff(r.getTradeoff()));
+		}
 
 		StoneButton go = new StoneButton(best ? "➜ Take me there" : "Take me there", best, () ->
 		{
