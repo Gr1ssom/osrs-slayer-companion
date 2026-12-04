@@ -51,7 +51,7 @@ public class BundledDataTest
 	}
 
 	@Test
-	public void everyChaeldarTaskIsCovered() throws Exception
+	public void everyTaskInTheGameIsCovered() throws Exception
 	{
 		GameData data = GameData.load(GSON, DIR);
 		Map<String, Location> byId = new HashMap<>();
@@ -60,14 +60,10 @@ public class BundledDataTest
 			assertNotNull(l.getId());
 			assertTrue("duplicate location id " + l.getId(), byId.put(l.getId(), l) == null);
 		}
-		int chaeldar = 0;
-		for (SlayerTask t : tasks())
+		List<SlayerTask> tasks = tasks();
+		for (SlayerTask t : tasks)
 		{
-			if (!t.getMasters().contains("Chaeldar"))
-			{
-				continue;
-			}
-			chaeldar++;
+			assertFalse(t.getName() + " has no masters", t.getMasters().isEmpty());
 			assertFalse(t.getName() + " has no monsters", t.getMonsterIds().isEmpty());
 			for (int id : t.getMonsterIds())
 			{
@@ -92,7 +88,8 @@ public class BundledDataTest
 			}
 			assertTrue(data.taskByName(t.getName()).isPresent());
 		}
-		assertTrue(chaeldar > 0);
+		// 152 = every assignable task and boss task in RuneLite's slayer Task list.
+		assertTrue("only " + tasks.size() + " tasks", tasks.size() >= 152);
 	}
 
 	@Test

@@ -473,4 +473,85 @@ public class GearOptimizerTest
 		double plain = g.biggestUpgrade(stats(99), new HashSet<>(), curPlain, giant(), false, owned(SCIM)).get().getDpsGainPercent();
 		assertTrue(Math.abs(plain - u.getDpsGainPercent()) > 0.01);
 	}
+
+	private static final Equipment DEFENDER = eq(12954, "Dragon defender", "shield", 0, "slash", 25, "str", 6, null);
+	private static final Equipment DFS = eq(11283, "Dragonfire shield (Charged)", "shield", 0, "slash", 0, "str", 7, null);
+	private static final Equipment TWO_HANDER = eq(9997, "Big sword", "weapon", 4, "slash", 140, "str", 140, null);
+	private static final int ANTI_DRAGON_SHIELD = 1540;
+	private static final int SUPER_ANTIFIRE_4 = 21978;
+
+	static
+	{
+		TWO_HANDER.setTwoHanded(true);
+	}
+
+	private static Monster blackDragon()
+	{
+		Monster m = giant();
+		m.setName("Black dragon (Level 227)");
+		m.setDragon(true);
+		return m;
+	}
+
+	/** Bank with the given gear plus extra item ids (one of each). */
+	private static OwnedItems owned(List<Equipment> gear, int... extraIds)
+	{
+		Map<Integer, Integer> m = new HashMap<>();
+		gear.forEach(e -> m.put(e.getItemId(), 1));
+		for (int id : extraIds)
+		{
+			m.put(id, 1);
+		}
+		OwnedItems o = new OwnedItems();
+		o.updateBank(m, Instant.now());
+		return o;
+	}
+
+	@Test
+	public void dragonTaskForcesAntiDragonShieldWithoutSuperAntifire()
+	{
+		GearOptimizer g = new GearOptimizer(List.of(WHIP, DEFENDER, TWO_HANDER));
+		OwnedItems o = owned(List.of(WHIP, DEFENDER, TWO_HANDER), ANTI_DRAGON_SHIELD);
+		Loadout l = g.best(stats(99), Style.MELEE, blackDragon(), false, o).get();
+		assertEquals("Anti-dragon shield", l.getBySlot().get("shield").getName());
+		assertEquals("no two-hander with a shield", "Abyssal whip", l.getBySlot().get("weapon").getName());
+		// The upgrade suggestion keeps the shield too.
+		Optional<GearOptimizer.Upgrade> u = g.biggestUpgrade(stats(99), new HashSet<>(), l, blackDragon(), false,
+			owned(List.of(WHIP), ANTI_DRAGON_SHIELD));
+		assertFalse(u.isPresent() && "shield".equals(u.get().getItem().getSlot()));
+
+		// Not a dragon: the defender and two-hander are back in play.
+		Loadout plain = g.best(stats(99), Style.MELEE, giant(), false, o).get();
+		assertEquals("Big sword", plain.getBySlot().get("weapon").getName());
+	}
+
+	@Test
+	public void dragonTaskPrefersDragonfireShieldOverAntiDragonShield()
+	{
+		GearOptimizer g = new GearOptimizer(List.of(WHIP, DEFENDER, DFS));
+		Loadout l = g.best(stats(99), Style.MELEE, blackDragon(), false,
+			owned(List.of(WHIP, DEFENDER, DFS), ANTI_DRAGON_SHIELD)).get();
+		assertEquals("Dragonfire shield (Charged)", l.getBySlot().get("shield").getName());
+	}
+
+	@Test
+	public void superAntifireLeavesTheShieldSlotFree()
+	{
+		GearOptimizer g = new GearOptimizer(List.of(WHIP, DEFENDER));
+		Loadout l = g.best(stats(99), Style.MELEE, blackDragon(), false,
+			owned(List.of(WHIP, DEFENDER), ANTI_DRAGON_SHIELD, SUPER_ANTIFIRE_4)).get();
+		assertEquals("Dragon defender", l.getBySlot().get("shield").getName());
+	}
+
+	@Test
+	public void wyvernsAndHydrasAreNotForcedIntoADragonfireShield()
+	{
+		Monster hydra = blackDragon();
+		hydra.setName("Alchemical Hydra (Fire)");
+		assertFalse(Dragonfire.breathes(hydra));
+		hydra.setName("Spitting Wyvern");
+		assertFalse(Dragonfire.breathes(hydra));
+		hydra.setName("Vorkath (Post-quest)");
+		assertTrue(Dragonfire.breathes(hydra));
+	}
 }

@@ -4837,5 +4837,6379 @@
   "cannonSpeedFactor": 1.2,
   "cannonballsPerHour": 500.0,
   "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "ankou--stronghold-slayer-cave",
+  "name": "Stronghold Slayer Cave",
+  "taskId": "ankou",
+  "monsterId": 2514,
+  "entrance": {
+   "x": 2475,
+   "y": 9801,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.25,
+  "cannonballsPerHour": 550.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "ankou--stronghold-of-security-sepulchre-of-death",
+  "name": "Stronghold of Security (Sepulchre of Death)",
+  "taskId": "ankou",
+  "monsterId": 2515,
+  "entrance": {
+   "x": 1972,
+   "y": 4926,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.3,
+  "cannonballsPerHour": 650.0,
+  "bonusGpPerKill": 0.0,
+  "route": {
+   "x": 3081,
+   "y": 3421,
+   "plane": 0
+  }
+ },
+ {
+  "id": "ankou--catacombs-of-kourend",
+  "name": "Catacombs of Kourend",
+  "taskId": "ankou",
+  "monsterId": 7257,
+  "entrance": {
+   "x": 1642,
+   "y": 9994,
+   "plane": 0
+  },
+  "tags": [
+   "Multi-combat",
+   "Catacombs bonus drops"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.2,
+  "bonusGpPerKill": 2.14
+ },
+ {
+  "id": "ankou--wilderness-slayer-cave",
+  "name": "Wilderness Slayer Cave",
+  "taskId": "ankou",
+  "monsterId": 7864,
+  "entrance": {
+   "x": 3359,
+   "y": 10075,
+   "plane": 0
+  },
+  "tags": [
+   "Multi-combat",
+   "Wilderness",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.2,
+  "cannonSpeedFactor": 1.8,
+  "cannonballsPerHour": 900.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "ankou--the-forgotten-cemetery",
+  "name": "The Forgotten Cemetery",
+  "taskId": "ankou",
+  "monsterId": 2516,
+  "entrance": {
+   "x": 2975,
+   "y": 3752,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Wilderness",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.3,
+  "cannonballsPerHour": 650.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "ankou--deepfin-mine",
+  "name": "Deepfin Mine",
+  "taskId": "ankou",
+  "monsterId": 7257,
+  "entrance": {
+   "x": 2057,
+   "y": 9174,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Cannon allowed"
+  ],
+  "skillReqs": {
+   "sailing": 67
+  },
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.2,
+  "cannonballsPerHour": 500.0,
+  "bonusGpPerKill": 0.0,
+  "route": {
+   "x": 2056,
+   "y": 9174,
+   "plane": 0
+  }
+ },
+ {
+  "id": "aquanites--ynysdail-cavern",
+  "name": "Ynysdail Cavern",
+  "taskId": "aquanites",
+  "monsterId": 15497,
+  "entrance": {
+   "x": 2262,
+   "y": 9852,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot"
+  ],
+  "skillReqs": {
+   "slayer": 78,
+   "sailing": 73
+  },
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "araxytes--morytania-spider-cave-main-room",
+  "name": "Morytania Spider Cave (main room)",
+  "taskId": "araxytes",
+  "monsterId": 11176,
+  "entrance": {
+   "x": 3671,
+   "y": 9827,
+   "plane": 0
+  },
+  "tags": [
+   "Multi-combat",
+   "Cannon allowed"
+  ],
+  "skillReqs": {
+   "slayer": 92
+  },
+  "questReqs": [
+   "PRIEST_IN_PERIL"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.2,
+  "cannonSpeedFactor": 1.9,
+  "cannonballsPerHour": 950.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "araxytes--morytania-spider-cave-south-eastern-room",
+  "name": "Morytania Spider Cave (south-eastern room)",
+  "taskId": "araxytes",
+  "monsterId": 11176,
+  "entrance": {
+   "x": 3694,
+   "y": 9817,
+   "plane": 0
+  },
+  "tags": [
+   "Multi-combat",
+   "Safespot",
+   "Cannon allowed"
+  ],
+  "skillReqs": {
+   "slayer": 92
+  },
+  "questReqs": [
+   "PRIEST_IN_PERIL"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.2,
+  "cannonSpeedFactor": 1.6,
+  "cannonballsPerHour": 800.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "araxytes--morytania-spider-cave-eastern-room",
+  "name": "Morytania Spider Cave (eastern room)",
+  "taskId": "araxytes",
+  "monsterId": 11175,
+  "entrance": {
+   "x": 3700,
+   "y": 9840,
+   "plane": 0
+  },
+  "tags": [
+   "Multi-combat",
+   "Cannon allowed"
+  ],
+  "skillReqs": {
+   "slayer": 92
+  },
+  "questReqs": [
+   "PRIEST_IN_PERIL"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.2,
+  "cannonSpeedFactor": 1.7,
+  "cannonballsPerHour": 800.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "araxytes--morytania-spider-cave-northern-room",
+  "name": "Morytania Spider Cave (northern room)",
+  "taskId": "araxytes",
+  "monsterId": 11176,
+  "entrance": {
+   "x": 3679,
+   "y": 9856,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed"
+  ],
+  "skillReqs": {
+   "slayer": 92
+  },
+  "questReqs": [
+   "PRIEST_IN_PERIL"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.3,
+  "cannonballsPerHour": 600.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "araxytes--araxxor-s-lair",
+  "name": "Araxxor's lair",
+  "taskId": "araxytes",
+  "monsterId": 13668,
+  "entrance": {
+   "x": 3630,
+   "y": 9813,
+   "plane": 0
+  },
+  "tags": [
+   "Boss",
+   "Multi-combat"
+  ],
+  "skillReqs": {
+   "slayer": 92
+  },
+  "questReqs": [
+   "PRIEST_IN_PERIL"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 40.0,
+  "killSpeedFactor": 0.9,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "black-dragons--taverley-dungeon-upper-level-task-only",
+  "name": "Taverley Dungeon (upper level, task only)",
+  "taskId": "black-dragons",
+  "monsterId": 252,
+  "entrance": {
+   "x": 2787,
+   "y": 9629,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.3,
+  "cannonballsPerHour": 650.0,
+  "bonusGpPerKill": 0.0,
+  "route": {
+   "x": 2883,
+   "y": 3397,
+   "plane": 0
+  }
+ },
+ {
+  "id": "black-dragons--taverley-dungeon",
+  "name": "Taverley Dungeon",
+  "taskId": "black-dragons",
+  "monsterId": 252,
+  "entrance": {
+   "x": 2832,
+   "y": 9825,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Few spawns",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.1,
+  "cannonballsPerHour": 300.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "black-dragons--charred-dungeon",
+  "name": "Charred Dungeon",
+  "taskId": "black-dragons",
+  "monsterId": 252,
+  "entrance": {
+   "x": 2647,
+   "y": 8858,
+   "plane": 0
+  },
+  "tags": [
+   "Multi-combat",
+   "Safespot",
+   "Cannon allowed"
+  ],
+  "skillReqs": {
+   "sailing": 60
+  },
+  "questReqs": [],
+  "itemReqs": [
+   {
+    "name": "rope",
+    "itemIds": [
+     954
+    ]
+   }
+  ],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.2,
+  "cannonSpeedFactor": 1.6,
+  "cannonballsPerHour": 700.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "black-dragons--myths-guild-dungeon",
+  "name": "Myths' Guild Dungeon",
+  "taskId": "black-dragons",
+  "monsterId": 252,
+  "entrance": {
+   "x": 1944,
+   "y": 8969,
+   "plane": 1
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Few spawns",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [
+   "DRAGON_SLAYER_II"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.1,
+  "cannonballsPerHour": 300.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "black-dragons--evil-chicken-s-lair",
+  "name": "Evil Chicken's Lair",
+  "taskId": "black-dragons",
+  "monsterId": 252,
+  "entrance": {
+   "x": 2455,
+   "y": 4366,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Few spawns",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [
+   "RECIPE_FOR_DISASTER__SIR_AMIK_VARZE"
+  ],
+  "itemReqs": [
+   {
+    "name": "raw chicken",
+    "itemIds": [
+     2138
+    ]
+   }
+  ],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.1,
+  "cannonballsPerHour": 300.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "black-dragons--lava-maze-dungeon",
+  "name": "Lava Maze Dungeon",
+  "taskId": "black-dragons",
+  "monsterId": 252,
+  "entrance": {
+   "x": 3051,
+   "y": 10267,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Few spawns",
+   "Wilderness",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.1,
+  "cannonballsPerHour": 300.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "black-dragons--wilderness-slayer-cave",
+  "name": "Wilderness Slayer Cave",
+  "taskId": "black-dragons",
+  "monsterId": 7861,
+  "entrance": {
+   "x": 3361,
+   "y": 10157,
+   "plane": 0
+  },
+  "tags": [
+   "Multi-combat",
+   "Safespot",
+   "Few spawns",
+   "Wilderness",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.5,
+  "cannonballsPerHour": 600.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "black-dragons--catacombs-of-kourend-brutal-black-dragons",
+  "name": "Catacombs of Kourend (brutal black dragons)",
+  "taskId": "black-dragons",
+  "monsterId": 7275,
+  "entrance": {
+   "x": 1614,
+   "y": 10093,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Few spawns",
+   "Catacombs bonus drops"
+  ],
+  "skillReqs": {
+   "slayer": 77
+  },
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "bonusGpPerKill": 4.12
+ },
+ {
+  "id": "black-dragons--king-black-dragon-lair",
+  "name": "King Black Dragon Lair",
+  "taskId": "black-dragons",
+  "monsterId": 239,
+  "entrance": {
+   "x": 3109,
+   "y": 10265,
+   "plane": 0
+  },
+  "tags": [
+   "Boss",
+   "Multi-combat"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 30.0,
+  "killSpeedFactor": 0.9,
+  "bonusGpPerKill": 0.0,
+  "route": {
+   "x": 3068,
+   "y": 3856,
+   "plane": 0
+  }
+ },
+ {
+  "id": "dark-beasts--mourner-tunnels",
+  "name": "Mourner Tunnels",
+  "taskId": "dark-beasts",
+  "monsterId": 4005,
+  "entrance": {
+   "x": 2007,
+   "y": 4655,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Cannon allowed"
+  ],
+  "skillReqs": {
+   "slayer": 90
+  },
+  "questReqs": [
+   "MOURNINGS_END_PART_II"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.3,
+  "cannonballsPerHour": 600.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "dark-beasts--iorwerth-dungeon",
+  "name": "Iorwerth Dungeon",
+  "taskId": "dark-beasts",
+  "monsterId": 4005,
+  "entrance": {
+   "x": 3201,
+   "y": 12405,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Cannon allowed"
+  ],
+  "skillReqs": {
+   "slayer": 90
+  },
+  "questReqs": [
+   "SONG_OF_THE_ELVES"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.2,
+  "cannonballsPerHour": 500.0,
+  "bonusGpPerKill": 0.0,
+  "route": {
+   "x": 3225,
+   "y": 6046,
+   "plane": 0
+  }
+ },
+ {
+  "id": "drakes--karuulm-slayer-dungeon-west-drakes",
+  "name": "Karuulm Slayer Dungeon (west drakes)",
+  "taskId": "drakes",
+  "monsterId": 8612,
+  "entrance": {
+   "x": 1158,
+   "y": 10200,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Cannon allowed"
+  ],
+  "skillReqs": {
+   "slayer": 84
+  },
+  "questReqs": [],
+  "itemReqs": [
+   {
+    "name": "boots of stone",
+    "itemIds": [
+     23037,
+     22951,
+     21643
+    ]
+   }
+  ],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.2,
+  "cannonballsPerHour": 500.0,
+  "bonusGpPerKill": 0.0,
+  "route": {
+   "x": 1324,
+   "y": 3824,
+   "plane": 0
+  }
+ },
+ {
+  "id": "drakes--karuulm-slayer-dungeon-east-drakes",
+  "name": "Karuulm Slayer Dungeon (east drakes)",
+  "taskId": "drakes",
+  "monsterId": 8612,
+  "entrance": {
+   "x": 1195,
+   "y": 10197,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Cannon allowed"
+  ],
+  "skillReqs": {
+   "slayer": 84
+  },
+  "questReqs": [],
+  "itemReqs": [
+   {
+    "name": "boots of stone",
+    "itemIds": [
+     23037,
+     22951,
+     21643
+    ]
+   }
+  ],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.2,
+  "cannonballsPerHour": 500.0,
+  "bonusGpPerKill": 0.0,
+  "route": {
+   "x": 1324,
+   "y": 3824,
+   "plane": 0
+  }
+ },
+ {
+  "id": "frost-dragons--grimstone-dungeon",
+  "name": "Grimstone Dungeon",
+  "taskId": "frost-dragons",
+  "monsterId": 14922,
+  "entrance": {
+   "x": 2900,
+   "y": 10462,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot"
+  ],
+  "skillReqs": {
+   "sailing": 87
+  },
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "frost-dragons--grimstone-dungeon-west-task-only",
+  "name": "Grimstone Dungeon (west, task only)",
+  "taskId": "frost-dragons",
+  "monsterId": 14922,
+  "entrance": {
+   "x": 2862,
+   "y": 10462,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot"
+  ],
+  "skillReqs": {
+   "sailing": 87
+  },
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "hydras--karuulm-slayer-dungeon",
+  "name": "Karuulm Slayer Dungeon",
+  "taskId": "hydras",
+  "monsterId": 8609,
+  "entrance": {
+   "x": 1309,
+   "y": 10239,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Cannon allowed"
+  ],
+  "skillReqs": {
+   "slayer": 95
+  },
+  "questReqs": [],
+  "itemReqs": [
+   {
+    "name": "boots of stone",
+    "itemIds": [
+     23037,
+     22951,
+     21643
+    ]
+   }
+  ],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.25,
+  "cannonballsPerHour": 550.0,
+  "bonusGpPerKill": 0.0,
+  "route": {
+   "x": 1324,
+   "y": 3824,
+   "plane": 0
+  }
+ },
+ {
+  "id": "hydras--karuulm-slayer-dungeon-task-only-area",
+  "name": "Karuulm Slayer Dungeon (task-only area)",
+  "taskId": "hydras",
+  "monsterId": 8609,
+  "entrance": {
+   "x": 1315,
+   "y": 10265,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Cannon allowed"
+  ],
+  "skillReqs": {
+   "slayer": 95
+  },
+  "questReqs": [],
+  "itemReqs": [
+   {
+    "name": "boots of stone",
+    "itemIds": [
+     23037,
+     22951,
+     21643
+    ]
+   }
+  ],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.25,
+  "cannonballsPerHour": 550.0,
+  "bonusGpPerKill": 0.0,
+  "route": {
+   "x": 1324,
+   "y": 3824,
+   "plane": 0
+  }
+ },
+ {
+  "id": "metal-dragons--brimhaven-dungeon-bronze-dragons-task-only",
+  "name": "Brimhaven Dungeon (bronze dragons, task only)",
+  "taskId": "metal-dragons",
+  "monsterId": 270,
+  "entrance": {
+   "x": 2639,
+   "y": 9452,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Few spawns",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.1,
+  "cannonballsPerHour": 300.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "metal-dragons--brimhaven-dungeon-iron-dragons",
+  "name": "Brimhaven Dungeon (iron dragons)",
+  "taskId": "metal-dragons",
+  "monsterId": 272,
+  "entrance": {
+   "x": 2721,
+   "y": 9439,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.3,
+  "cannonballsPerHour": 600.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "metal-dragons--brimhaven-dungeon-iron-dragons-task-only",
+  "name": "Brimhaven Dungeon (iron dragons, task only)",
+  "taskId": "metal-dragons",
+  "monsterId": 272,
+  "entrance": {
+   "x": 2669,
+   "y": 9452,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.25,
+  "cannonballsPerHour": 550.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "metal-dragons--brimhaven-dungeon-steel-dragons",
+  "name": "Brimhaven Dungeon (steel dragons)",
+  "taskId": "metal-dragons",
+  "monsterId": 274,
+  "entrance": {
+   "x": 2715,
+   "y": 9446,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Few spawns",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.1,
+  "cannonballsPerHour": 300.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "metal-dragons--brimhaven-dungeon-steel-dragons-task-only",
+  "name": "Brimhaven Dungeon (steel dragons, task only)",
+  "taskId": "metal-dragons",
+  "monsterId": 275,
+  "entrance": {
+   "x": 2645,
+   "y": 9423,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.25,
+  "cannonballsPerHour": 550.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "metal-dragons--catacombs-of-kourend-bronze-dragons",
+  "name": "Catacombs of Kourend (bronze dragons)",
+  "taskId": "metal-dragons",
+  "monsterId": 7253,
+  "entrance": {
+   "x": 1648,
+   "y": 10094,
+   "plane": 0
+  },
+  "tags": [
+   "Multi-combat",
+   "Few spawns",
+   "Catacombs bonus drops"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "bonusGpPerKill": 2.4
+ },
+ {
+  "id": "metal-dragons--catacombs-of-kourend-iron-dragons",
+  "name": "Catacombs of Kourend (iron dragons)",
+  "taskId": "metal-dragons",
+  "monsterId": 7254,
+  "entrance": {
+   "x": 1658,
+   "y": 10085,
+   "plane": 0
+  },
+  "tags": [
+   "Multi-combat",
+   "Few spawns",
+   "Catacombs bonus drops"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "bonusGpPerKill": 3.05
+ },
+ {
+  "id": "metal-dragons--catacombs-of-kourend-steel-dragons",
+  "name": "Catacombs of Kourend (steel dragons)",
+  "taskId": "metal-dragons",
+  "monsterId": 7255,
+  "entrance": {
+   "x": 1608,
+   "y": 10053,
+   "plane": 0
+  },
+  "tags": [
+   "Multi-combat",
+   "Few spawns",
+   "Catacombs bonus drops"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "bonusGpPerKill": 3.54
+ },
+ {
+  "id": "metal-dragons--isle-of-souls-dungeon-iron-dragons",
+  "name": "Isle of Souls Dungeon (iron dragons)",
+  "taskId": "metal-dragons",
+  "monsterId": 272,
+  "entrance": {
+   "x": 2153,
+   "y": 9292,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Few spawns",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.1,
+  "cannonballsPerHour": 300.0,
+  "bonusGpPerKill": 0.0,
+  "route": {
+   "x": 2310,
+   "y": 2918,
+   "plane": 0
+  }
+ },
+ {
+  "id": "metal-dragons--ancient-cavern-mithril-dragons",
+  "name": "Ancient Cavern (mithril dragons)",
+  "taskId": "metal-dragons",
+  "monsterId": 2919,
+  "entrance": {
+   "x": 1834,
+   "y": 5401,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat"
+  ],
+  "skillReqs": {
+   "firemaking": 35
+  },
+  "questReqs": [
+   "BARBARIAN_TRAINING"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "bonusGpPerKill": 0.0,
+  "route": {
+   "x": 2512,
+   "y": 3511,
+   "plane": 0
+  }
+ },
+ {
+  "id": "metal-dragons--lithkren-vault-adamant-dragons",
+  "name": "Lithkren Vault (adamant dragons)",
+  "taskId": "metal-dragons",
+  "monsterId": 8030,
+  "entrance": {
+   "x": 1546,
+   "y": 5073,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Few spawns",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [
+   "DRAGON_SLAYER_II"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.1,
+  "cannonballsPerHour": 300.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "metal-dragons--lithkren-vault-rune-dragons",
+  "name": "Lithkren Vault (rune dragons)",
+  "taskId": "metal-dragons",
+  "monsterId": 8031,
+  "entrance": {
+   "x": 1585,
+   "y": 5072,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Few spawns",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [
+   "DRAGON_SLAYER_II"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.1,
+  "cannonballsPerHour": 300.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "red-dragons--brimhaven-dungeon",
+  "name": "Brimhaven Dungeon",
+  "taskId": "red-dragons",
+  "monsterId": 247,
+  "entrance": {
+   "x": 2709,
+   "y": 9523,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed"
+  ],
+  "skillReqs": {
+   "agility": 30
+  },
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.3,
+  "cannonballsPerHour": 650.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "red-dragons--brimhaven-dungeon-baby-red-dragons",
+  "name": "Brimhaven Dungeon (baby red dragons)",
+  "taskId": "red-dragons",
+  "monsterId": 244,
+  "entrance": {
+   "x": 2711,
+   "y": 9521,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Cannon allowed"
+  ],
+  "skillReqs": {
+   "agility": 30
+  },
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.3,
+  "cannonballsPerHour": 600.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "red-dragons--forthos-dungeon",
+  "name": "Forthos Dungeon",
+  "taskId": "red-dragons",
+  "monsterId": 247,
+  "entrance": {
+   "x": 1818,
+   "y": 9932,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "red-dragons--myths-guild-dungeon",
+  "name": "Myths' Guild Dungeon",
+  "taskId": "red-dragons",
+  "monsterId": 247,
+  "entrance": {
+   "x": 1913,
+   "y": 9000,
+   "plane": 1
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Few spawns",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [
+   "DRAGON_SLAYER_II"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.1,
+  "cannonballsPerHour": 300.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "red-dragons--charred-dungeon",
+  "name": "Charred Dungeon",
+  "taskId": "red-dragons",
+  "monsterId": 247,
+  "entrance": {
+   "x": 2666,
+   "y": 8864,
+   "plane": 0
+  },
+  "tags": [
+   "Multi-combat",
+   "Safespot",
+   "Few spawns",
+   "Cannon allowed"
+  ],
+  "skillReqs": {
+   "sailing": 60
+  },
+  "questReqs": [],
+  "itemReqs": [
+   {
+    "name": "rope",
+    "itemIds": [
+     954
+    ]
+   }
+  ],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.5,
+  "cannonballsPerHour": 600.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "red-dragons--dragon-nest",
+  "name": "Dragon Nest",
+  "taskId": "red-dragons",
+  "monsterId": 247,
+  "entrance": {
+   "x": 1257,
+   "y": 9498,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Few spawns",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [
+   "CHILDREN_OF_THE_SUN"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.1,
+  "cannonballsPerHour": 300.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "red-dragons--catacombs-of-kourend-brutal-red-dragons",
+  "name": "Catacombs of Kourend (brutal red dragons)",
+  "taskId": "red-dragons",
+  "monsterId": 7274,
+  "entrance": {
+   "x": 1614,
+   "y": 10074,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Few spawns",
+   "Catacombs bonus drops"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "bonusGpPerKill": 3.85
+ },
+ {
+  "id": "scabarites--sophanem-dungeon-cavern-level",
+  "name": "Sophanem Dungeon (cavern level)",
+  "taskId": "scabarites",
+  "monsterId": 795,
+  "entrance": {
+   "x": 2394,
+   "y": 4254,
+   "plane": 0
+  },
+  "tags": [
+   "Multi-combat",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [
+   "CONTACT"
+  ],
+  "itemReqs": [
+   {
+    "name": "light source",
+    "itemIds": [
+     594,
+     33,
+     32,
+     4531,
+     4534,
+     4524,
+     4539,
+     4550,
+     4702,
+     9065,
+     5013,
+     26824,
+     26826,
+     26828,
+     26830,
+     26832,
+     26834,
+     26836,
+     26838,
+     26840,
+     26842,
+     26844,
+     26846,
+     26848,
+     20720,
+     29777,
+     9804,
+     9805,
+     13280,
+     13342,
+     13137,
+     13138,
+     13139,
+     13140
+    ]
+   }
+  ],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.3,
+  "cannonSpeedFactor": 2.0,
+  "cannonballsPerHour": 1000.0,
+  "bonusGpPerKill": 0.0,
+  "route": {
+   "x": 3315,
+   "y": 2796,
+   "plane": 0
+  }
+ },
+ {
+  "id": "scabarites--sophanem-dungeon-maze-level",
+  "name": "Sophanem Dungeon (maze level)",
+  "taskId": "scabarites",
+  "monsterId": 794,
+  "entrance": {
+   "x": 2139,
+   "y": 4385,
+   "plane": 2
+  },
+  "tags": [
+   "Multi-combat"
+  ],
+  "skillReqs": {},
+  "questReqs": [
+   "CONTACT"
+  ],
+  "itemReqs": [
+   {
+    "name": "light source",
+    "itemIds": [
+     594,
+     33,
+     32,
+     4531,
+     4534,
+     4524,
+     4539,
+     4550,
+     4702,
+     9065,
+     5013,
+     26824,
+     26826,
+     26828,
+     26830,
+     26832,
+     26834,
+     26836,
+     26838,
+     26840,
+     26842,
+     26844,
+     26846,
+     26848,
+     20720,
+     29777,
+     9804,
+     9805,
+     13280,
+     13342,
+     13137,
+     13138,
+     13139,
+     13140
+    ]
+   }
+  ],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.2,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "scabarites--uzer-mastaba-small-scarabs",
+  "name": "Uzer Mastaba (small scarabs)",
+  "taskId": "scabarites",
+  "monsterId": 14126,
+  "entrance": {
+   "x": 3875,
+   "y": 4692,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat"
+  ],
+  "skillReqs": {},
+  "questReqs": [
+   "THE_CURSE_OF_ARRAV"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "bonusGpPerKill": 0.0,
+  "route": {
+   "x": 3875,
+   "y": 4691,
+   "plane": 0
+  }
+ },
+ {
+  "id": "smoke-devils--smoke-devil-dungeon",
+  "name": "Smoke Devil Dungeon",
+  "taskId": "smoke-devils",
+  "monsterId": 498,
+  "entrance": {
+   "x": 2394,
+   "y": 9443,
+   "plane": 0
+  },
+  "tags": [
+   "Multi-combat",
+   "Cannon allowed"
+  ],
+  "skillReqs": {
+   "slayer": 93
+  },
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.2,
+  "cannonSpeedFactor": 2.0,
+  "cannonballsPerHour": 1000.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "smoke-devils--smoke-devil-dungeon-thermonuclear-smoke-devil",
+  "name": "Smoke Devil Dungeon (Thermonuclear smoke devil)",
+  "taskId": "smoke-devils",
+  "monsterId": 499,
+  "entrance": {
+   "x": 2360,
+   "y": 9452,
+   "plane": 0
+  },
+  "tags": [
+   "Boss",
+   "Multi-combat"
+  ],
+  "skillReqs": {
+   "slayer": 93
+  },
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 20.0,
+  "killSpeedFactor": 1.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "suqahs--lunar-isle-north",
+  "name": "Lunar Isle (north)",
+  "taskId": "suqahs",
+  "monsterId": 787,
+  "entrance": {
+   "x": 2131,
+   "y": 3940,
+   "plane": 0
+  },
+  "tags": [
+   "Multi-combat",
+   "Safespot",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [
+   "LUNAR_DIPLOMACY"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.2,
+  "cannonSpeedFactor": 1.8,
+  "cannonballsPerHour": 900.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "suqahs--lunar-isle-south-east-melee-only",
+  "name": "Lunar Isle (south-east, melee only)",
+  "taskId": "suqahs",
+  "monsterId": 787,
+  "entrance": {
+   "x": 2132,
+   "y": 3859,
+   "plane": 0
+  },
+  "tags": [
+   "Multi-combat",
+   "Safespot",
+   "Few spawns",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [
+   "LUNAR_DIPLOMACY"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.5,
+  "cannonballsPerHour": 600.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "suqahs--lunar-isle-south-west",
+  "name": "Lunar Isle (south-west)",
+  "taskId": "suqahs",
+  "monsterId": 787,
+  "entrance": {
+   "x": 2082,
+   "y": 3877,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [
+   "LUNAR_DIPLOMACY"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.2,
+  "cannonballsPerHour": 500.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "waterfiends--ancient-cavern",
+  "name": "Ancient Cavern",
+  "taskId": "waterfiends",
+  "monsterId": 2916,
+  "entrance": {
+   "x": 1749,
+   "y": 5353,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot"
+  ],
+  "skillReqs": {
+   "firemaking": 35
+  },
+  "questReqs": [
+   "BARBARIAN_TRAINING"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "bonusGpPerKill": 0.0,
+  "route": {
+   "x": 2512,
+   "y": 3511,
+   "plane": 0
+  }
+ },
+ {
+  "id": "waterfiends--kraken-cove-task-only",
+  "name": "Kraken Cove (task only)",
+  "taskId": "waterfiends",
+  "monsterId": 2917,
+  "entrance": {
+   "x": 2264,
+   "y": 9990,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "bonusGpPerKill": 0.0,
+  "route": {
+   "x": 2278,
+   "y": 3611,
+   "plane": 0
+  }
+ },
+ {
+  "id": "waterfiends--iorwerth-dungeon",
+  "name": "Iorwerth Dungeon",
+  "taskId": "waterfiends",
+  "monsterId": 2916,
+  "entrance": {
+   "x": 3177,
+   "y": 12459,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [
+   "SONG_OF_THE_ELVES"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.4,
+  "cannonballsPerHour": 700.0,
+  "bonusGpPerKill": 0.0,
+  "route": {
+   "x": 3225,
+   "y": 6046,
+   "plane": 0
+  }
+ },
+ {
+  "id": "catablepon--stronghold-of-security-pit-of-pestilence",
+  "name": "Stronghold of Security (Pit of Pestilence)",
+  "taskId": "catablepon",
+  "monsterId": 2476,
+  "entrance": {
+   "x": 1938,
+   "y": 5042,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "bonusGpPerKill": 0.0,
+  "route": {
+   "x": 3081,
+   "y": 3421,
+   "plane": 0
+  }
+ },
+ {
+  "id": "cockatrice--fremennik-slayer-dungeon",
+  "name": "Fremennik Slayer Dungeon",
+  "taskId": "cockatrice",
+  "monsterId": 419,
+  "entrance": {
+   "x": 2791,
+   "y": 10036,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot"
+  ],
+  "skillReqs": {
+   "slayer": 25
+  },
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "cockatrice--neypotzli-earthbound-cavern-moonlight-cockatrice",
+  "name": "Neypotzli (Earthbound Cavern, moonlight cockatrice)",
+  "taskId": "cockatrice",
+  "monsterId": 13030,
+  "entrance": {
+   "x": 1359,
+   "y": 9687,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Cannon allowed"
+  ],
+  "skillReqs": {
+   "slayer": 25
+  },
+  "questReqs": [
+   "PERILOUS_MOONS"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.25,
+  "cannonballsPerHour": 550.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "crocodiles--north-of-sophanem-and-menaphos",
+  "name": "North of Sophanem and Menaphos",
+  "taskId": "crocodiles",
+  "monsterId": 4184,
+  "entrance": {
+   "x": 3268,
+   "y": 2854,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.3,
+  "cannonballsPerHour": 650.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "crocodiles--near-the-ruins-of-ullek",
+  "name": "Near the Ruins of Ullek",
+  "taskId": "crocodiles",
+  "monsterId": 4184,
+  "entrance": {
+   "x": 3421,
+   "y": 2772,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.3,
+  "cannonballsPerHour": 600.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "crocodiles--south-of-pollnivneach",
+  "name": "South of Pollnivneach",
+  "taskId": "crocodiles",
+  "monsterId": 4184,
+  "entrance": {
+   "x": 3347,
+   "y": 2927,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.2,
+  "cannonballsPerHour": 500.0,
+  "bonusGpPerKill": 0.0,
+  "route": {
+   "x": 3347,
+   "y": 2930,
+   "plane": 0
+  }
+ },
+ {
+  "id": "fleshcrawlers--stronghold-of-security-catacomb-of-famine",
+  "name": "Stronghold of Security (Catacomb of Famine)",
+  "taskId": "fleshcrawlers",
+  "monsterId": 2499,
+  "entrance": {
+   "x": 1945,
+   "y": 5094,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "bonusGpPerKill": 0.0,
+  "route": {
+   "x": 3081,
+   "y": 3421,
+   "plane": 0
+  }
+ },
+ {
+  "id": "ghouls--south-of-the-slayer-tower",
+  "name": "South of the Slayer Tower",
+  "taskId": "ghouls",
+  "monsterId": 289,
+  "entrance": {
+   "x": 3414,
+   "y": 3512,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [
+   "PRIEST_IN_PERIL"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.3,
+  "cannonballsPerHour": 600.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "ghouls--north-of-mort-myre-swamp",
+  "name": "North of Mort Myre Swamp",
+  "taskId": "ghouls",
+  "monsterId": 289,
+  "entrance": {
+   "x": 3430,
+   "y": 3462,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [
+   "PRIEST_IN_PERIL"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.25,
+  "cannonballsPerHour": 550.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "harpie-bug-swarms--north-east-of-tai-bwo-wannai",
+  "name": "North-east of Tai Bwo Wannai",
+  "taskId": "harpie-bug-swarms",
+  "monsterId": 464,
+  "entrance": {
+   "x": 2870,
+   "y": 3112,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Cannon allowed"
+  ],
+  "skillReqs": {
+   "slayer": 33
+  },
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.3,
+  "cannonballsPerHour": 650.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "harpie-bug-swarms--east-of-the-colossal-wyrm-remains",
+  "name": "East of the Colossal Wyrm Remains",
+  "taskId": "harpie-bug-swarms",
+  "monsterId": 464,
+  "entrance": {
+   "x": 1690,
+   "y": 2907,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Cannon allowed"
+  ],
+  "skillReqs": {
+   "slayer": 33
+  },
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.3,
+  "cannonballsPerHour": 650.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "hill-giants--giant-pit-south-of-chasm-of-fire",
+  "name": "Giant Pit (south of Chasm of Fire)",
+  "taskId": "hill-giants",
+  "monsterId": 2098,
+  "entrance": {
+   "x": 1444,
+   "y": 3613,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.3,
+  "cannonballsPerHour": 600.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "hill-giants--edgeville-dungeon",
+  "name": "Edgeville Dungeon",
+  "taskId": "hill-giants",
+  "monsterId": 2098,
+  "entrance": {
+   "x": 3111,
+   "y": 9841,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.3,
+  "cannonballsPerHour": 600.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "hill-giants--catacombs-of-kourend",
+  "name": "Catacombs of Kourend",
+  "taskId": "hill-giants",
+  "monsterId": 7261,
+  "entrance": {
+   "x": 1650,
+   "y": 10038,
+   "plane": 0
+  },
+  "tags": [
+   "Multi-combat",
+   "Safespot",
+   "Catacombs bonus drops"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.2,
+  "bonusGpPerKill": 1.98
+ },
+ {
+  "id": "hill-giants--giants-den",
+  "name": "Giants' Den",
+  "taskId": "hill-giants",
+  "monsterId": 7261,
+  "entrance": {
+   "x": 1436,
+   "y": 9883,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed",
+   "Catacombs bonus drops"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.2,
+  "cannonballsPerHour": 500.0,
+  "bonusGpPerKill": 1.98
+ },
+ {
+  "id": "hill-giants--deep-wilderness-dungeon",
+  "name": "Deep Wilderness Dungeon",
+  "taskId": "hill-giants",
+  "monsterId": 2098,
+  "entrance": {
+   "x": 3045,
+   "y": 10311,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed",
+   "Wilderness"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.2,
+  "cannonballsPerHour": 500.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "hobgoblins--the-dibber-hosidius",
+  "name": "The Dibber (Hosidius)",
+  "taskId": "hobgoblins",
+  "monsterId": 3049,
+  "entrance": {
+   "x": 1835,
+   "y": 3621,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.3,
+  "cannonballsPerHour": 650.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "hobgoblins--hobgoblin-peninsula-west-of-the-crafting-guild",
+  "name": "Hobgoblin Peninsula (west of the Crafting Guild)",
+  "taskId": "hobgoblins",
+  "monsterId": 3049,
+  "entrance": {
+   "x": 2909,
+   "y": 3282,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.25,
+  "cannonballsPerHour": 550.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "hobgoblins--bandit-camp-mine",
+  "name": "Bandit Camp mine",
+  "taskId": "hobgoblins",
+  "monsterId": 3049,
+  "entrance": {
+   "x": 3088,
+   "y": 3758,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed",
+   "Wilderness"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.4,
+  "cannonballsPerHour": 700.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "ice-giants--wilderness-slayer-cave",
+  "name": "Wilderness Slayer Cave",
+  "taskId": "ice-giants",
+  "monsterId": 7878,
+  "entrance": {
+   "x": 3342,
+   "y": 10056,
+   "plane": 0
+  },
+  "tags": [
+   "Multi-combat",
+   "Safespot",
+   "Cannon allowed",
+   "Wilderness"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.2,
+  "cannonSpeedFactor": 1.8,
+  "cannonballsPerHour": 900.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "ice-giants--asgarnian-ice-dungeon",
+  "name": "Asgarnian Ice Dungeon",
+  "taskId": "ice-giants",
+  "monsterId": 2088,
+  "entrance": {
+   "x": 2966,
+   "y": 9565,
+   "plane": 0
+  },
+  "tags": [
+   "Multi-combat",
+   "Safespot",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.2,
+  "cannonSpeedFactor": 1.5,
+  "cannonballsPerHour": 700.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "ice-giants--frozen-waste-plateau",
+  "name": "Frozen Waste Plateau",
+  "taskId": "ice-giants",
+  "monsterId": 2085,
+  "entrance": {
+   "x": 2947,
+   "y": 3921,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed",
+   "Wilderness"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.2,
+  "cannonballsPerHour": 500.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "ice-giants--asgarnian-ice-dungeon-eldric-the-ice-king",
+  "name": "Asgarnian Ice Dungeon (Eldric the Ice King)",
+  "taskId": "ice-giants",
+  "monsterId": 14147,
+  "entrance": {
+   "x": 2954,
+   "y": 9577,
+   "plane": 0
+  },
+  "tags": [
+   "Boss",
+   "Multi-combat"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 90.0,
+  "killSpeedFactor": 0.8,
+  "bonusGpPerKill": 0.0,
+  "route": {
+   "x": 2954,
+   "y": 9576,
+   "plane": 0
+  }
+ },
+ {
+  "id": "ice-warriors--asgarnian-ice-dungeon",
+  "name": "Asgarnian Ice Dungeon",
+  "taskId": "ice-warriors",
+  "monsterId": 2842,
+  "entrance": {
+   "x": 3053,
+   "y": 9576,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.25,
+  "cannonballsPerHour": 550.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "ice-warriors--frozen-waste-plateau",
+  "name": "Frozen Waste Plateau",
+  "taskId": "ice-warriors",
+  "monsterId": 2841,
+  "entrance": {
+   "x": 2956,
+   "y": 3930,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Cannon allowed",
+   "Wilderness"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.3,
+  "cannonballsPerHour": 600.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "ice-warriors--ice-queen-s-lair",
+  "name": "Ice Queen's Lair",
+  "taskId": "ice-warriors",
+  "monsterId": 2851,
+  "entrance": {
+   "x": 2844,
+   "y": 9944,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Cannon allowed"
+  ],
+  "skillReqs": {
+   "mining": 50
+  },
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.3,
+  "cannonballsPerHour": 600.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "icefiends--ice-mountain",
+  "name": "Ice Mountain",
+  "taskId": "icefiends",
+  "monsterId": 4813,
+  "entrance": {
+   "x": 3005,
+   "y": 3480,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.2,
+  "cannonballsPerHour": 500.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "icefiends--ruins-of-tapoyauik",
+  "name": "Ruins of Tapoyauik",
+  "taskId": "icefiends",
+  "monsterId": 4813,
+  "entrance": {
+   "x": 1690,
+   "y": 9644,
+   "plane": 0
+  },
+  "tags": [
+   "Multi-combat",
+   "Safespot"
+  ],
+  "skillReqs": {},
+  "questReqs": [
+   "THE_HEART_OF_DARKNESS"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.2,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "icefiends--ralos-rise",
+  "name": "Ralos' Rise",
+  "taskId": "icefiends",
+  "monsterId": 4813,
+  "entrance": {
+   "x": 1449,
+   "y": 3209,
+   "plane": 0
+  },
+  "tags": [
+   "Multi-combat",
+   "Safespot",
+   "Cannon allowed",
+   "Few spawns"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.5,
+  "cannonballsPerHour": 600.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "infernal-mages--slayer-tower-first-floor",
+  "name": "Slayer Tower (first floor)",
+  "taskId": "infernal-mages",
+  "monsterId": 443,
+  "entrance": {
+   "x": 3440,
+   "y": 3564,
+   "plane": 1
+  },
+  "tags": [
+   "Single-combat"
+  ],
+  "skillReqs": {
+   "slayer": 45
+  },
+  "questReqs": [
+   "PRIEST_IN_PERIL"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "killerwatts--killerwatt-plane",
+  "name": "Killerwatt plane",
+  "taskId": "killerwatts",
+  "monsterId": 469,
+  "entrance": {
+   "x": 2656,
+   "y": 5210,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat"
+  ],
+  "skillReqs": {
+   "slayer": 37
+  },
+  "questReqs": [
+   "ERNEST_THE_CHICKEN"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "bonusGpPerKill": 0.0,
+  "route": {
+   "x": 2656,
+   "y": 5210,
+   "plane": 2
+  }
+ },
+ {
+  "id": "mogres--mudskipper-point",
+  "name": "Mudskipper Point",
+  "taskId": "mogres",
+  "monsterId": 2592,
+  "entrance": {
+   "x": 2996,
+   "y": 3106,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed",
+   "Few spawns"
+  ],
+  "skillReqs": {
+   "slayer": 32
+  },
+  "questReqs": [
+   "SKIPPY_AND_THE_MOGRES"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 6.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.1,
+  "cannonballsPerHour": 300.0,
+  "bonusGpPerKill": 0.0,
+  "route": {
+   "x": 2996,
+   "y": 3107,
+   "plane": 0
+  }
+ },
+ {
+  "id": "molanisks--dorgesh-kaan-south-dungeon",
+  "name": "Dorgesh-Kaan South Dungeon",
+  "taskId": "molanisks",
+  "monsterId": 1,
+  "entrance": {
+   "x": 2732,
+   "y": 5221,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed"
+  ],
+  "skillReqs": {
+   "slayer": 39
+  },
+  "questReqs": [
+   "DEATH_TO_THE_DORGESHUUN"
+  ],
+  "itemReqs": [
+   {
+    "name": "light source",
+    "itemIds": [
+     33,
+     32,
+     4531,
+     4534,
+     4524,
+     4539,
+     4550,
+     4702,
+     9065,
+     5013,
+     594,
+     13137,
+     13138,
+     13139,
+     13140,
+     9804,
+     9805,
+     13342
+    ]
+   }
+  ],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.2,
+  "cannonballsPerHour": 500.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "moss-giants--catacombs-of-kourend",
+  "name": "Catacombs of Kourend",
+  "taskId": "moss-giants",
+  "monsterId": 2090,
+  "entrance": {
+   "x": 1686,
+   "y": 10030,
+   "plane": 0
+  },
+  "tags": [
+   "Multi-combat",
+   "Safespot",
+   "Catacombs bonus drops"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.2,
+  "bonusGpPerKill": 2.09
+ },
+ {
+  "id": "moss-giants--varrock-sewers",
+  "name": "Varrock Sewers",
+  "taskId": "moss-giants",
+  "monsterId": 2090,
+  "entrance": {
+   "x": 3158,
+   "y": 9895,
+   "plane": 0
+  },
+  "tags": [
+   "Multi-combat",
+   "Safespot",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.2,
+  "cannonSpeedFactor": 1.5,
+  "cannonballsPerHour": 700.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "moss-giants--brimhaven-dungeon",
+  "name": "Brimhaven Dungeon",
+  "taskId": "moss-giants",
+  "monsterId": 2090,
+  "entrance": {
+   "x": 2659,
+   "y": 9548,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.3,
+  "cannonballsPerHour": 650.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "moss-giants--giants-den",
+  "name": "Giants' Den",
+  "taskId": "moss-giants",
+  "monsterId": 2090,
+  "entrance": {
+   "x": 1446,
+   "y": 9865,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed",
+   "Catacombs bonus drops"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.25,
+  "cannonballsPerHour": 550.0,
+  "bonusGpPerKill": 2.09
+ },
+ {
+  "id": "moss-giants--wilderness-pond-canoe",
+  "name": "Wilderness pond (canoe)",
+  "taskId": "moss-giants",
+  "monsterId": 2090,
+  "entrance": {
+   "x": 3145,
+   "y": 3812,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed",
+   "Wilderness"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.2,
+  "cannonballsPerHour": 500.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "ogres--corsair-cove-dungeon-ogresses",
+  "name": "Corsair Cove Dungeon (ogresses)",
+  "taskId": "ogres",
+  "monsterId": 7989,
+  "entrance": {
+   "x": 1976,
+   "y": 9012,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [
+   "THE_CORSAIR_CURSE"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.4,
+  "cannonballsPerHour": 700.0,
+  "bonusGpPerKill": 0.0,
+  "route": {
+   "x": 1976,
+   "y": 9012,
+   "plane": 1
+  }
+ },
+ {
+  "id": "ogres--west-of-yanille",
+  "name": "West of Yanille",
+  "taskId": "ogres",
+  "monsterId": 136,
+  "entrance": {
+   "x": 2503,
+   "y": 3095,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.3,
+  "cannonballsPerHour": 600.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "ogres--combat-training-camp",
+  "name": "Combat Training Camp",
+  "taskId": "ogres",
+  "monsterId": 1153,
+  "entrance": {
+   "x": 2526,
+   "y": 3373,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [
+   "BIOHAZARD"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.2,
+  "cannonballsPerHour": 500.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "ogres--gu-tanoth",
+  "name": "Gu'Tanoth",
+  "taskId": "ogres",
+  "monsterId": 136,
+  "entrance": {
+   "x": 2550,
+   "y": 3043,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [
+   "WATCHTOWER"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.25,
+  "cannonballsPerHour": 550.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "otherworldly-beings--zanaris-south-of-the-bank",
+  "name": "Zanaris (south of the bank)",
+  "taskId": "otherworldly-beings",
+  "monsterId": 2843,
+  "entrance": {
+   "x": 2381,
+   "y": 4425,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [
+   "LOST_CITY"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.2,
+  "cannonballsPerHour": 500.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "pyrefiends--smoke-dungeon",
+  "name": "Smoke Dungeon",
+  "taskId": "pyrefiends",
+  "monsterId": 433,
+  "entrance": {
+   "x": 3279,
+   "y": 9377,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Cannon allowed"
+  ],
+  "skillReqs": {
+   "slayer": 30
+  },
+  "questReqs": [],
+  "itemReqs": [
+   {
+    "name": "facemask or Slayer helmet",
+    "itemIds": [
+     4164,
+     1506,
+     11864,
+     11865,
+     19639,
+     19641,
+     19643,
+     19645,
+     19647,
+     19649,
+     21264,
+     21266,
+     21888,
+     21890,
+     23073,
+     23075,
+     24370,
+     24444,
+     25898,
+     25900,
+     25904,
+     25906,
+     25910,
+     25912,
+     29816,
+     29818
+    ]
+   }
+  ],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.4,
+  "cannonballsPerHour": 700.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "pyrefiends--sisterhood-sanctuary",
+  "name": "Sisterhood Sanctuary",
+  "taskId": "pyrefiends",
+  "monsterId": 433,
+  "entrance": {
+   "x": 3874,
+   "y": 9766,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Cannon allowed"
+  ],
+  "skillReqs": {
+   "slayer": 30
+  },
+  "questReqs": [
+   "PRIEST_IN_PERIL"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.4,
+  "cannonballsPerHour": 700.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "pyrefiends--isle-of-souls",
+  "name": "Isle of Souls",
+  "taskId": "pyrefiends",
+  "monsterId": 433,
+  "entrance": {
+   "x": 2255,
+   "y": 2961,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed"
+  ],
+  "skillReqs": {
+   "slayer": 30
+  },
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.25,
+  "cannonballsPerHour": 550.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "pyrefiends--fremennik-slayer-dungeon",
+  "name": "Fremennik Slayer Dungeon",
+  "taskId": "pyrefiends",
+  "monsterId": 433,
+  "entrance": {
+   "x": 2761,
+   "y": 10003,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot"
+  ],
+  "skillReqs": {
+   "slayer": 30
+  },
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "rockslugs--fremennik-slayer-dungeon",
+  "name": "Fremennik Slayer Dungeon",
+  "taskId": "rockslugs",
+  "monsterId": 421,
+  "entrance": {
+   "x": 2798,
+   "y": 10018,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot"
+  ],
+  "skillReqs": {
+   "slayer": 20
+  },
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "rockslugs--lumbridge-swamp-caves",
+  "name": "Lumbridge Swamp Caves",
+  "taskId": "rockslugs",
+  "monsterId": 421,
+  "entrance": {
+   "x": 3225,
+   "y": 9577,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Few spawns"
+  ],
+  "skillReqs": {
+   "slayer": 20
+  },
+  "questReqs": [],
+  "itemReqs": [
+   {
+    "name": "light source",
+    "itemIds": [
+     33,
+     32,
+     4531,
+     4534,
+     4524,
+     4539,
+     4550,
+     4702,
+     9065,
+     5013,
+     594,
+     13137,
+     13138,
+     13139,
+     13140,
+     9804,
+     9805,
+     13342
+    ]
+   }
+  ],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "sea-snakes--miscellania-and-etceteria-dungeon",
+  "name": "Miscellania and Etceteria Dungeon",
+  "taskId": "sea-snakes",
+  "monsterId": 1097,
+  "entrance": {
+   "x": 2597,
+   "y": 10263,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [
+   "ROYAL_TROUBLE"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.3,
+  "cannonballsPerHour": 600.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "shades--mort-ton-loar-shades",
+  "name": "Mort'ton (loar shades)",
+  "taskId": "shades",
+  "monsterId": 1277,
+  "entrance": {
+   "x": 3493,
+   "y": 3293,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [
+   "PRIEST_IN_PERIL"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.25,
+  "cannonballsPerHour": 550.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "shades--shade-catacombs",
+  "name": "Shade Catacombs",
+  "taskId": "shades",
+  "monsterId": 1282,
+  "entrance": {
+   "x": 3495,
+   "y": 9708,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [
+   "PRIEST_IN_PERIL"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.3,
+  "cannonballsPerHour": 600.0,
+  "bonusGpPerKill": 0.0,
+  "route": {
+   "x": 3488,
+   "y": 3318,
+   "plane": 0
+  }
+ },
+ {
+  "id": "shades--catacombs-of-kourend",
+  "name": "Catacombs of Kourend",
+  "taskId": "shades",
+  "monsterId": 7258,
+  "entrance": {
+   "x": 1605,
+   "y": 10032,
+   "plane": 0
+  },
+  "tags": [
+   "Multi-combat",
+   "Safespot",
+   "Catacombs bonus drops"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.2,
+  "bonusGpPerKill": 2.39
+ },
+ {
+  "id": "sourhogs--sourhog-cave",
+  "name": "Sourhog Cave",
+  "taskId": "sourhogs",
+  "monsterId": 10435,
+  "entrance": {
+   "x": 3168,
+   "y": 9692,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat"
+  ],
+  "skillReqs": {},
+  "questReqs": [
+   "A_PORCINE_OF_INTEREST"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "terror-dogs--tarn-s-lair",
+  "name": "Tarn's Lair",
+  "taskId": "terror-dogs",
+  "monsterId": 6474,
+  "entrance": {
+   "x": 3178,
+   "y": 4616,
+   "plane": 0
+  },
+  "tags": [
+   "Multi-combat",
+   "Safespot"
+  ],
+  "skillReqs": {
+   "slayer": 40
+  },
+  "questReqs": [
+   "HAUNTED_MINE"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.2,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "venators--virer-hunting-ground",
+  "name": "Virer Hunting Ground",
+  "taskId": "venators",
+  "monsterId": 15765,
+  "entrance": {
+   "x": 2511,
+   "y": 7748,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat"
+  ],
+  "skillReqs": {
+   "slayer": 74
+  },
+  "questReqs": [
+   "THE_BLOOD_MOON_RISES"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "venators--apsul-hunting-ground",
+  "name": "Apsul Hunting Ground",
+  "taskId": "venators",
+  "monsterId": 15765,
+  "entrance": {
+   "x": 2583,
+   "y": 7760,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat"
+  ],
+  "skillReqs": {
+   "slayer": 74
+  },
+  "questReqs": [
+   "THE_BLOOD_MOON_RISES"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "wall-beasts--lumbridge-swamp-caves",
+  "name": "Lumbridge Swamp Caves",
+  "taskId": "wall-beasts",
+  "monsterId": 476,
+  "entrance": {
+   "x": 3198,
+   "y": 9572,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat"
+  ],
+  "skillReqs": {
+   "slayer": 35
+  },
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "bonusGpPerKill": 0.0,
+  "route": {
+   "x": 3198,
+   "y": 9571,
+   "plane": 0
+  }
+ },
+ {
+  "id": "werewolves--canifis",
+  "name": "Canifis",
+  "taskId": "werewolves",
+  "monsterId": 2593,
+  "entrance": {
+   "x": 3494,
+   "y": 3488,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [
+   "PRIEST_IN_PERIL"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.3,
+  "cannonballsPerHour": 600.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "werewolves--god-wars-dungeon-zamorak-area",
+  "name": "God Wars Dungeon (Zamorak area)",
+  "taskId": "werewolves",
+  "monsterId": 3135,
+  "entrance": {
+   "x": 2892,
+   "y": 5320,
+   "plane": 0
+  },
+  "tags": [
+   "Multi-combat"
+  ],
+  "skillReqs": {},
+  "questReqs": [
+   "DEATH_PLATEAU"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.2,
+  "bonusGpPerKill": 0.0,
+  "route": {
+   "x": 2892,
+   "y": 5320,
+   "plane": 2
+  }
+ },
+ {
+  "id": "werewolves--wilderness-god-wars-dungeon",
+  "name": "Wilderness God Wars Dungeon",
+  "taskId": "werewolves",
+  "monsterId": 3135,
+  "entrance": {
+   "x": 2965,
+   "y": 10099,
+   "plane": 0
+  },
+  "tags": [
+   "Multi-combat",
+   "Wilderness",
+   "Few spawns"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "anySkillReqs": {
+   "agility": 60,
+   "strength": 60
+  },
+  "bonusGpPerKill": 0.0,
+  "route": {
+   "x": 3066,
+   "y": 10150,
+   "plane": 0
+  }
+ },
+ {
+  "id": "banshees--slayer-tower-ground-floor",
+  "name": "Slayer Tower (ground floor)",
+  "taskId": "banshees",
+  "monsterId": 414,
+  "entrance": {
+   "x": 3437,
+   "y": 3550,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot"
+  ],
+  "skillReqs": {
+   "slayer": 15
+  },
+  "questReqs": [
+   "PRIEST_IN_PERIL"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "bonusGpPerKill": 0.0,
+  "route": {
+   "x": 3436,
+   "y": 3550,
+   "plane": 0
+  }
+ },
+ {
+  "id": "banshees--catacombs-of-kourend",
+  "name": "Catacombs of Kourend",
+  "taskId": "banshees",
+  "monsterId": 7272,
+  "entrance": {
+   "x": 1620,
+   "y": 9995,
+   "plane": 0
+  },
+  "tags": [
+   "Multi-combat",
+   "Safespot",
+   "Catacombs bonus drops"
+  ],
+  "skillReqs": {
+   "slayer": 15
+  },
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.2,
+  "bonusGpPerKill": 2.3
+ },
+ {
+  "id": "bats--taverley-dungeon",
+  "name": "Taverley Dungeon",
+  "taskId": "bats",
+  "monsterId": 2834,
+  "entrance": {
+   "x": 2915,
+   "y": 9831,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.25,
+  "cannonballsPerHour": 550.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "bats--coal-trucks",
+  "name": "Coal Trucks",
+  "taskId": "bats",
+  "monsterId": 2834,
+  "entrance": {
+   "x": 2580,
+   "y": 3474,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.2,
+  "cannonballsPerHour": 500.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "bats--silvarea",
+  "name": "Silvarea",
+  "taskId": "bats",
+  "monsterId": 2827,
+  "entrance": {
+   "x": 3360,
+   "y": 3486,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [
+   "PRIEST_IN_PERIL"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.3,
+  "cannonballsPerHour": 600.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "bears--north-east-of-ardougne",
+  "name": "North-east of Ardougne",
+  "taskId": "bears",
+  "monsterId": 2838,
+  "entrance": {
+   "x": 2704,
+   "y": 3337,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.25,
+  "cannonballsPerHour": 550.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "bears--woods-outside-rellekka",
+  "name": "Woods outside Rellekka",
+  "taskId": "bears",
+  "monsterId": 2839,
+  "entrance": {
+   "x": 2715,
+   "y": 3630,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.25,
+  "cannonballsPerHour": 550.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "bears--west-of-the-graveyard-of-shadows",
+  "name": "West of the Graveyard of Shadows",
+  "taskId": "bears",
+  "monsterId": 2839,
+  "entrance": {
+   "x": 3108,
+   "y": 3662,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed",
+   "Wilderness"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.25,
+  "cannonballsPerHour": 550.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "birds--lumbridge-west-farm-chickens",
+  "name": "Lumbridge west farm (chickens)",
+  "taskId": "birds",
+  "monsterId": 1173,
+  "entrance": {
+   "x": 3178,
+   "y": 3295,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.4,
+  "cannonballsPerHour": 700.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "birds--lumbridge-east-farm-chickens",
+  "name": "Lumbridge east farm (chickens)",
+  "taskId": "birds",
+  "monsterId": 1173,
+  "entrance": {
+   "x": 3230,
+   "y": 3298,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.3,
+  "cannonballsPerHour": 600.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "cave-bugs--lumbridge-swamp-caves",
+  "name": "Lumbridge Swamp Caves",
+  "taskId": "cave-bugs",
+  "monsterId": 481,
+  "entrance": {
+   "x": 3182,
+   "y": 9556,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Cannon allowed"
+  ],
+  "skillReqs": {
+   "slayer": 7
+  },
+  "questReqs": [],
+  "itemReqs": [
+   {
+    "name": "rope",
+    "itemIds": [
+     954
+    ]
+   }
+  ],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.4,
+  "cannonballsPerHour": 700.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "cave-bugs--dorgesh-kaan-south-dungeon",
+  "name": "Dorgesh-Kaan South Dungeon",
+  "taskId": "cave-bugs",
+  "monsterId": 481,
+  "entrance": {
+   "x": 2715,
+   "y": 5235,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Cannon allowed"
+  ],
+  "skillReqs": {
+   "slayer": 7
+  },
+  "questReqs": [
+   "DEATH_TO_THE_DORGESHUUN"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.3,
+  "cannonballsPerHour": 600.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "cave-crawlers--fremennik-slayer-dungeon",
+  "name": "Fremennik Slayer Dungeon",
+  "taskId": "cave-crawlers",
+  "monsterId": 406,
+  "entrance": {
+   "x": 2787,
+   "y": 9996,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot"
+  ],
+  "skillReqs": {
+   "slayer": 10
+  },
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "cave-crawlers--lumbridge-swamp-caves",
+  "name": "Lumbridge Swamp Caves",
+  "taskId": "cave-crawlers",
+  "monsterId": 406,
+  "entrance": {
+   "x": 3189,
+   "y": 9574,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed",
+   "Few spawns"
+  ],
+  "skillReqs": {
+   "slayer": 10
+  },
+  "questReqs": [],
+  "itemReqs": [
+   {
+    "name": "light source",
+    "itemIds": [
+     594,
+     33,
+     32,
+     4531,
+     4534,
+     4524,
+     4539,
+     4550,
+     4702,
+     9065,
+     5013,
+     9804,
+     9805,
+     13342,
+     13137,
+     13138,
+     13139,
+     13140,
+     20720,
+     29777,
+     26824,
+     26836,
+     26838,
+     26840,
+     26842,
+     26844,
+     26846,
+     26848
+    ]
+   },
+   {
+    "name": "rope",
+    "itemIds": [
+     954
+    ]
+   }
+  ],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.1,
+  "cannonballsPerHour": 300.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "cave-crawlers--dorgesh-kaan-south-dungeon",
+  "name": "Dorgesh-Kaan South Dungeon",
+  "taskId": "cave-crawlers",
+  "monsterId": 406,
+  "entrance": {
+   "x": 2711,
+   "y": 5214,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed",
+   "Few spawns"
+  ],
+  "skillReqs": {
+   "slayer": 10
+  },
+  "questReqs": [
+   "DEATH_TO_THE_DORGESHUUN"
+  ],
+  "itemReqs": [
+   {
+    "name": "light source",
+    "itemIds": [
+     594,
+     33,
+     32,
+     4531,
+     4534,
+     4524,
+     4539,
+     4550,
+     4702,
+     9065,
+     5013,
+     9804,
+     9805,
+     13342,
+     13137,
+     13138,
+     13139,
+     13140,
+     20720,
+     29777,
+     26824,
+     26836,
+     26838,
+     26840,
+     26842,
+     26844,
+     26846,
+     26848
+    ]
+   }
+  ],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.1,
+  "cannonballsPerHour": 300.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "cave-slimes--lumbridge-swamp-caves",
+  "name": "Lumbridge Swamp Caves",
+  "taskId": "cave-slimes",
+  "monsterId": 480,
+  "entrance": {
+   "x": 3178,
+   "y": 9548,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed"
+  ],
+  "skillReqs": {
+   "slayer": 17
+  },
+  "questReqs": [],
+  "itemReqs": [
+   {
+    "name": "rope",
+    "itemIds": [
+     954
+    ]
+   }
+  ],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.3,
+  "cannonballsPerHour": 600.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "cave-slimes--dorgesh-kaan-south-dungeon",
+  "name": "Dorgesh-Kaan South Dungeon",
+  "taskId": "cave-slimes",
+  "monsterId": 480,
+  "entrance": {
+   "x": 2699,
+   "y": 5234,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Cannon allowed"
+  ],
+  "skillReqs": {
+   "slayer": 17
+  },
+  "questReqs": [
+   "DEATH_TO_THE_DORGESHUUN"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.25,
+  "cannonballsPerHour": 550.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "cows--lumbridge-cow-field-east",
+  "name": "Lumbridge cow field (east)",
+  "taskId": "cows",
+  "monsterId": 2790,
+  "entrance": {
+   "x": 3255,
+   "y": 3278,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.4,
+  "cannonballsPerHour": 700.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "cows--lumbridge-cow-field-north",
+  "name": "Lumbridge cow field (north)",
+  "taskId": "cows",
+  "monsterId": 2790,
+  "entrance": {
+   "x": 3177,
+   "y": 3333,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.4,
+  "cannonballsPerHour": 700.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "crawling-hands--slayer-tower-ground-floor",
+  "name": "Slayer Tower (ground floor)",
+  "taskId": "crawling-hands",
+  "monsterId": 448,
+  "entrance": {
+   "x": 3424,
+   "y": 3558,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot"
+  ],
+  "skillReqs": {
+   "slayer": 5
+  },
+  "questReqs": [
+   "PRIEST_IN_PERIL"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "dogs--west-of-nardah-jackals",
+  "name": "West of Nardah (jackals)",
+  "taskId": "dogs",
+  "monsterId": 4185,
+  "entrance": {
+   "x": 3383,
+   "y": 2908,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.2,
+  "cannonballsPerHour": 500.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "dogs--brimhaven-dungeon",
+  "name": "Brimhaven Dungeon",
+  "taskId": "dogs",
+  "monsterId": 112,
+  "entrance": {
+   "x": 2662,
+   "y": 9517,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.2,
+  "cannonballsPerHour": 500.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "dogs--hosidius-marketplace",
+  "name": "Hosidius marketplace",
+  "taskId": "dogs",
+  "monsterId": 7209,
+  "entrance": {
+   "x": 1763,
+   "y": 3598,
+   "plane": 0
+  },
+  "tags": [
+   "Multi-combat",
+   "Safespot",
+   "Cannon allowed",
+   "Few spawns"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.5,
+  "cannonballsPerHour": 600.0,
+  "bonusGpPerKill": 0.0,
+  "route": {
+   "x": 1763,
+   "y": 3597,
+   "plane": 0
+  }
+ },
+ {
+  "id": "dwarves--dwarven-mine",
+  "name": "Dwarven Mine",
+  "taskId": "dwarves",
+  "monsterId": 290,
+  "entrance": {
+   "x": 3017,
+   "y": 9819,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "dwarves--ice-mountain",
+  "name": "Ice Mountain",
+  "taskId": "dwarves",
+  "monsterId": 290,
+  "entrance": {
+   "x": 3016,
+   "y": 3448,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "dwarves--taverley-dungeon-chaos-dwarves",
+  "name": "Taverley Dungeon (chaos dwarves)",
+  "taskId": "dwarves",
+  "monsterId": 291,
+  "entrance": {
+   "x": 2930,
+   "y": 9780,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.2,
+  "cannonballsPerHour": 500.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "ghosts--taverley-dungeon",
+  "name": "Taverley Dungeon",
+  "taskId": "ghosts",
+  "monsterId": 85,
+  "entrance": {
+   "x": 2907,
+   "y": 9832,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.3,
+  "cannonballsPerHour": 600.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "ghosts--stronghold-of-security-sepulchre-of-death",
+  "name": "Stronghold of Security (Sepulchre of Death)",
+  "taskId": "ghosts",
+  "monsterId": 2531,
+  "entrance": {
+   "x": 1972,
+   "y": 4936,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.4,
+  "cannonballsPerHour": 700.0,
+  "bonusGpPerKill": 0.0,
+  "route": {
+   "x": 3081,
+   "y": 3421,
+   "plane": 0
+  }
+ },
+ {
+  "id": "ghosts--catacombs-of-kourend",
+  "name": "Catacombs of Kourend",
+  "taskId": "ghosts",
+  "monsterId": 85,
+  "entrance": {
+   "x": 1687,
+   "y": 10060,
+   "plane": 0
+  },
+  "tags": [
+   "Multi-combat",
+   "Safespot",
+   "Catacombs bonus drops"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.2,
+  "bonusGpPerKill": 1.94
+ },
+ {
+  "id": "goblins--lumbridge-east-of-the-river",
+  "name": "Lumbridge (east of the river)",
+  "taskId": "goblins",
+  "monsterId": 3028,
+  "entrance": {
+   "x": 3249,
+   "y": 3238,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.4,
+  "cannonballsPerHour": 700.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "goblins--goblin-village",
+  "name": "Goblin Village",
+  "taskId": "goblins",
+  "monsterId": 655,
+  "entrance": {
+   "x": 2956,
+   "y": 3500,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.4,
+  "cannonballsPerHour": 700.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "goblins--stronghold-of-security-vault-of-war",
+  "name": "Stronghold of Security (Vault of War)",
+  "taskId": "goblins",
+  "monsterId": 2484,
+  "entrance": {
+   "x": 1862,
+   "y": 5220,
+   "plane": 0
+  },
+  "tags": [
+   "Multi-combat",
+   "Safespot",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.2,
+  "cannonSpeedFactor": 1.9,
+  "cannonballsPerHour": 1000.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "lizards--kharidian-desert-north-of-nardah",
+  "name": "Kharidian Desert, north of Nardah",
+  "taskId": "lizards",
+  "monsterId": 459,
+  "entrance": {
+   "x": 3417,
+   "y": 3036,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed"
+  ],
+  "skillReqs": {
+   "slayer": 22
+  },
+  "questReqs": [],
+  "itemReqs": [
+   {
+    "name": "ice coolers",
+    "itemIds": [
+     6696
+    ]
+   }
+  ],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.4,
+  "cannonballsPerHour": 700.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "lizards--karuulm-slayer-dungeon",
+  "name": "Karuulm Slayer Dungeon",
+  "taskId": "lizards",
+  "monsterId": 8614,
+  "entrance": {
+   "x": 1184,
+   "y": 10142,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed"
+  ],
+  "skillReqs": {
+   "slayer": 22
+  },
+  "questReqs": [],
+  "itemReqs": [
+   {
+    "name": "boots of stone",
+    "itemIds": [
+     23037,
+     22951,
+     21643
+    ]
+   }
+  ],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.3,
+  "cannonballsPerHour": 600.0,
+  "bonusGpPerKill": 0.0,
+  "route": {
+   "x": 1324,
+   "y": 3824,
+   "plane": 0
+  }
+ },
+ {
+  "id": "lizards--neypotzli-streambound-cavern",
+  "name": "Neypotzli (Streambound Cavern)",
+  "taskId": "lizards",
+  "monsterId": 13029,
+  "entrance": {
+   "x": 1494,
+   "y": 9712,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Cannon allowed"
+  ],
+  "skillReqs": {
+   "slayer": 22
+  },
+  "questReqs": [
+   "PERILOUS_MOONS"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.2,
+  "cannonballsPerHour": 500.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "minotaurs--stronghold-of-security-vault-of-war",
+  "name": "Stronghold of Security (Vault of War)",
+  "taskId": "minotaurs",
+  "monsterId": 2481,
+  "entrance": {
+   "x": 1880,
+   "y": 5217,
+   "plane": 0
+  },
+  "tags": [
+   "Multi-combat",
+   "Safespot",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.3,
+  "cannonSpeedFactor": 1.9,
+  "cannonballsPerHour": 1000.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "monkeys--ardougne-zoo",
+  "name": "Ardougne Zoo",
+  "taskId": "monkeys",
+  "monsterId": 2848,
+  "entrance": {
+   "x": 2602,
+   "y": 3279,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.3,
+  "cannonballsPerHour": 600.0,
+  "bonusGpPerKill": 0.0,
+  "route": {
+   "x": 2599,
+   "y": 3280,
+   "plane": 0
+  }
+ },
+ {
+  "id": "monkeys--around-brimhaven",
+  "name": "Around Brimhaven",
+  "taskId": "monkeys",
+  "monsterId": 2848,
+  "entrance": {
+   "x": 2750,
+   "y": 3170,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.2,
+  "cannonballsPerHour": 500.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "rats--lumbridge-swamp",
+  "name": "Lumbridge Swamp",
+  "taskId": "rats",
+  "monsterId": 2862,
+  "entrance": {
+   "x": 3200,
+   "y": 3174,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.4,
+  "cannonballsPerHour": 700.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "rats--varrock-sewers",
+  "name": "Varrock Sewers",
+  "taskId": "rats",
+  "monsterId": 2862,
+  "entrance": {
+   "x": 3239,
+   "y": 9864,
+   "plane": 0
+  },
+  "tags": [
+   "Multi-combat",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.2,
+  "cannonSpeedFactor": 1.6,
+  "cannonballsPerHour": 750.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "scorpions--al-kharid-mine",
+  "name": "Al Kharid Mine",
+  "taskId": "scorpions",
+  "monsterId": 3024,
+  "entrance": {
+   "x": 3298,
+   "y": 3299,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.25,
+  "cannonballsPerHour": 550.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "scorpions--dwarven-mine",
+  "name": "Dwarven Mine",
+  "taskId": "scorpions",
+  "monsterId": 3024,
+  "entrance": {
+   "x": 3047,
+   "y": 9784,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "scorpions--scorpion-pit-wilderness",
+  "name": "Scorpion Pit (Wilderness)",
+  "taskId": "scorpions",
+  "monsterId": 3024,
+  "entrance": {
+   "x": 3239,
+   "y": 3942,
+   "plane": 0
+  },
+  "tags": [
+   "Multi-combat",
+   "Safespot",
+   "Cannon allowed",
+   "Wilderness"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.2,
+  "cannonSpeedFactor": 1.6,
+  "cannonballsPerHour": 750.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "skeletons--edgeville-dungeon",
+  "name": "Edgeville Dungeon",
+  "taskId": "skeletons",
+  "monsterId": 70,
+  "entrance": {
+   "x": 3121,
+   "y": 9908,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.3,
+  "cannonballsPerHour": 600.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "skeletons--stronghold-of-security-sepulchre-of-death",
+  "name": "Stronghold of Security (Sepulchre of Death)",
+  "taskId": "skeletons",
+  "monsterId": 2521,
+  "entrance": {
+   "x": 1981,
+   "y": 4914,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.4,
+  "cannonballsPerHour": 700.0,
+  "bonusGpPerKill": 0.0,
+  "route": {
+   "x": 3081,
+   "y": 3421,
+   "plane": 0
+  }
+ },
+ {
+  "id": "skeletons--wilderness-north-of-edgeville",
+  "name": "Wilderness, north of Edgeville",
+  "taskId": "skeletons",
+  "monsterId": 70,
+  "entrance": {
+   "x": 3106,
+   "y": 3548,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed",
+   "Wilderness"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.3,
+  "cannonballsPerHour": 600.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "spiders--east-side-of-lumbridge",
+  "name": "East side of Lumbridge",
+  "taskId": "spiders",
+  "monsterId": 3017,
+  "entrance": {
+   "x": 3241,
+   "y": 3241,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.2,
+  "cannonballsPerHour": 500.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "spiders--stronghold-of-security-pit-of-pestilence",
+  "name": "Stronghold of Security (Pit of Pestilence)",
+  "taskId": "spiders",
+  "monsterId": 2477,
+  "entrance": {
+   "x": 1962,
+   "y": 5017,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.4,
+  "cannonballsPerHour": 700.0,
+  "bonusGpPerKill": 0.0,
+  "route": {
+   "x": 3081,
+   "y": 3421,
+   "plane": 0
+  }
+ },
+ {
+  "id": "spiders--spider-hill-wilderness",
+  "name": "Spider Hill (Wilderness)",
+  "taskId": "spiders",
+  "monsterId": 3019,
+  "entrance": {
+   "x": 3169,
+   "y": 3886,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Cannon allowed",
+   "Wilderness"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.4,
+  "cannonballsPerHour": 700.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "wolves--stronghold-of-security-vault-of-war",
+  "name": "Stronghold of Security (Vault of War)",
+  "taskId": "wolves",
+  "monsterId": 2490,
+  "entrance": {
+   "x": 1889,
+   "y": 5214,
+   "plane": 0
+  },
+  "tags": [
+   "Multi-combat",
+   "Safespot",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.2,
+  "cannonSpeedFactor": 1.9,
+  "cannonballsPerHour": 1000.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "wolves--white-wolf-mountain",
+  "name": "White Wolf Mountain",
+  "taskId": "wolves",
+  "monsterId": 107,
+  "entrance": {
+   "x": 2839,
+   "y": 3502,
+   "plane": 0
+  },
+  "tags": [
+   "Multi-combat",
+   "Safespot",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.2,
+  "cannonSpeedFactor": 1.6,
+  "cannonballsPerHour": 750.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "wolves--feldip-hills",
+  "name": "Feldip Hills",
+  "taskId": "wolves",
+  "monsterId": 106,
+  "entrance": {
+   "x": 2509,
+   "y": 2964,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.3,
+  "cannonballsPerHour": 600.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "zombies--stronghold-of-security-catacomb-of-famine",
+  "name": "Stronghold of Security (Catacomb of Famine)",
+  "taskId": "zombies",
+  "monsterId": 2501,
+  "entrance": {
+   "x": 1912,
+   "y": 5094,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.4,
+  "cannonballsPerHour": 700.0,
+  "bonusGpPerKill": 0.0,
+  "route": {
+   "x": 3081,
+   "y": 3421,
+   "plane": 0
+  }
+ },
+ {
+  "id": "zombies--edgeville-dungeon",
+  "name": "Edgeville Dungeon",
+  "taskId": "zombies",
+  "monsterId": 42,
+  "entrance": {
+   "x": 3146,
+   "y": 9892,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Cannon allowed"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.25,
+  "cannonballsPerHour": 550.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "zombies--graveyard-of-shadows",
+  "name": "Graveyard of Shadows",
+  "taskId": "zombies",
+  "monsterId": 45,
+  "entrance": {
+   "x": 3165,
+   "y": 3672,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed",
+   "Wilderness"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.4,
+  "cannonballsPerHour": 700.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "bandits--bandit-camp",
+  "name": "Bandit Camp",
+  "taskId": "bandits",
+  "monsterId": 6605,
+  "entrance": {
+   "x": 3038,
+   "y": 3691,
+   "plane": 0
+  },
+  "tags": [
+   "Multi-combat",
+   "Cannon allowed",
+   "Wilderness"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.2,
+  "cannonSpeedFactor": 1.7,
+  "cannonballsPerHour": 900.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "black-knights--lava-maze",
+  "name": "Lava Maze",
+  "taskId": "black-knights",
+  "monsterId": 517,
+  "entrance": {
+   "x": 3038,
+   "y": 3854,
+   "plane": 0
+  },
+  "tags": [
+   "Multi-combat",
+   "Wilderness"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.2,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "black-knights--north-of-venenatis",
+  "name": "North of Venenatis",
+  "taskId": "black-knights",
+  "monsterId": 517,
+  "entrance": {
+   "x": 3310,
+   "y": 3769,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Wilderness"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "chaos-druids--edgeville-dungeon-wilderness",
+  "name": "Edgeville Dungeon (Wilderness)",
+  "taskId": "chaos-druids",
+  "monsterId": 520,
+  "entrance": {
+   "x": 3111,
+   "y": 9936,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Cannon allowed",
+   "Wilderness"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.2,
+  "cannonballsPerHour": 500.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "chaos-druids--chaos-temple-elder-chaos-druids",
+  "name": "Chaos Temple (Elder Chaos druids)",
+  "taskId": "chaos-druids",
+  "monsterId": 6607,
+  "entrance": {
+   "x": 3235,
+   "y": 3615,
+   "plane": 0
+  },
+  "tags": [
+   "Multi-combat",
+   "Cannon allowed",
+   "Wilderness"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.2,
+  "cannonSpeedFactor": 1.5,
+  "cannonballsPerHour": 700.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "dark-warriors--dark-warriors-fortress",
+  "name": "Dark Warriors' Fortress",
+  "taskId": "dark-warriors",
+  "monsterId": 6606,
+  "entrance": {
+   "x": 3030,
+   "y": 3630,
+   "plane": 0
+  },
+  "tags": [
+   "Multi-combat",
+   "Cannon allowed",
+   "Wilderness"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.2,
+  "cannonSpeedFactor": 1.8,
+  "cannonballsPerHour": 1000.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "earth-warriors--edgeville-dungeon-wilderness",
+  "name": "Edgeville Dungeon (Wilderness)",
+  "taskId": "earth-warriors",
+  "monsterId": 2840,
+  "entrance": {
+   "x": 3120,
+   "y": 9976,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed",
+   "Wilderness"
+  ],
+  "skillReqs": {
+   "agility": 15
+  },
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.2,
+  "cannonballsPerHour": 500.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "ents--north-of-the-chaos-temple",
+  "name": "North of the Chaos Temple",
+  "taskId": "ents",
+  "monsterId": 6594,
+  "entrance": {
+   "x": 3211,
+   "y": 3690,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Wilderness"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "ents--east-of-the-chaos-temple",
+  "name": "East of the Chaos Temple",
+  "taskId": "ents",
+  "monsterId": 6594,
+  "entrance": {
+   "x": 3305,
+   "y": 3614,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Few spawns",
+   "Wilderness"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "green-dragons--south-of-venenatis-east-of-the-bone-yard",
+  "name": "South of Venenatis (east of the Bone Yard)",
+  "taskId": "green-dragons",
+  "monsterId": 260,
+  "entrance": {
+   "x": 3339,
+   "y": 3694,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed",
+   "Wilderness"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.25,
+  "cannonballsPerHour": 550.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "green-dragons--west-of-the-dark-warriors-fortress",
+  "name": "West of the Dark Warriors' Fortress",
+  "taskId": "green-dragons",
+  "monsterId": 260,
+  "entrance": {
+   "x": 2977,
+   "y": 3611,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Cannon allowed",
+   "Few spawns",
+   "Wilderness"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.1,
+  "cannonballsPerHour": 300.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "green-dragons--north-of-the-graveyard-of-shadows",
+  "name": "North of the Graveyard of Shadows",
+  "taskId": "green-dragons",
+  "monsterId": 260,
+  "entrance": {
+   "x": 3144,
+   "y": 3707,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Few spawns",
+   "Wilderness"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "green-dragons--south-of-the-lava-maze",
+  "name": "South of the Lava Maze",
+  "taskId": "green-dragons",
+  "monsterId": 260,
+  "entrance": {
+   "x": 3098,
+   "y": 3821,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Cannon allowed",
+   "Few spawns",
+   "Wilderness"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.1,
+  "cannonballsPerHour": 300.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "green-dragons--wilderness-slayer-cave",
+  "name": "Wilderness Slayer Cave",
+  "taskId": "green-dragons",
+  "monsterId": 7868,
+  "entrance": {
+   "x": 3402,
+   "y": 10119,
+   "plane": 0
+  },
+  "tags": [
+   "Multi-combat",
+   "Safespot",
+   "Cannon allowed",
+   "Wilderness"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.5,
+  "cannonballsPerHour": 700.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "lava-dragons--lava-dragon-isle",
+  "name": "Lava Dragon Isle",
+  "taskId": "lava-dragons",
+  "monsterId": 6593,
+  "entrance": {
+   "x": 3213,
+   "y": 3819,
+   "plane": 0
+  },
+  "tags": [
+   "Multi-combat",
+   "Safespot",
+   "Wilderness"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "magic-axes--magic-axe-hut",
+  "name": "Magic Axe Hut",
+  "taskId": "magic-axes",
+  "monsterId": 2844,
+  "entrance": {
+   "x": 3190,
+   "y": 3959,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Wilderness"
+  ],
+  "skillReqs": {
+   "thieving": 23
+  },
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "mammoths--west-of-the-chaos-temple-south-east-of-ferox-enclave",
+  "name": "West of the Chaos Temple (south-east of Ferox Enclave)",
+  "taskId": "mammoths",
+  "monsterId": 6604,
+  "entrance": {
+   "x": 3171,
+   "y": 3594,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Safespot",
+   "Cannon allowed",
+   "Wilderness"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.2,
+  "cannonballsPerHour": 500.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "pirates--chaos-temple-zombie-pirates",
+  "name": "Chaos Temple (zombie pirates)",
+  "taskId": "pirates",
+  "monsterId": 13490,
+  "entrance": {
+   "x": 3237,
+   "y": 3607,
+   "plane": 0
+  },
+  "tags": [
+   "Multi-combat",
+   "Cannon allowed",
+   "Wilderness"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.2,
+  "cannonSpeedFactor": 2.0,
+  "cannonballsPerHour": 1100.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "pirates--pirates-hideout",
+  "name": "Pirates' Hideout",
+  "taskId": "pirates",
+  "monsterId": 523,
+  "entrance": {
+   "x": 3041,
+   "y": 3953,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Cannon allowed",
+   "Wilderness"
+  ],
+  "skillReqs": {
+   "thieving": 39
+  },
+  "questReqs": [],
+  "itemReqs": [
+   {
+    "name": "lockpick",
+    "itemIds": [
+     1523
+    ]
+   }
+  ],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "cannonSpeedFactor": 1.3,
+  "cannonballsPerHour": 600.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "revenants--revenant-caves-south-goblins-hobgoblins",
+  "name": "Revenant Caves (south: goblins, hobgoblins)",
+  "taskId": "revenants",
+  "monsterId": 7933,
+  "entrance": {
+   "x": 3240,
+   "y": 10096,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Wilderness"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "revenants--revenant-caves-middle-demons-orks-pyrefiends",
+  "name": "Revenant Caves (middle: demons, orks, pyrefiends)",
+  "taskId": "revenants",
+  "monsterId": 7937,
+  "entrance": {
+   "x": 3216,
+   "y": 10128,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Wilderness"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "revenants--revenant-caves-north-knights-dragons-dark-beasts",
+  "name": "Revenant Caves (north: knights, dragons, dark beasts)",
+  "taskId": "revenants",
+  "monsterId": 7939,
+  "entrance": {
+   "x": 3209,
+   "y": 10216,
+   "plane": 0
+  },
+  "tags": [
+   "Single-combat",
+   "Wilderness"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.0,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "rogues--rogues-castle",
+  "name": "Rogues' Castle",
+  "taskId": "rogues",
+  "monsterId": 6603,
+  "entrance": {
+   "x": 3285,
+   "y": 3933,
+   "plane": 0
+  },
+  "tags": [
+   "Multi-combat",
+   "Wilderness"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 4.0,
+  "killSpeedFactor": 1.2,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "the-abyssal-sire--abyssal-nexus",
+  "name": "Abyssal Nexus",
+  "taskId": "the-abyssal-sire",
+  "monsterId": 5886,
+  "entrance": {
+   "x": 3039,
+   "y": 4800,
+   "plane": 0
+  },
+  "tags": [
+   "Boss",
+   "Multi-combat"
+  ],
+  "skillReqs": {
+   "slayer": 85
+  },
+  "questReqs": [
+   "ENTER_THE_ABYSS"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 90.0,
+  "killSpeedFactor": 0.8,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "the-alchemical-hydra--karuulm-slayer-dungeon-hydra-lair",
+  "name": "Karuulm Slayer Dungeon (Alchemical Hydra lair)",
+  "taskId": "the-alchemical-hydra",
+  "monsterId": 8615,
+  "entrance": {
+   "x": 1364,
+   "y": 10265,
+   "plane": 0
+  },
+  "tags": [
+   "Boss",
+   "Single-combat"
+  ],
+  "skillReqs": {
+   "slayer": 95
+  },
+  "questReqs": [],
+  "itemReqs": [
+   {
+    "name": "boots of stone",
+    "itemIds": [
+     23037,
+     22951,
+     21643
+    ]
+   }
+  ],
+  "overheadSeconds": 60.0,
+  "killSpeedFactor": 0.8,
+  "bonusGpPerKill": 0.0,
+  "route": {
+   "x": 1324,
+   "y": 3824,
+   "plane": 0
+  }
+ },
+ {
+  "id": "araxxor--morytania-spider-cave-araxxor-lair",
+  "name": "Morytania Spider Cave (Araxxor's lair)",
+  "taskId": "araxxor",
+  "monsterId": 13668,
+  "entrance": {
+   "x": 3630,
+   "y": 9813,
+   "plane": 0
+  },
+  "tags": [
+   "Boss",
+   "Multi-combat"
+  ],
+  "skillReqs": {
+   "slayer": 92
+  },
+  "questReqs": [
+   "PRIEST_IN_PERIL"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 30.0,
+  "killSpeedFactor": 0.8,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "barrows-brothers--barrows",
+  "name": "Barrows",
+  "taskId": "barrows-brothers",
+  "monsterId": 1673,
+  "entrance": {
+   "x": 3565,
+   "y": 3289,
+   "plane": 0
+  },
+  "tags": [
+   "Boss",
+   "Single-combat"
+  ],
+  "skillReqs": {},
+  "questReqs": [
+   "PRIEST_IN_PERIL"
+  ],
+  "itemReqs": [
+   {
+    "name": "spade",
+    "itemIds": [
+     952
+    ]
+   }
+  ],
+  "overheadSeconds": 60.0,
+  "killSpeedFactor": 0.9,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "cerberus--cerberus-lair",
+  "name": "Cerberus' Lair",
+  "taskId": "cerberus",
+  "monsterId": 5862,
+  "entrance": {
+   "x": 2873,
+   "y": 9847,
+   "plane": 0
+  },
+  "tags": [
+   "Boss",
+   "Single-combat"
+  ],
+  "skillReqs": {
+   "slayer": 91
+  },
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 45.0,
+  "killSpeedFactor": 0.8,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "dagannoth-kings--waterbirth-island-dungeon",
+  "name": "Waterbirth Island Dungeon (Dagannoth Kings)",
+  "taskId": "dagannoth-kings",
+  "monsterId": 2267,
+  "entrance": {
+   "x": 1911,
+   "y": 4367,
+   "plane": 0
+  },
+  "tags": [
+   "Boss",
+   "Multi-combat"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 30.0,
+  "killSpeedFactor": 0.8,
+  "bonusGpPerKill": 0.0,
+  "route": {
+   "x": 2523,
+   "y": 3739,
+   "plane": 0
+  }
+ },
+ {
+  "id": "duke-sucellus--ghorrock-prison",
+  "name": "Ghorrock Prison (Asylum)",
+  "taskId": "duke-sucellus",
+  "monsterId": 12191,
+  "entrance": {
+   "x": 3039,
+   "y": 6454,
+   "plane": 0
+  },
+  "tags": [
+   "Boss",
+   "Single-combat"
+  ],
+  "skillReqs": {},
+  "questReqs": [
+   "DESERT_TREASURE_II__THE_FALLEN_EMPIRE"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 60.0,
+  "killSpeedFactor": 0.8,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "general-graardor--god-wars-dungeon",
+  "name": "God Wars Dungeon (Bandos stronghold)",
+  "taskId": "general-graardor",
+  "monsterId": 2215,
+  "entrance": {
+   "x": 2872,
+   "y": 5358,
+   "plane": 2
+  },
+  "tags": [
+   "Boss",
+   "Multi-combat"
+  ],
+  "skillReqs": {
+   "strength": 70
+  },
+  "questReqs": [
+   "DEATH_PLATEAU"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 120.0,
+  "killSpeedFactor": 0.8,
+  "bonusGpPerKill": 0.0,
+  "route": {
+   "x": 2862,
+   "y": 5354,
+   "plane": 2
+  }
+ },
+ {
+  "id": "the-giant-mole--mole-hole",
+  "name": "Mole Hole (Falador Park)",
+  "taskId": "the-giant-mole",
+  "monsterId": 5779,
+  "entrance": {
+   "x": 1759,
+   "y": 5189,
+   "plane": 0
+  },
+  "tags": [
+   "Boss",
+   "Multi-combat"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [
+   {
+    "name": "spade",
+    "itemIds": [
+     952
+    ]
+   }
+  ],
+  "overheadSeconds": 60.0,
+  "killSpeedFactor": 0.8,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "the-grotesque-guardians--slayer-tower-roof",
+  "name": "Slayer Tower roof (Grotesque Guardians)",
+  "taskId": "the-grotesque-guardians",
+  "monsterId": 7851,
+  "entrance": {
+   "x": 3426,
+   "y": 3542,
+   "plane": 2
+  },
+  "tags": [
+   "Boss",
+   "Multi-combat"
+  ],
+  "skillReqs": {
+   "slayer": 75
+  },
+  "questReqs": [
+   "PRIEST_IN_PERIL"
+  ],
+  "itemReqs": [
+   {
+    "name": "brittle key",
+    "itemIds": [
+     21724
+    ]
+   }
+  ],
+  "overheadSeconds": 90.0,
+  "killSpeedFactor": 0.9,
+  "bonusGpPerKill": 0.0,
+  "route": {
+   "x": 3425,
+   "y": 3542,
+   "plane": 2
+  }
+ },
+ {
+  "id": "tztok-jad--tzhaar-fight-cave",
+  "name": "TzHaar Fight Cave",
+  "taskId": "tztok-jad",
+  "monsterId": 3127,
+  "entrance": {
+   "x": 2439,
+   "y": 5172,
+   "plane": 0
+  },
+  "tags": [
+   "Boss",
+   "Multi-combat"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 2400.0,
+  "killSpeedFactor": 0.8,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "the-kalphite-queen--kalphite-lair",
+  "name": "Kalphite Lair (Kalphite Queen)",
+  "taskId": "the-kalphite-queen",
+  "monsterId": 963,
+  "entrance": {
+   "x": 3508,
+   "y": 9493,
+   "plane": 0
+  },
+  "tags": [
+   "Boss",
+   "Multi-combat"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [
+   {
+    "name": "rope",
+    "itemIds": [
+     954
+    ]
+   }
+  ],
+  "overheadSeconds": 60.0,
+  "killSpeedFactor": 0.7,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "the-king-black-dragon--king-black-dragon-lair",
+  "name": "King Black Dragon Lair",
+  "taskId": "the-king-black-dragon",
+  "monsterId": 239,
+  "entrance": {
+   "x": 2273,
+   "y": 4695,
+   "plane": 0
+  },
+  "tags": [
+   "Boss",
+   "Multi-combat"
+  ],
+  "skillReqs": {},
+  "questReqs": [
+   "DRAGON_SLAYER_I"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 90.0,
+  "killSpeedFactor": 0.9,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "the-cave-kraken-boss--kraken-cove",
+  "name": "Kraken Cove (Kraken)",
+  "taskId": "the-cave-kraken-boss",
+  "monsterId": 494,
+  "entrance": {
+   "x": 2278,
+   "y": 10034,
+   "plane": 0
+  },
+  "tags": [
+   "Boss",
+   "Single-combat"
+  ],
+  "skillReqs": {
+   "slayer": 87
+  },
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 8.0,
+  "killSpeedFactor": 1.0,
+  "bonusGpPerKill": 0.0,
+  "route": {
+   "x": 2278,
+   "y": 3611,
+   "plane": 0
+  }
+ },
+ {
+  "id": "kree-arra--god-wars-dungeon",
+  "name": "God Wars Dungeon (Kree'arra)",
+  "taskId": "kree-arra",
+  "monsterId": 3162,
+  "entrance": {
+   "x": 2832,
+   "y": 5302,
+   "plane": 2
+  },
+  "tags": [
+   "Boss",
+   "Multi-combat"
+  ],
+  "skillReqs": {
+   "ranged": 70
+  },
+  "questReqs": [
+   "DEATH_PLATEAU"
+  ],
+  "itemReqs": [
+   {
+    "name": "mith grapple (with a crossbow)",
+    "itemIds": [
+     9419
+    ]
+   }
+  ],
+  "overheadSeconds": 120.0,
+  "killSpeedFactor": 0.8,
+  "bonusGpPerKill": 0.0,
+  "anySkillReqs": {
+   "agility": 60,
+   "strength": 60
+  },
+  "route": {
+   "x": 2846,
+   "y": 5296,
+   "plane": 2
+  }
+ },
+ {
+  "id": "k-ril-tsutsaroth--god-wars-dungeon",
+  "name": "God Wars Dungeon (K'ril Tsutsaroth)",
+  "taskId": "k-ril-tsutsaroth",
+  "monsterId": 3129,
+  "entrance": {
+   "x": 2925,
+   "y": 5322,
+   "plane": 2
+  },
+  "tags": [
+   "Boss",
+   "Multi-combat"
+  ],
+  "skillReqs": {
+   "hitpoints": 70
+  },
+  "questReqs": [
+   "DEATH_PLATEAU"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 120.0,
+  "killSpeedFactor": 0.8,
+  "bonusGpPerKill": 0.0,
+  "anySkillReqs": {
+   "agility": 60,
+   "strength": 60
+  },
+  "route": {
+   "x": 2925,
+   "y": 5333,
+   "plane": 2
+  }
+ },
+ {
+  "id": "commander-zilyana--god-wars-dungeon",
+  "name": "God Wars Dungeon (Saradomin encampment)",
+  "taskId": "commander-zilyana",
+  "monsterId": 2205,
+  "entrance": {
+   "x": 2897,
+   "y": 5269,
+   "plane": 0
+  },
+  "tags": [
+   "Boss",
+   "Multi-combat"
+  ],
+  "skillReqs": {
+   "agility": 70
+  },
+  "questReqs": [
+   "DEATH_PLATEAU"
+  ],
+  "itemReqs": [
+   {
+    "name": "rope",
+    "itemIds": [
+     954
+    ]
+   }
+  ],
+  "overheadSeconds": 120.0,
+  "killSpeedFactor": 0.8,
+  "bonusGpPerKill": 0.0,
+  "route": {
+   "x": 2912,
+   "y": 5300,
+   "plane": 2
+  }
+ },
+ {
+  "id": "tzkal-zuk--the-inferno",
+  "name": "The Inferno",
+  "taskId": "tzkal-zuk",
+  "monsterId": 7706,
+  "entrance": {
+   "x": 2496,
+   "y": 5122,
+   "plane": 0
+  },
+  "tags": [
+   "Boss",
+   "Multi-combat"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [
+   {
+    "name": "fire cape",
+    "itemIds": [
+     6570,
+     20445,
+     24223,
+     13329,
+     20447,
+     24134
+    ]
+   }
+  ],
+  "overheadSeconds": 4500.0,
+  "killSpeedFactor": 0.7,
+  "bonusGpPerKill": 0.0,
+  "route": {
+   "x": 2496,
+   "y": 5119,
+   "plane": 0
+  }
+ },
+ {
+  "id": "callisto--callisto-s-den",
+  "name": "Callisto's Den (Callisto)",
+  "taskId": "callisto",
+  "monsterId": 6609,
+  "entrance": {
+   "x": 3291,
+   "y": 3849,
+   "plane": 0
+  },
+  "tags": [
+   "Boss",
+   "Multi-combat",
+   "Wilderness"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 45.0,
+  "killSpeedFactor": 0.8,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "callisto--hunter-s-end-artio",
+  "name": "Hunter's End (Artio)",
+  "taskId": "callisto",
+  "monsterId": 11992,
+  "entrance": {
+   "x": 3116,
+   "y": 3677,
+   "plane": 0
+  },
+  "tags": [
+   "Boss",
+   "Single-combat",
+   "Wilderness"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 20.0,
+  "killSpeedFactor": 0.9,
+  "bonusGpPerKill": 0.0,
+  "route": {
+   "x": 3116,
+   "y": 3679,
+   "plane": 0
+  }
+ },
+ {
+  "id": "the-chaos-elemental--rogues-castle",
+  "name": "Rogues' Castle (Chaos Elemental)",
+  "taskId": "the-chaos-elemental",
+  "monsterId": 2054,
+  "entrance": {
+   "x": 3261,
+   "y": 3927,
+   "plane": 0
+  },
+  "tags": [
+   "Boss",
+   "Multi-combat",
+   "Wilderness"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 60.0,
+  "killSpeedFactor": 0.8,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "the-chaos-fanatic--west-of-the-lava-maze",
+  "name": "West of the Lava Maze (Chaos Fanatic)",
+  "taskId": "the-chaos-fanatic",
+  "monsterId": 6619,
+  "entrance": {
+   "x": 2979,
+   "y": 3846,
+   "plane": 0
+  },
+  "tags": [
+   "Boss",
+   "Single-combat",
+   "Wilderness"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 30.0,
+  "killSpeedFactor": 0.9,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "crazy-archaeologists--ruins-west",
+  "name": "Ruins (west) (Crazy archaeologist)",
+  "taskId": "crazy-archaeologists",
+  "monsterId": 6618,
+  "entrance": {
+   "x": 2977,
+   "y": 3702,
+   "plane": 0
+  },
+  "tags": [
+   "Boss",
+   "Single-combat",
+   "Wilderness"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 30.0,
+  "killSpeedFactor": 0.9,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "crazy-archaeologists--fossil-island-tar-swamp-deranged-archaeologist",
+  "name": "Fossil Island Tar Swamp (Deranged archaeologist)",
+  "taskId": "crazy-archaeologists",
+  "monsterId": 7806,
+  "entrance": {
+   "x": 3683,
+   "y": 3706,
+   "plane": 0
+  },
+  "tags": [
+   "Boss",
+   "Single-combat"
+  ],
+  "skillReqs": {},
+  "questReqs": [
+   "BONE_VOYAGE"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 30.0,
+  "killSpeedFactor": 0.9,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "deranged-archaeologist--fossil-island-tar-swamp",
+  "name": "Fossil Island Tar Swamp (Deranged Archaeologist)",
+  "taskId": "deranged-archaeologist",
+  "monsterId": 7806,
+  "entrance": {
+   "x": 3683,
+   "y": 3706,
+   "plane": 0
+  },
+  "tags": [
+   "Boss",
+   "Single-combat"
+  ],
+  "skillReqs": {},
+  "questReqs": [
+   "BONE_VOYAGE"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 30.0,
+  "killSpeedFactor": 0.9,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "the-maggot-king--vampyrium-maggot-king-s-lair",
+  "name": "Vampyrium (Maggot King's lair)",
+  "taskId": "the-maggot-king",
+  "monsterId": 15742,
+  "entrance": {
+   "x": 2678,
+   "y": 7851,
+   "plane": 0
+  },
+  "tags": [
+   "Boss",
+   "Single-combat"
+  ],
+  "skillReqs": {
+   "slayer": 74
+  },
+  "questReqs": [
+   "THE_BLOOD_MOON_RISES"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 60.0,
+  "killSpeedFactor": 0.8,
+  "bonusGpPerKill": 0.0,
+  "route": {
+   "x": 2678,
+   "y": 7850,
+   "plane": 0
+  }
+ },
+ {
+  "id": "the-phantom-muspah--ghorrock-dungeon",
+  "name": "Ghorrock Dungeon (Phantom Muspah)",
+  "taskId": "the-phantom-muspah",
+  "monsterId": 12077,
+  "entrance": {
+   "x": 2909,
+   "y": 10317,
+   "plane": 0
+  },
+  "tags": [
+   "Boss",
+   "Single-combat"
+  ],
+  "skillReqs": {},
+  "questReqs": [
+   "SECRETS_OF_THE_NORTH"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 60.0,
+  "killSpeedFactor": 0.8,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "sarachnis--forthos-dungeon",
+  "name": "Forthos Dungeon (Sarachnis)",
+  "taskId": "sarachnis",
+  "monsterId": 8713,
+  "entrance": {
+   "x": 1840,
+   "y": 9900,
+   "plane": 0
+  },
+  "tags": [
+   "Boss",
+   "Multi-combat"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 30.0,
+  "killSpeedFactor": 0.9,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "scorpia--scorpion-pit-cave",
+  "name": "Scorpion Pit cave (Scorpia)",
+  "taskId": "scorpia",
+  "monsterId": 6615,
+  "entrance": {
+   "x": 3233,
+   "y": 10341,
+   "plane": 0
+  },
+  "tags": [
+   "Boss",
+   "Multi-combat",
+   "Wilderness"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 30.0,
+  "killSpeedFactor": 0.9,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "the-leviathan--the-scar",
+  "name": "The Scar (Leviathan)",
+  "taskId": "the-leviathan",
+  "monsterId": 12214,
+  "entrance": {
+   "x": 2081,
+   "y": 6372,
+   "plane": 0
+  },
+  "tags": [
+   "Boss",
+   "Single-combat"
+  ],
+  "skillReqs": {},
+  "questReqs": [
+   "DESERT_TREASURE_II__THE_FALLEN_EMPIRE"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 60.0,
+  "killSpeedFactor": 0.8,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "the-whisperer--lassar-undercity",
+  "name": "Lassar Undercity (Whisperer)",
+  "taskId": "the-whisperer",
+  "monsterId": 12204,
+  "entrance": {
+   "x": 2656,
+   "y": 6369,
+   "plane": 0
+  },
+  "tags": [
+   "Boss",
+   "Single-combat"
+  ],
+  "skillReqs": {},
+  "questReqs": [
+   "DESERT_TREASURE_II__THE_FALLEN_EMPIRE"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 60.0,
+  "killSpeedFactor": 0.8,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "the-thermonuclear-smoke-devil--smoke-devil-dungeon",
+  "name": "Smoke Devil Dungeon (Thermonuclear Smoke Devil)",
+  "taskId": "the-thermonuclear-smoke-devil",
+  "monsterId": 499,
+  "entrance": {
+   "x": 2360,
+   "y": 9452,
+   "plane": 0
+  },
+  "tags": [
+   "Boss",
+   "Multi-combat"
+  ],
+  "skillReqs": {
+   "slayer": 93
+  },
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 20.0,
+  "killSpeedFactor": 0.9,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "vardorvis--the-stranglewood",
+  "name": "The Stranglewood (Vardorvis)",
+  "taskId": "vardorvis",
+  "monsterId": 12223,
+  "entrance": {
+   "x": 1128,
+   "y": 3417,
+   "plane": 0
+  },
+  "tags": [
+   "Boss",
+   "Single-combat"
+  ],
+  "skillReqs": {},
+  "questReqs": [
+   "DESERT_TREASURE_II__THE_FALLEN_EMPIRE"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 60.0,
+  "killSpeedFactor": 0.8,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "venenatis--silk-chasm",
+  "name": "Silk Chasm (Venenatis)",
+  "taskId": "venenatis",
+  "monsterId": 6610,
+  "entrance": {
+   "x": 3319,
+   "y": 3798,
+   "plane": 0
+  },
+  "tags": [
+   "Boss",
+   "Multi-combat",
+   "Wilderness"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 45.0,
+  "killSpeedFactor": 0.8,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "venenatis--web-chasm-spindel",
+  "name": "Web Chasm (Spindel)",
+  "taskId": "venenatis",
+  "monsterId": 11998,
+  "entrance": {
+   "x": 3181,
+   "y": 3743,
+   "plane": 0
+  },
+  "tags": [
+   "Boss",
+   "Single-combat",
+   "Wilderness"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 20.0,
+  "killSpeedFactor": 0.9,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "vet-ion--vet-ion-s-rest",
+  "name": "Vet'ion's Rest (Vet'ion)",
+  "taskId": "vet-ion",
+  "monsterId": 6611,
+  "entrance": {
+   "x": 3219,
+   "y": 3788,
+   "plane": 0
+  },
+  "tags": [
+   "Boss",
+   "Multi-combat",
+   "Wilderness"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 45.0,
+  "killSpeedFactor": 0.8,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "vet-ion--skeletal-tomb-calvar-ion",
+  "name": "Skeletal Tomb (Calvar'ion)",
+  "taskId": "vet-ion",
+  "monsterId": 11993,
+  "entrance": {
+   "x": 3164,
+   "y": 3672,
+   "plane": 0
+  },
+  "tags": [
+   "Boss",
+   "Single-combat",
+   "Wilderness"
+  ],
+  "skillReqs": {},
+  "questReqs": [],
+  "itemReqs": [],
+  "overheadSeconds": 20.0,
+  "killSpeedFactor": 0.9,
+  "bonusGpPerKill": 0.0
+ },
+ {
+  "id": "vorkath--ungael",
+  "name": "Ungael (Vorkath)",
+  "taskId": "vorkath",
+  "monsterId": 8059,
+  "entrance": {
+   "x": 2269,
+   "y": 4062,
+   "plane": 0
+  },
+  "tags": [
+   "Boss",
+   "Single-combat"
+  ],
+  "skillReqs": {},
+  "questReqs": [
+   "DRAGON_SLAYER_II"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 40.0,
+  "killSpeedFactor": 0.9,
+  "bonusGpPerKill": 0.0,
+  "route": {
+   "x": 2641,
+   "y": 3697,
+   "plane": 0
+  }
+ },
+ {
+  "id": "zulrah--zul-andra-shrine",
+  "name": "Zul-Andra shrine (Zulrah)",
+  "taskId": "zulrah",
+  "monsterId": 2042,
+  "entrance": {
+   "x": 2268,
+   "y": 3070,
+   "plane": 0
+  },
+  "tags": [
+   "Boss",
+   "Single-combat"
+  ],
+  "skillReqs": {},
+  "questReqs": [
+   "REGICIDE"
+  ],
+  "itemReqs": [],
+  "overheadSeconds": 40.0,
+  "killSpeedFactor": 0.9,
+  "bonusGpPerKill": 0.0,
+  "route": {
+   "x": 2213,
+   "y": 3056,
+   "plane": 0
+  }
+ },
+ {
+  "id": "the-shellbane-gryphon--shellbane-gryphon-cave",
+  "name": "Shellbane Gryphon Cave (Shellbane Gryphon)",
+  "taskId": "the-shellbane-gryphon",
+  "monsterId": 14860,
+  "entrance": {
+   "x": 3176,
+   "y": 2477,
+   "plane": 0
+  },
+  "tags": [
+   "Boss",
+   "Single-combat"
+  ],
+  "skillReqs": {
+   "slayer": 51,
+   "sailing": 45
+  },
+  "questReqs": [
+   "TROUBLED_TORTUGANS"
+  ],
+  "itemReqs": [
+   {
+    "name": "tortugan shield",
+    "itemIds": [
+     31398
+    ]
+   }
+  ],
+  "overheadSeconds": 15.0,
+  "killSpeedFactor": 0.8,
+  "bonusGpPerKill": 0.0,
+  "route": {
+   "x": 3175,
+   "y": 2477,
+   "plane": 0
+  }
  }
 ]

@@ -7,7 +7,12 @@
    7279
   ],
   "masters": [
-   "Chaeldar"
+   "Vannaka",
+   "Chaeldar",
+   "Konar",
+   "Nieve",
+   "Duradel",
+   "Mortimer"
   ],
   "requiredItems": [
    {
@@ -62,7 +67,13 @@
    5908
   ],
   "masters": [
-   "Chaeldar"
+   "Krystilia",
+   "Vannaka",
+   "Chaeldar",
+   "Konar",
+   "Nieve",
+   "Duradel",
+   "Mortimer"
   ],
   "requiredItems": [],
   "recommendedSupplies": [],
@@ -72,6 +83,95 @@
    "abyssal-demons--catacombs-of-kourend",
    "abyssal-demons--wilderness-slayer-cave",
    "abyssal-demons--abyssal-nexus-abyssal-sire"
+  ]
+ },
+ {
+  "id": "ankou",
+  "name": "Ankou",
+  "monsterIds": [
+   2514,
+   2515,
+   2516,
+   7257,
+   7864
+  ],
+  "masters": [
+   "Vannaka",
+   "Krystilia",
+   "Konar",
+   "Nieve",
+   "Duradel"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "ankou--stronghold-slayer-cave",
+   "ankou--stronghold-of-security-sepulchre-of-death",
+   "ankou--catacombs-of-kourend",
+   "ankou--wilderness-slayer-cave",
+   "ankou--the-forgotten-cemetery",
+   "ankou--deepfin-mine"
+  ]
+ },
+ {
+  "id": "aquanites",
+  "name": "Aquanites",
+  "monsterIds": [
+   15497,
+   15498,
+   15502,
+   15503
+  ],
+  "masters": [
+   "Nieve",
+   "Duradel",
+   "Mortimer"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "aquanites--ynysdail-cavern"
+  ]
+ },
+ {
+  "id": "araxxor",
+  "name": "Araxxor",
+  "monsterIds": [
+   13668
+  ],
+  "masters": [
+   "Konar",
+   "Nieve",
+   "Duradel"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "araxxor--morytania-spider-cave-araxxor-lair"
+  ]
+ },
+ {
+  "id": "araxytes",
+  "name": "Araxytes",
+  "monsterIds": [
+   11175,
+   11176,
+   13680,
+   13668
+  ],
+  "masters": [
+   "Nieve",
+   "Duradel",
+   "Mortimer"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "araxytes--morytania-spider-cave-main-room",
+   "araxytes--morytania-spider-cave-south-eastern-room",
+   "araxytes--morytania-spider-cave-eastern-room",
+   "araxytes--morytania-spider-cave-northern-room",
+   "araxytes--araxxor-s-lair"
   ]
  },
  {
@@ -99,7 +199,11 @@
    3165
   ],
   "masters": [
-   "Chaeldar"
+   "Krystilia",
+   "Chaeldar",
+   "Konar",
+   "Nieve",
+   "Duradel"
   ],
   "requiredItems": [],
   "recommendedSupplies": [],
@@ -107,6 +211,98 @@
    "aviansie--god-wars-dungeon",
    "aviansie--god-wars-dungeon-kree-arra",
    "aviansie--wilderness-god-wars-dungeon"
+  ]
+ },
+ {
+  "id": "bandits",
+  "name": "Bandits",
+  "monsterIds": [
+   1026,
+   6605,
+   1027
+  ],
+  "masters": [
+   "Krystilia"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "bandits--bandit-camp"
+  ]
+ },
+ {
+  "id": "banshees",
+  "name": "Banshees",
+  "monsterIds": [
+   414,
+   7390,
+   7391,
+   7272
+  ],
+  "masters": [
+   "Turael",
+   "Spria",
+   "Mazchna",
+   "Mortimer"
+  ],
+  "requiredItems": [
+   {
+    "name": "earmuffs or Slayer helmet",
+    "itemIds": [
+     4166,
+     11864,
+     11865,
+     19639,
+     19641,
+     19643,
+     19645,
+     19647,
+     19649,
+     21264,
+     21266,
+     21888,
+     21890,
+     23073,
+     23075,
+     24370,
+     24444,
+     25898,
+     25900,
+     25904,
+     25906,
+     25910,
+     25912,
+     29816,
+     29818
+    ]
+   }
+  ],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "banshees--slayer-tower-ground-floor",
+   "banshees--catacombs-of-kourend"
+  ]
+ },
+ {
+  "id": "barrows-brothers",
+  "name": "Barrows Brothers",
+  "monsterIds": [
+   1672,
+   1673,
+   1674,
+   1675,
+   1676,
+   1677
+  ],
+  "masters": [
+   "Konar",
+   "Nieve",
+   "Duradel"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "barrows-brothers--barrows"
   ]
  },
  {
@@ -122,7 +318,12 @@
    9287
   ],
   "masters": [
-   "Chaeldar"
+   "Vannaka",
+   "Chaeldar",
+   "Mortimer",
+   "Konar",
+   "Nieve",
+   "Duradel"
   ],
   "requiredItems": [
    {
@@ -141,6 +342,94 @@
   ]
  },
  {
+  "id": "bats",
+  "name": "Bats",
+  "monsterIds": [
+   1039,
+   2827,
+   509,
+   4504,
+   6824,
+   2834
+  ],
+  "masters": [
+   "Turael",
+   "Spria",
+   "Mazchna"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "bats--taverley-dungeon",
+   "bats--coal-trucks",
+   "bats--silvarea"
+  ]
+ },
+ {
+  "id": "bears",
+  "name": "Bears",
+  "monsterIds": [
+   11992,
+   3908,
+   2839,
+   6609,
+   3424,
+   3425,
+   2838,
+   3423
+  ],
+  "masters": [
+   "Krystilia",
+   "Turael",
+   "Spria",
+   "Mazchna"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "bears--north-east-of-ardougne",
+   "bears--woods-outside-rellekka",
+   "bears--west-of-the-graveyard-of-shadows"
+  ]
+ },
+ {
+  "id": "birds",
+  "name": "Birds",
+  "monsterIds": [
+   5240,
+   5241,
+   2804,
+   10495,
+   3661,
+   1173,
+   1475,
+   1839,
+   1838,
+   2067,
+   2068,
+   3663,
+   1175,
+   1338,
+   1339,
+   2064,
+   2065,
+   2066,
+   2993,
+   1268,
+   1267
+  ],
+  "masters": [
+   "Turael",
+   "Spria"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "birds--lumbridge-west-farm-chickens",
+   "birds--lumbridge-east-farm-chickens"
+  ]
+ },
+ {
   "id": "black-demons",
   "name": "Black demons",
   "monsterIds": [
@@ -154,7 +443,11 @@
    7147
   ],
   "masters": [
-   "Chaeldar"
+   "Krystilia",
+   "Chaeldar",
+   "Konar",
+   "Nieve",
+   "Duradel"
   ],
   "requiredItems": [],
   "recommendedSupplies": [],
@@ -172,6 +465,60 @@
   ]
  },
  {
+  "id": "black-dragons",
+  "name": "Black dragons",
+  "monsterIds": [
+   252,
+   7861,
+   1871,
+   7955,
+   7275,
+   239
+  ],
+  "masters": [
+   "Krystilia",
+   "Konar",
+   "Nieve",
+   "Duradel"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [
+   {
+    "name": "Dragonfire protection"
+   }
+  ],
+  "locationIds": [
+   "black-dragons--taverley-dungeon-upper-level-task-only",
+   "black-dragons--taverley-dungeon",
+   "black-dragons--charred-dungeon",
+   "black-dragons--myths-guild-dungeon",
+   "black-dragons--evil-chicken-s-lair",
+   "black-dragons--lava-maze-dungeon",
+   "black-dragons--wilderness-slayer-cave",
+   "black-dragons--catacombs-of-kourend-brutal-black-dragons",
+   "black-dragons--king-black-dragon-lair"
+  ]
+ },
+ {
+  "id": "black-knights",
+  "name": "Black Knights",
+  "monsterIds": [
+   516,
+   517,
+   11952,
+   11953
+  ],
+  "masters": [
+   "Krystilia"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "black-knights--lava-maze",
+   "black-knights--north-of-venenatis"
+  ]
+ },
+ {
   "id": "bloodveld",
   "name": "Bloodveld",
   "monsterIds": [
@@ -180,7 +527,13 @@
    7276
   ],
   "masters": [
-   "Chaeldar"
+   "Krystilia",
+   "Vannaka",
+   "Chaeldar",
+   "Konar",
+   "Nieve",
+   "Duradel",
+   "Mortimer"
   ],
   "requiredItems": [],
   "recommendedSupplies": [],
@@ -216,18 +569,16 @@
    8059
   ],
   "masters": [
-   "Chaeldar"
+   "Vannaka",
+   "Chaeldar",
+   "Konar",
+   "Nieve",
+   "Duradel"
   ],
   "requiredItems": [],
   "recommendedSupplies": [
    {
-    "name": "dragonfire protection",
-    "itemIds": [
-     1540,
-     11283,
-     22002,
-     21633
-    ]
+    "name": "Dragonfire protection"
    }
   ],
   "locationIds": [
@@ -249,7 +600,10 @@
    4501
   ],
   "masters": [
-   "Chaeldar"
+   "Vannaka",
+   "Chaeldar",
+   "Konar",
+   "Nieve"
   ],
   "requiredItems": [
    {
@@ -265,6 +619,123 @@
   ]
  },
  {
+  "id": "callisto",
+  "name": "Callisto",
+  "monsterIds": [
+   6609,
+   11992
+  ],
+  "masters": [
+   "Konar",
+   "Nieve",
+   "Duradel",
+   "Krystilia"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "callisto--callisto-s-den",
+   "callisto--hunter-s-end-artio"
+  ]
+ },
+ {
+  "id": "catablepon",
+  "name": "Catablepon",
+  "monsterIds": [
+   2474,
+   2475,
+   2476
+  ],
+  "masters": [
+   "Mazchna"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "catablepon--stronghold-of-security-pit-of-pestilence"
+  ]
+ },
+ {
+  "id": "cave-bugs",
+  "name": "Cave bugs",
+  "monsterIds": [
+   481,
+   483
+  ],
+  "masters": [
+   "Turael",
+   "Spria",
+   "Mazchna"
+  ],
+  "requiredItems": [
+   {
+    "name": "light source",
+    "itemIds": [
+     594,
+     33,
+     32,
+     4531,
+     4534,
+     4524,
+     4539,
+     4550,
+     4702,
+     9065,
+     5013,
+     9804,
+     9805,
+     13342,
+     13137,
+     13138,
+     13139,
+     13140,
+     20720,
+     29777,
+     26824,
+     26836,
+     26838,
+     26840,
+     26842,
+     26844,
+     26846,
+     26848
+    ]
+   }
+  ],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "cave-bugs--lumbridge-swamp-caves",
+   "cave-bugs--dorgesh-kaan-south-dungeon"
+  ]
+ },
+ {
+  "id": "cave-crawlers",
+  "name": "Cave crawlers",
+  "monsterIds": [
+   13800,
+   13801,
+   406,
+   407,
+   408,
+   409,
+   14031,
+   7389
+  ],
+  "masters": [
+   "Turael",
+   "Spria",
+   "Mazchna",
+   "Mortimer"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "cave-crawlers--fremennik-slayer-dungeon",
+   "cave-crawlers--lumbridge-swamp-caves",
+   "cave-crawlers--dorgesh-kaan-south-dungeon"
+  ]
+ },
+ {
   "id": "cave-horrors",
   "name": "Cave horrors",
   "monsterIds": [
@@ -275,7 +746,10 @@
    1051
   ],
   "masters": [
-   "Chaeldar"
+   "Chaeldar",
+   "Nieve",
+   "Duradel",
+   "Mortimer"
   ],
   "requiredItems": [
    {
@@ -300,13 +774,178 @@
    496
   ],
   "masters": [
-   "Chaeldar"
+   "Chaeldar",
+   "Konar",
+   "Nieve",
+   "Duradel"
   ],
   "requiredItems": [],
   "recommendedSupplies": [],
   "locationIds": [
    "cave-kraken--kraken-cove",
    "cave-kraken--kraken-cove-kraken"
+  ]
+ },
+ {
+  "id": "cave-slimes",
+  "name": "Cave slimes",
+  "monsterIds": [
+   480
+  ],
+  "masters": [
+   "Turael",
+   "Spria",
+   "Mazchna"
+  ],
+  "requiredItems": [
+   {
+    "name": "light source",
+    "itemIds": [
+     594,
+     33,
+     32,
+     4531,
+     4534,
+     4524,
+     4539,
+     4550,
+     4702,
+     9065,
+     5013,
+     9804,
+     9805,
+     13342,
+     13137,
+     13138,
+     13139,
+     13140,
+     20720,
+     29777,
+     26824,
+     26836,
+     26838,
+     26840,
+     26842,
+     26844,
+     26846,
+     26848
+    ]
+   }
+  ],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "cave-slimes--lumbridge-swamp-caves",
+   "cave-slimes--dorgesh-kaan-south-dungeon"
+  ]
+ },
+ {
+  "id": "cerberus",
+  "name": "Cerberus",
+  "monsterIds": [
+   5862
+  ],
+  "masters": [
+   "Konar",
+   "Nieve",
+   "Duradel"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "cerberus--cerberus-lair"
+  ]
+ },
+ {
+  "id": "chaos-druids",
+  "name": "Chaos druids",
+  "monsterIds": [
+   520,
+   6607
+  ],
+  "masters": [
+   "Krystilia"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "chaos-druids--edgeville-dungeon-wilderness",
+   "chaos-druids--chaos-temple-elder-chaos-druids"
+  ]
+ },
+ {
+  "id": "cockatrice",
+  "name": "Cockatrice",
+  "monsterIds": [
+   419,
+   7393,
+   13030
+  ],
+  "masters": [
+   "Mazchna",
+   "Vannaka",
+   "Mortimer"
+  ],
+  "requiredItems": [
+   {
+    "name": "mirror shield or V's shield",
+    "itemIds": [
+     4156,
+     24265
+    ]
+   }
+  ],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "cockatrice--fremennik-slayer-dungeon",
+   "cockatrice--neypotzli-earthbound-cavern-moonlight-cockatrice"
+  ]
+ },
+ {
+  "id": "commander-zilyana",
+  "name": "Commander Zilyana",
+  "monsterIds": [
+   2205
+  ],
+  "masters": [
+   "Konar",
+   "Nieve",
+   "Duradel"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "commander-zilyana--god-wars-dungeon"
+  ]
+ },
+ {
+  "id": "cows",
+  "name": "Cows",
+  "monsterIds": [
+   15627,
+   15626,
+   15625,
+   13004,
+   2792,
+   2794,
+   2801,
+   2790,
+   2791,
+   2793,
+   2795,
+   5842,
+   15628,
+   15629,
+   2992
+  ],
+  "masters": [
+   "Turael",
+   "Spria"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "cows--lumbridge-cow-field-east",
+   "cows--lumbridge-cow-field-north"
   ]
  },
  {
@@ -327,6 +966,8 @@
    7267
   ],
   "masters": [
+   "Mazchna",
+   "Vannaka",
    "Chaeldar"
   ],
   "requiredItems": [],
@@ -342,6 +983,83 @@
   ]
  },
  {
+  "id": "crawling-hands",
+  "name": "Crawling hands",
+  "monsterIds": [
+   455,
+   453,
+   454,
+   456,
+   457,
+   450,
+   448,
+   449,
+   451,
+   452,
+   7388
+  ],
+  "masters": [
+   "Turael",
+   "Spria",
+   "Mazchna",
+   "Mortimer"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "crawling-hands--slayer-tower-ground-floor"
+  ]
+ },
+ {
+  "id": "crazy-archaeologists",
+  "name": "Crazy Archaeologists",
+  "monsterIds": [
+   6618,
+   7806
+  ],
+  "masters": [
+   "Konar",
+   "Nieve",
+   "Duradel",
+   "Krystilia"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "crazy-archaeologists--ruins-west",
+   "crazy-archaeologists--fossil-island-tar-swamp-deranged-archaeologist"
+  ]
+ },
+ {
+  "id": "crocodiles",
+  "name": "Crocodiles",
+  "monsterIds": [
+   4184,
+   11581,
+   11582
+  ],
+  "masters": [
+   "Vannaka"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [
+   {
+    "name": "waterskins",
+    "itemIds": [
+     1823,
+     1825,
+     1827,
+     1829
+    ]
+   }
+  ],
+  "locationIds": [
+   "crocodiles--north-of-sophanem-and-menaphos",
+   "crocodiles--near-the-ruins-of-ullek",
+   "crocodiles--south-of-pollnivneach"
+  ]
+ },
+ {
   "id": "custodian-stalkers",
   "name": "Custodian stalkers",
   "monsterIds": [
@@ -350,7 +1068,9 @@
    14704
   ],
   "masters": [
-   "Chaeldar"
+   "Chaeldar",
+   "Nieve",
+   "Mortimer"
   ],
   "requiredItems": [],
   "recommendedSupplies": [],
@@ -375,7 +1095,11 @@
    2267
   ],
   "masters": [
-   "Chaeldar"
+   "Vannaka",
+   "Chaeldar",
+   "Konar",
+   "Nieve",
+   "Duradel"
   ],
   "requiredItems": [],
   "recommendedSupplies": [],
@@ -388,6 +1112,143 @@
   ]
  },
  {
+  "id": "dagannoth-kings",
+  "name": "Dagannoth Kings",
+  "monsterIds": [
+   2265,
+   2266,
+   2267
+  ],
+  "masters": [
+   "Konar",
+   "Nieve",
+   "Duradel"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "dagannoth-kings--waterbirth-island-dungeon"
+  ]
+ },
+ {
+  "id": "dark-beasts",
+  "name": "Dark beasts",
+  "monsterIds": [
+   4005,
+   7409
+  ],
+  "masters": [
+   "Konar",
+   "Nieve",
+   "Duradel",
+   "Mortimer"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "dark-beasts--mourner-tunnels",
+   "dark-beasts--iorwerth-dungeon"
+  ]
+ },
+ {
+  "id": "dark-warriors",
+  "name": "Dark warriors",
+  "monsterIds": [
+   531,
+   6606
+  ],
+  "masters": [
+   "Krystilia"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "dark-warriors--dark-warriors-fortress"
+  ]
+ },
+ {
+  "id": "deranged-archaeologist",
+  "name": "Deranged Archaeologist",
+  "monsterIds": [
+   7806
+  ],
+  "masters": [
+   "Nieve",
+   "Duradel",
+   "Krystilia"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "deranged-archaeologist--fossil-island-tar-swamp"
+  ]
+ },
+ {
+  "id": "dogs",
+  "name": "Dogs",
+  "monsterIds": [
+   7209,
+   114,
+   4185,
+   7620,
+   112,
+   113
+  ],
+  "masters": [
+   "Turael",
+   "Spria",
+   "Mazchna"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "dogs--west-of-nardah-jackals",
+   "dogs--brimhaven-dungeon",
+   "dogs--hosidius-marketplace"
+  ]
+ },
+ {
+  "id": "drakes",
+  "name": "Drakes",
+  "monsterIds": [
+   8612,
+   10400
+  ],
+  "masters": [
+   "Konar",
+   "Nieve",
+   "Duradel",
+   "Mortimer"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [
+   {
+    "name": "Dragonfire protection"
+   }
+  ],
+  "locationIds": [
+   "drakes--karuulm-slayer-dungeon-west-drakes",
+   "drakes--karuulm-slayer-dungeon-east-drakes"
+  ]
+ },
+ {
+  "id": "duke-sucellus",
+  "name": "Duke Sucellus",
+  "monsterIds": [
+   12191
+  ],
+  "masters": [
+   "Konar",
+   "Nieve",
+   "Duradel"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "duke-sucellus--ghorrock-prison"
+  ]
+ },
+ {
   "id": "dust-devils",
   "name": "Dust devils",
   "monsterIds": [
@@ -396,7 +1257,13 @@
    7249
   ],
   "masters": [
-   "Chaeldar"
+   "Krystilia",
+   "Vannaka",
+   "Chaeldar",
+   "Konar",
+   "Nieve",
+   "Duradel",
+   "Mortimer"
   ],
   "requiredItems": [
    {
@@ -438,6 +1305,67 @@
   ]
  },
  {
+  "id": "dwarves",
+  "name": "Dwarves",
+  "monsterIds": [
+   6051,
+   6052,
+   6050,
+   1409,
+   1410,
+   1411,
+   1412,
+   6046,
+   6047,
+   6048,
+   6049,
+   291,
+   1354,
+   1355,
+   1356,
+   294,
+   295,
+   296,
+   290,
+   292,
+   1401,
+   1402,
+   1403,
+   1404,
+   1405,
+   1406,
+   1407,
+   1408,
+   8496
+  ],
+  "masters": [
+   "Turael",
+   "Spria"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "dwarves--dwarven-mine",
+   "dwarves--ice-mountain",
+   "dwarves--taverley-dungeon-chaos-dwarves"
+  ]
+ },
+ {
+  "id": "earth-warriors",
+  "name": "Earth warriors",
+  "monsterIds": [
+   2840
+  ],
+  "masters": [
+   "Krystilia"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "earth-warriors--edgeville-dungeon-wilderness"
+  ]
+ },
+ {
   "id": "elves",
   "name": "Elves",
   "monsterIds": [
@@ -459,7 +1387,10 @@
    9188
   ],
   "masters": [
-   "Chaeldar"
+   "Vannaka",
+   "Chaeldar",
+   "Nieve",
+   "Duradel"
   ],
   "requiredItems": [],
   "recommendedSupplies": [],
@@ -471,12 +1402,29 @@
   ]
  },
  {
+  "id": "ents",
+  "name": "Ents",
+  "monsterIds": [
+   6594
+  ],
+  "masters": [
+   "Krystilia"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "ents--north-of-the-chaos-temple",
+   "ents--east-of-the-chaos-temple"
+  ]
+ },
+ {
   "id": "fever-spiders",
   "name": "Fever spiders",
   "monsterIds": [
    626
   ],
   "masters": [
+   "Vannaka",
    "Chaeldar"
   ],
   "requiredItems": [
@@ -502,7 +1450,12 @@
    12596
   ],
   "masters": [
-   "Chaeldar"
+   "Krystilia",
+   "Vannaka",
+   "Chaeldar",
+   "Konar",
+   "Nieve",
+   "Duradel"
   ],
   "requiredItems": [],
   "recommendedSupplies": [],
@@ -520,6 +1473,23 @@
   ]
  },
  {
+  "id": "fleshcrawlers",
+  "name": "Fleshcrawlers",
+  "monsterIds": [
+   2498,
+   2499,
+   2500
+  ],
+  "masters": [
+   "Mazchna"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "fleshcrawlers--stronghold-of-security-catacomb-of-famine"
+  ]
+ },
+ {
   "id": "fossil-island-wyverns",
   "name": "Fossil Island wyverns",
   "monsterIds": [
@@ -529,7 +1499,10 @@
    7795
   ],
   "masters": [
-   "Chaeldar"
+   "Chaeldar",
+   "Konar",
+   "Nieve",
+   "Duradel"
   ],
   "requiredItems": [],
   "recommendedSupplies": [
@@ -550,6 +1523,27 @@
   ]
  },
  {
+  "id": "frost-dragons",
+  "name": "Frost dragons",
+  "monsterIds": [
+   14922
+  ],
+  "masters": [
+   "Nieve",
+   "Duradel"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [
+   {
+    "name": "Dragonfire protection"
+   }
+  ],
+  "locationIds": [
+   "frost-dragons--grimstone-dungeon",
+   "frost-dragons--grimstone-dungeon-west-task-only"
+  ]
+ },
+ {
   "id": "gargoyles",
   "name": "Gargoyles",
   "monsterIds": [
@@ -560,7 +1554,12 @@
    7852
   ],
   "masters": [
-   "Chaeldar"
+   "Vannaka",
+   "Chaeldar",
+   "Konar",
+   "Nieve",
+   "Duradel",
+   "Mortimer"
   ],
   "requiredItems": [
    {
@@ -576,6 +1575,119 @@
    "gargoyles--slayer-tower-top-floor",
    "gargoyles--slayer-tower-basement",
    "gargoyles--slayer-tower-roof-grotesque-guardians"
+  ]
+ },
+ {
+  "id": "general-graardor",
+  "name": "General Graardor",
+  "monsterIds": [
+   2215
+  ],
+  "masters": [
+   "Konar",
+   "Nieve",
+   "Duradel"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "general-graardor--god-wars-dungeon"
+  ]
+ },
+ {
+  "id": "ghosts",
+  "name": "Ghosts",
+  "monsterIds": [
+   5370,
+   12254,
+   3975,
+   3976,
+   3977,
+   3978,
+   3979,
+   85,
+   2531,
+   2527,
+   2999
+  ],
+  "masters": [
+   "Turael",
+   "Spria",
+   "Mazchna"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "ghosts--taverley-dungeon",
+   "ghosts--stronghold-of-security-sepulchre-of-death",
+   "ghosts--catacombs-of-kourend"
+  ]
+ },
+ {
+  "id": "ghouls",
+  "name": "Ghouls",
+  "monsterIds": [
+   289
+  ],
+  "masters": [
+   "Mazchna",
+   "Vannaka"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "ghouls--south-of-the-slayer-tower",
+   "ghouls--north-of-mort-myre-swamp"
+  ]
+ },
+ {
+  "id": "goblins",
+  "name": "Goblins",
+  "monsterIds": [
+   6437,
+   6435,
+   6434,
+   6436,
+   5335,
+   5334,
+   5330,
+   5331,
+   5332,
+   5333,
+   5336,
+   5337,
+   5338,
+   5339,
+   662,
+   655,
+   2246,
+   2247,
+   2249,
+   2248,
+   2245,
+   2486,
+   2485,
+   2487,
+   2488,
+   2484,
+   3046,
+   3028,
+   5192,
+   3045,
+   2218,
+   2217,
+   2216
+  ],
+  "masters": [
+   "Turael",
+   "Spria"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "goblins--lumbridge-east-of-the-river",
+   "goblins--goblin-village",
+   "goblins--stronghold-of-security-vault-of-war"
   ]
  },
  {
@@ -596,7 +1708,11 @@
    7286
   ],
   "masters": [
-   "Chaeldar"
+   "Krystilia",
+   "Chaeldar",
+   "Konar",
+   "Nieve",
+   "Duradel"
   ],
   "requiredItems": [],
   "recommendedSupplies": [],
@@ -616,6 +1732,30 @@
   ]
  },
  {
+  "id": "green-dragons",
+  "name": "Green dragons",
+  "monsterIds": [
+   260,
+   7868
+  ],
+  "masters": [
+   "Krystilia"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [
+   {
+    "name": "Dragonfire protection"
+   }
+  ],
+  "locationIds": [
+   "green-dragons--south-of-venenatis-east-of-the-bone-yard",
+   "green-dragons--west-of-the-dark-warriors-fortress",
+   "green-dragons--north-of-the-graveyard-of-shadows",
+   "green-dragons--south-of-the-lava-maze",
+   "green-dragons--wilderness-slayer-cave"
+  ]
+ },
+ {
   "id": "gryphons",
   "name": "Gryphons",
   "monsterIds": [
@@ -624,7 +1764,11 @@
    14859
   ],
   "masters": [
-   "Chaeldar"
+   "Vannaka",
+   "Chaeldar",
+   "Mortimer",
+   "Nieve",
+   "Duradel"
   ],
   "requiredItems": [],
   "recommendedSupplies": [],
@@ -632,6 +1776,29 @@
    "gryphons--gryphon-dungeon-western",
    "gryphons--gryphon-dungeon-task-only-eastern",
    "gryphons--shellbane-gryphon-cave-shellbane-gryphon"
+  ]
+ },
+ {
+  "id": "harpie-bug-swarms",
+  "name": "Harpie bug swarms",
+  "monsterIds": [
+   464
+  ],
+  "masters": [
+   "Vannaka"
+  ],
+  "requiredItems": [
+   {
+    "name": "lit bug lantern",
+    "itemIds": [
+     7053
+    ]
+   }
+  ],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "harpie-bug-swarms--north-east-of-tai-bwo-wannai",
+   "harpie-bug-swarms--east-of-the-colossal-wyrm-remains"
   ]
  },
  {
@@ -648,7 +1815,12 @@
    12108
   ],
   "masters": [
-   "Chaeldar"
+   "Krystilia",
+   "Vannaka",
+   "Chaeldar",
+   "Konar",
+   "Nieve",
+   "Duradel"
   ],
   "requiredItems": [],
   "recommendedSupplies": [],
@@ -665,6 +1837,181 @@
    "hellhounds--vet-ion-s-rest-skeleton-hellhounds",
    "hellhounds--skeletal-tomb-skeleton-hellhounds",
    "hellhounds--outside-the-resource-area"
+  ]
+ },
+ {
+  "id": "hill-giants",
+  "name": "Hill giants",
+  "monsterIds": [
+   2098,
+   2099,
+   2100,
+   2101,
+   2102,
+   2103,
+   7261,
+   10374,
+   10375,
+   10376,
+   12848,
+   12849,
+   12850,
+   2097,
+   2137,
+   2235,
+   2236,
+   2463,
+   2464,
+   7270,
+   7271,
+   7416
+  ],
+  "masters": [
+   "Krystilia",
+   "Mazchna",
+   "Vannaka"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "hill-giants--giant-pit-south-of-chasm-of-fire",
+   "hill-giants--edgeville-dungeon",
+   "hill-giants--catacombs-of-kourend",
+   "hill-giants--giants-den",
+   "hill-giants--deep-wilderness-dungeon"
+  ]
+ },
+ {
+  "id": "hobgoblins",
+  "name": "Hobgoblins",
+  "monsterIds": [
+   3049,
+   3050,
+   3286,
+   3287,
+   3288,
+   3289,
+   2241
+  ],
+  "masters": [
+   "Mazchna",
+   "Vannaka"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "hobgoblins--the-dibber-hosidius",
+   "hobgoblins--hobgoblin-peninsula-west-of-the-crafting-guild",
+   "hobgoblins--bandit-camp-mine"
+  ]
+ },
+ {
+  "id": "hydras",
+  "name": "Hydras",
+  "monsterIds": [
+   8609,
+   10402
+  ],
+  "masters": [
+   "Konar",
+   "Mortimer"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "hydras--karuulm-slayer-dungeon",
+   "hydras--karuulm-slayer-dungeon-task-only-area"
+  ]
+ },
+ {
+  "id": "ice-giants",
+  "name": "Ice giants",
+  "monsterIds": [
+   2085,
+   2086,
+   2087,
+   2088,
+   2089,
+   13796,
+   13797,
+   7878,
+   7879,
+   7880,
+   14147
+  ],
+  "masters": [
+   "Krystilia",
+   "Vannaka"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "ice-giants--wilderness-slayer-cave",
+   "ice-giants--asgarnian-ice-dungeon",
+   "ice-giants--frozen-waste-plateau",
+   "ice-giants--asgarnian-ice-dungeon-eldric-the-ice-king"
+  ]
+ },
+ {
+  "id": "ice-warriors",
+  "name": "Ice warriors",
+  "monsterIds": [
+   2841,
+   2842,
+   2851,
+   13802,
+   852,
+   853,
+   854,
+   855
+  ],
+  "masters": [
+   "Krystilia",
+   "Mazchna",
+   "Vannaka"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "ice-warriors--asgarnian-ice-dungeon",
+   "ice-warriors--frozen-waste-plateau",
+   "ice-warriors--ice-queen-s-lair"
+  ]
+ },
+ {
+  "id": "icefiends",
+  "name": "Icefiends",
+  "monsterIds": [
+   4813,
+   3140
+  ],
+  "masters": [
+   "Turael",
+   "Spria"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "icefiends--ice-mountain",
+   "icefiends--ruins-of-tapoyauik",
+   "icefiends--ralos-rise"
+  ]
+ },
+ {
+  "id": "infernal-mages",
+  "name": "Infernal mages",
+  "monsterIds": [
+   443,
+   7396
+  ],
+  "masters": [
+   "Vannaka",
+   "Mortimer"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "infernal-mages--slayer-tower-first-floor"
   ]
  },
  {
@@ -686,7 +2033,11 @@
    13799
   ],
   "masters": [
-   "Chaeldar"
+   "Krystilia",
+   "Vannaka",
+   "Chaeldar",
+   "Konar",
+   "Mortimer"
   ],
   "requiredItems": [],
   "recommendedSupplies": [],
@@ -709,12 +2060,30 @@
    1046
   ],
   "masters": [
+   "Vannaka",
    "Chaeldar"
   ],
   "requiredItems": [],
   "recommendedSupplies": [],
   "locationIds": [
    "jungle-horrors--mos-le-harmless"
+  ]
+ },
+ {
+  "id": "k-ril-tsutsaroth",
+  "name": "K'ril Tsutsaroth",
+  "monsterIds": [
+   3129
+  ],
+  "masters": [
+   "Konar",
+   "Nieve",
+   "Duradel"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "k-ril-tsutsaroth--god-wars-dungeon"
   ]
  },
  {
@@ -731,7 +2100,14 @@
    965
   ],
   "masters": [
-   "Chaeldar"
+   "Turael",
+   "Spria",
+   "Mazchna",
+   "Vannaka",
+   "Chaeldar",
+   "Konar",
+   "Nieve",
+   "Duradel"
   ],
   "requiredItems": [],
   "recommendedSupplies": [],
@@ -739,6 +2115,46 @@
    "kalphite--kalphite-lair",
    "kalphite--kalphite-cave-task-only",
    "kalphite--kalphite-lair-kalphite-queen"
+  ]
+ },
+ {
+  "id": "killerwatts",
+  "name": "Killerwatts",
+  "monsterIds": [
+   469,
+   470
+  ],
+  "masters": [
+   "Mazchna"
+  ],
+  "requiredItems": [
+   {
+    "name": "insulated boots",
+    "itemIds": [
+     7159
+    ]
+   }
+  ],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "killerwatts--killerwatt-plane"
+  ]
+ },
+ {
+  "id": "kree-arra",
+  "name": "Kree'arra",
+  "monsterIds": [
+   3162
+  ],
+  "masters": [
+   "Konar",
+   "Nieve",
+   "Duradel"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "kree-arra--god-wars-dungeon"
   ]
  },
  {
@@ -750,7 +2166,12 @@
    7405
   ],
   "masters": [
-   "Chaeldar"
+   "Vannaka",
+   "Chaeldar",
+   "Konar",
+   "Duradel",
+   "Nieve",
+   "Mortimer"
   ],
   "requiredItems": [
    {
@@ -775,6 +2196,25 @@
   ]
  },
  {
+  "id": "lava-dragons",
+  "name": "Lava Dragons",
+  "monsterIds": [
+   6593
+  ],
+  "masters": [
+   "Krystilia"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [
+   {
+    "name": "Dragonfire protection"
+   }
+  ],
+  "locationIds": [
+   "lava-dragons--lava-dragon-isle"
+  ]
+ },
+ {
   "id": "lesser-demons",
   "name": "Lesser demons",
   "monsterIds": [
@@ -785,6 +2225,8 @@
    3131
   ],
   "masters": [
+   "Krystilia",
+   "Vannaka",
    "Chaeldar"
   ],
   "requiredItems": [],
@@ -816,7 +2258,8 @@
    13685
   ],
   "masters": [
-   "Chaeldar"
+   "Chaeldar",
+   "Konar"
   ],
   "requiredItems": [],
   "recommendedSupplies": [],
@@ -839,7 +2282,10 @@
    8564
   ],
   "masters": [
-   "Chaeldar"
+   "Chaeldar",
+   "Konar",
+   "Nieve",
+   "Duradel"
   ],
   "requiredItems": [],
   "recommendedSupplies": [],
@@ -852,6 +2298,230 @@
   ]
  },
  {
+  "id": "lizards",
+  "name": "Lizards",
+  "monsterIds": [
+   459,
+   461,
+   460,
+   13029,
+   458,
+   462,
+   463,
+   8614
+  ],
+  "masters": [
+   "Turael",
+   "Spria",
+   "Mazchna"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "lizards--kharidian-desert-north-of-nardah",
+   "lizards--karuulm-slayer-dungeon",
+   "lizards--neypotzli-streambound-cavern"
+  ]
+ },
+ {
+  "id": "magic-axes",
+  "name": "Magic axes",
+  "monsterIds": [
+   2844
+  ],
+  "masters": [
+   "Krystilia"
+  ],
+  "requiredItems": [
+   {
+    "name": "lockpick",
+    "itemIds": [
+     1523
+    ]
+   }
+  ],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "magic-axes--magic-axe-hut"
+  ]
+ },
+ {
+  "id": "mammoths",
+  "name": "Mammoths",
+  "monsterIds": [
+   6604
+  ],
+  "masters": [
+   "Krystilia"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "mammoths--west-of-the-chaos-temple-south-east-of-ferox-enclave"
+  ]
+ },
+ {
+  "id": "metal-dragons",
+  "name": "Metal dragons",
+  "monsterIds": [
+   270,
+   7253,
+   272,
+   7254,
+   274,
+   275,
+   7255,
+   2919,
+   8030,
+   8031
+  ],
+  "masters": [
+   "Konar",
+   "Nieve",
+   "Duradel"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [
+   {
+    "name": "Dragonfire protection"
+   }
+  ],
+  "locationIds": [
+   "metal-dragons--brimhaven-dungeon-bronze-dragons-task-only",
+   "metal-dragons--brimhaven-dungeon-iron-dragons",
+   "metal-dragons--brimhaven-dungeon-iron-dragons-task-only",
+   "metal-dragons--brimhaven-dungeon-steel-dragons",
+   "metal-dragons--brimhaven-dungeon-steel-dragons-task-only",
+   "metal-dragons--catacombs-of-kourend-bronze-dragons",
+   "metal-dragons--catacombs-of-kourend-iron-dragons",
+   "metal-dragons--catacombs-of-kourend-steel-dragons",
+   "metal-dragons--isle-of-souls-dungeon-iron-dragons",
+   "metal-dragons--ancient-cavern-mithril-dragons",
+   "metal-dragons--lithkren-vault-adamant-dragons",
+   "metal-dragons--lithkren-vault-rune-dragons"
+  ]
+ },
+ {
+  "id": "minotaurs",
+  "name": "Minotaurs",
+  "monsterIds": [
+   2481,
+   2483
+  ],
+  "masters": [
+   "Turael",
+   "Spria"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "minotaurs--stronghold-of-security-vault-of-war"
+  ]
+ },
+ {
+  "id": "mogres",
+  "name": "Mogres",
+  "monsterIds": [
+   2592,
+   15230
+  ],
+  "masters": [
+   "Mazchna",
+   "Vannaka"
+  ],
+  "requiredItems": [
+   {
+    "name": "fishing explosive",
+    "itemIds": [
+     6664,
+     12633
+    ]
+   }
+  ],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "mogres--mudskipper-point"
+  ]
+ },
+ {
+  "id": "molanisks",
+  "name": "Molanisks",
+  "monsterIds": [
+   1
+  ],
+  "masters": [
+   "Vannaka"
+  ],
+  "requiredItems": [
+   {
+    "name": "slayer bell",
+    "itemIds": [
+     10952
+    ]
+   }
+  ],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "molanisks--dorgesh-kaan-south-dungeon"
+  ]
+ },
+ {
+  "id": "monkeys",
+  "name": "Monkeys",
+  "monsterIds": [
+   7144,
+   7147,
+   7118,
+   7119,
+   2848,
+   1038,
+   5273,
+   5272,
+   5271,
+   5276,
+   5275,
+   5282,
+   5283,
+   5281,
+   7150,
+   7095
+  ],
+  "masters": [
+   "Turael",
+   "Spria"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "monkeys--ardougne-zoo",
+   "monkeys--around-brimhaven"
+  ]
+ },
+ {
+  "id": "moss-giants",
+  "name": "Moss giants",
+  "monsterIds": [
+   2090,
+   3851,
+   12844,
+   8736,
+   8195
+  ],
+  "masters": [
+   "Krystilia",
+   "Vannaka"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "moss-giants--catacombs-of-kourend",
+   "moss-giants--varrock-sewers",
+   "moss-giants--brimhaven-dungeon",
+   "moss-giants--giants-den",
+   "moss-giants--wilderness-pond-canoe"
+  ]
+ },
+ {
   "id": "mutated-zygomites",
   "name": "Mutated Zygomites",
   "monsterIds": [
@@ -860,7 +2530,10 @@
    7797
   ],
   "masters": [
-   "Chaeldar"
+   "Chaeldar",
+   "Konar",
+   "Nieve",
+   "Duradel"
   ],
   "requiredItems": [
    {
@@ -897,7 +2570,13 @@
    11240
   ],
   "masters": [
-   "Chaeldar"
+   "Krystilia",
+   "Vannaka",
+   "Konar",
+   "Chaeldar",
+   "Nieve",
+   "Duradel",
+   "Mortimer"
   ],
   "requiredItems": [],
   "recommendedSupplies": [],
@@ -911,12 +2590,375 @@
   ]
  },
  {
+  "id": "ogres",
+  "name": "Ogres",
+  "monsterIds": [
+   136,
+   1153,
+   2233,
+   4362,
+   4381,
+   7989,
+   7990,
+   7991
+  ],
+  "masters": [
+   "Vannaka"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "ogres--corsair-cove-dungeon-ogresses",
+   "ogres--west-of-yanille",
+   "ogres--combat-training-camp",
+   "ogres--gu-tanoth"
+  ]
+ },
+ {
+  "id": "otherworldly-beings",
+  "name": "Otherworldly beings",
+  "monsterIds": [
+   2843
+  ],
+  "masters": [
+   "Vannaka"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "otherworldly-beings--zanaris-south-of-the-bank"
+  ]
+ },
+ {
+  "id": "pirates",
+  "name": "Pirates",
+  "monsterIds": [
+   523,
+   13489,
+   13490,
+   13492
+  ],
+  "masters": [
+   "Krystilia"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "pirates--chaos-temple-zombie-pirates",
+   "pirates--pirates-hideout"
+  ]
+ },
+ {
+  "id": "pyrefiends",
+  "name": "Pyrefiends",
+  "monsterIds": [
+   433,
+   3139,
+   6762,
+   6795,
+   7394,
+   9465
+  ],
+  "masters": [
+   "Mazchna",
+   "Vannaka",
+   "Mortimer"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "pyrefiends--smoke-dungeon",
+   "pyrefiends--sisterhood-sanctuary",
+   "pyrefiends--isle-of-souls",
+   "pyrefiends--fremennik-slayer-dungeon"
+  ]
+ },
+ {
+  "id": "rats",
+  "name": "Rats",
+  "monsterIds": [
+   4501,
+   1679,
+   2865,
+   2866,
+   3607,
+   1680,
+   7223,
+   2510,
+   2856,
+   2862,
+   2854,
+   2492,
+   7221,
+   7222
+  ],
+  "masters": [
+   "Turael",
+   "Spria"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "rats--lumbridge-swamp",
+   "rats--varrock-sewers"
+  ]
+ },
+ {
+  "id": "red-dragons",
+  "name": "Red dragons",
+  "monsterIds": [
+   247,
+   248,
+   249,
+   250,
+   251,
+   244,
+   245,
+   246,
+   7274
+  ],
+  "masters": [
+   "Konar",
+   "Nieve",
+   "Duradel"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [
+   {
+    "name": "Dragonfire protection"
+   }
+  ],
+  "locationIds": [
+   "red-dragons--brimhaven-dungeon",
+   "red-dragons--brimhaven-dungeon-baby-red-dragons",
+   "red-dragons--forthos-dungeon",
+   "red-dragons--myths-guild-dungeon",
+   "red-dragons--charred-dungeon",
+   "red-dragons--dragon-nest",
+   "red-dragons--catacombs-of-kourend-brutal-red-dragons"
+  ]
+ },
+ {
+  "id": "revenants",
+  "name": "Revenants",
+  "monsterIds": [
+   7881,
+   7931,
+   7932,
+   7933,
+   7934,
+   7935,
+   7936,
+   7937,
+   7938,
+   7939,
+   7940,
+   11246
+  ],
+  "masters": [
+   "Krystilia"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "revenants--revenant-caves-south-goblins-hobgoblins",
+   "revenants--revenant-caves-middle-demons-orks-pyrefiends",
+   "revenants--revenant-caves-north-knights-dragons-dark-beasts"
+  ]
+ },
+ {
+  "id": "rockslugs",
+  "name": "Rockslugs",
+  "monsterIds": [
+   421,
+   422,
+   7392
+  ],
+  "masters": [
+   "Mazchna",
+   "Mortimer"
+  ],
+  "requiredItems": [
+   {
+    "name": "bag of salt or brine sabre",
+    "itemIds": [
+     4161,
+     11037
+    ]
+   }
+  ],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "rockslugs--fremennik-slayer-dungeon",
+   "rockslugs--lumbridge-swamp-caves"
+  ]
+ },
+ {
+  "id": "rogues",
+  "name": "Rogues",
+  "monsterIds": [
+   526,
+   6603
+  ],
+  "masters": [
+   "Krystilia"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "rogues--rogues-castle"
+  ]
+ },
+ {
+  "id": "sarachnis",
+  "name": "Sarachnis",
+  "monsterIds": [
+   8713
+  ],
+  "masters": [
+   "Konar",
+   "Nieve",
+   "Duradel"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "sarachnis--forthos-dungeon"
+  ]
+ },
+ {
+  "id": "scabarites",
+  "name": "Scabarites",
+  "monsterIds": [
+   794,
+   799,
+   11508,
+   795,
+   796,
+   800,
+   801,
+   4192,
+   1782,
+   14126,
+   6343,
+   1127
+  ],
+  "masters": [
+   "Nieve"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "scabarites--sophanem-dungeon-cavern-level",
+   "scabarites--sophanem-dungeon-maze-level",
+   "scabarites--uzer-mastaba-small-scarabs"
+  ]
+ },
+ {
+  "id": "scorpia",
+  "name": "Scorpia",
+  "monsterIds": [
+   6615
+  ],
+  "masters": [
+   "Konar",
+   "Nieve",
+   "Duradel",
+   "Krystilia"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "scorpia--scorpion-pit-cave"
+  ]
+ },
+ {
+  "id": "scorpions",
+  "name": "Scorpions",
+  "monsterIds": [
+   5372,
+   3027,
+   7796,
+   3026,
+   3025,
+   6615,
+   14940,
+   3024,
+   2480,
+   5242,
+   2479
+  ],
+  "masters": [
+   "Krystilia",
+   "Turael",
+   "Spria",
+   "Mazchna"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "scorpions--al-kharid-mine",
+   "scorpions--dwarven-mine",
+   "scorpions--scorpion-pit-wilderness"
+  ]
+ },
+ {
+  "id": "sea-snakes",
+  "name": "Sea snakes",
+  "monsterIds": [
+   1097,
+   1098,
+   1101
+  ],
+  "masters": [
+   "Vannaka"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "sea-snakes--miscellania-and-etceteria-dungeon"
+  ]
+ },
+ {
+  "id": "shades",
+  "name": "Shades",
+  "monsterIds": [
+   1276,
+   1277,
+   1279,
+   1280,
+   1281,
+   1282,
+   1283,
+   1284,
+   1285,
+   1286,
+   6143,
+   10589,
+   5633,
+   7258,
+   6740
+  ],
+  "masters": [
+   "Mazchna",
+   "Vannaka"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "shades--mort-ton-loar-shades",
+   "shades--shade-catacombs",
+   "shades--catacombs-of-kourend"
+  ]
+ },
+ {
   "id": "shadow-warriors",
   "name": "Shadow warriors",
   "monsterIds": [
    2853
   ],
   "masters": [
+   "Vannaka",
    "Chaeldar"
   ],
   "requiredItems": [],
@@ -935,7 +2977,10 @@
    467
   ],
   "masters": [
-   "Chaeldar"
+   "Chaeldar",
+   "Konar",
+   "Nieve",
+   "Duradel"
   ],
   "requiredItems": [
    {
@@ -952,6 +2997,254 @@
   "recommendedSupplies": [],
   "locationIds": [
    "skeletal-wyverns--asgarnian-ice-dungeon"
+  ]
+ },
+ {
+  "id": "skeletons",
+  "name": "Skeletons",
+  "monsterIds": [
+   11994,
+   11993,
+   680,
+   681,
+   6440,
+   5237,
+   1688,
+   1687,
+   1685,
+   1686,
+   7265,
+   3565,
+   10717,
+   10718,
+   10719,
+   10720,
+   10721,
+   13476,
+   13477,
+   13478,
+   13479,
+   6441,
+   3972,
+   3973,
+   3974,
+   8072,
+   8070,
+   8071,
+   2521,
+   2522,
+   2523,
+   2520,
+   2524,
+   2525,
+   2526,
+   6448,
+   6446,
+   6444,
+   6445,
+   6447,
+   6467,
+   6442,
+   6443,
+   6468,
+   13495,
+   13496,
+   13497,
+   13498,
+   13499,
+   13500,
+   13501,
+   8139,
+   1538,
+   4491,
+   4494,
+   4497,
+   130,
+   1540,
+   1537,
+   84,
+   4319,
+   1541,
+   1539,
+   74,
+   75,
+   76,
+   70,
+   71,
+   72,
+   73,
+   77,
+   78,
+   79,
+   80,
+   81,
+   14426,
+   14427,
+   14428,
+   82,
+   83,
+   872,
+   878,
+   879,
+   6612,
+   6611
+  ],
+  "masters": [
+   "Krystilia",
+   "Turael",
+   "Spria",
+   "Mazchna"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "skeletons--edgeville-dungeon",
+   "skeletons--stronghold-of-security-sepulchre-of-death",
+   "skeletons--wilderness-north-of-edgeville"
+  ]
+ },
+ {
+  "id": "smoke-devils",
+  "name": "Smoke devils",
+  "monsterIds": [
+   498,
+   7406,
+   499
+  ],
+  "masters": [
+   "Konar",
+   "Nieve",
+   "Duradel",
+   "Mortimer"
+  ],
+  "requiredItems": [
+   {
+    "name": "facemask or Slayer helmet",
+    "itemIds": [
+     4164,
+     11864,
+     11865,
+     19639,
+     19641,
+     19643,
+     19645,
+     19647,
+     19649,
+     21264,
+     21266,
+     21888,
+     21890,
+     23073,
+     23075,
+     24370,
+     24444,
+     25898,
+     25900,
+     25904,
+     25906,
+     25910,
+     25912,
+     29816,
+     29818
+    ]
+   }
+  ],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "smoke-devils--smoke-devil-dungeon",
+   "smoke-devils--smoke-devil-dungeon-thermonuclear-smoke-devil"
+  ]
+ },
+ {
+  "id": "sourhogs",
+  "name": "Sourhogs",
+  "monsterIds": [
+   10435
+  ],
+  "masters": [
+   "Spria"
+  ],
+  "requiredItems": [
+   {
+    "name": "reinforced goggles or Slayer helmet",
+    "itemIds": [
+     24942,
+     11864,
+     11865,
+     19639,
+     19641,
+     19643,
+     19645,
+     19647,
+     19649,
+     21264,
+     21266,
+     21888,
+     21890,
+     23073,
+     23075,
+     24370,
+     24444,
+     25898,
+     25900,
+     25904,
+     25906,
+     25910,
+     25912,
+     29816,
+     29818
+    ]
+   }
+  ],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "sourhogs--sourhog-cave"
+  ]
+ },
+ {
+  "id": "spiders",
+  "name": "Spiders",
+  "monsterIds": [
+   13675,
+   13668,
+   11176,
+   11175,
+   4533,
+   8978,
+   1683,
+   3021,
+   13680,
+   1684,
+   3017,
+   3018,
+   2477,
+   3020,
+   5243,
+   13671,
+   5373,
+   3023,
+   13673,
+   8713,
+   3016,
+   5238,
+   3019,
+   2478,
+   4561,
+   11998,
+   8703,
+   6610
+  ],
+  "masters": [
+   "Krystilia",
+   "Turael",
+   "Spria"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "spiders--east-side-of-lumbridge",
+   "spiders--stronghold-of-security-pit-of-pestilence",
+   "spiders--spider-hill-wilderness"
   ]
  },
  {
@@ -975,7 +3268,11 @@
    11292
   ],
   "masters": [
-   "Chaeldar"
+   "Krystilia",
+   "Vannaka",
+   "Chaeldar",
+   "Nieve",
+   "Duradel"
   ],
   "requiredItems": [],
   "recommendedSupplies": [],
@@ -983,6 +3280,319 @@
    "spiritual-creatures--god-wars-dungeon",
    "spiritual-creatures--wilderness-god-wars-dungeon",
    "spiritual-creatures--god-wars-dungeon-ancient-prison"
+  ]
+ },
+ {
+  "id": "suqahs",
+  "name": "Suqahs",
+  "monsterIds": [
+   787,
+   788,
+   789,
+   790,
+   791,
+   792,
+   793
+  ],
+  "masters": [
+   "Nieve",
+   "Duradel"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "suqahs--lunar-isle-north",
+   "suqahs--lunar-isle-south-east-melee-only",
+   "suqahs--lunar-isle-south-west"
+  ]
+ },
+ {
+  "id": "terror-dogs",
+  "name": "Terror dogs",
+  "monsterIds": [
+   6473,
+   6474
+  ],
+  "masters": [
+   "Vannaka"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "terror-dogs--tarn-s-lair"
+  ]
+ },
+ {
+  "id": "the-abyssal-sire",
+  "name": "The Abyssal Sire",
+  "monsterIds": [
+   5886,
+   5889,
+   5891,
+   5908
+  ],
+  "masters": [
+   "Konar",
+   "Nieve",
+   "Duradel"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "the-abyssal-sire--abyssal-nexus"
+  ]
+ },
+ {
+  "id": "the-alchemical-hydra",
+  "name": "The Alchemical Hydra",
+  "monsterIds": [
+   8615,
+   8619,
+   8620,
+   8621
+  ],
+  "masters": [
+   "Konar"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "the-alchemical-hydra--karuulm-slayer-dungeon-hydra-lair"
+  ]
+ },
+ {
+  "id": "the-cave-kraken-boss",
+  "name": "The Cave Kraken Boss",
+  "monsterIds": [
+   494,
+   496
+  ],
+  "masters": [
+   "Konar",
+   "Nieve",
+   "Duradel"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "the-cave-kraken-boss--kraken-cove"
+  ]
+ },
+ {
+  "id": "the-chaos-elemental",
+  "name": "The Chaos Elemental",
+  "monsterIds": [
+   2054
+  ],
+  "masters": [
+   "Konar",
+   "Nieve",
+   "Duradel",
+   "Krystilia"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "the-chaos-elemental--rogues-castle"
+  ]
+ },
+ {
+  "id": "the-chaos-fanatic",
+  "name": "The Chaos Fanatic",
+  "monsterIds": [
+   6619
+  ],
+  "masters": [
+   "Konar",
+   "Nieve",
+   "Duradel",
+   "Krystilia"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "the-chaos-fanatic--west-of-the-lava-maze"
+  ]
+ },
+ {
+  "id": "the-giant-mole",
+  "name": "The Giant Mole",
+  "monsterIds": [
+   5779
+  ],
+  "masters": [
+   "Konar",
+   "Nieve",
+   "Duradel"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "the-giant-mole--mole-hole"
+  ]
+ },
+ {
+  "id": "the-grotesque-guardians",
+  "name": "The Grotesque Guardians",
+  "monsterIds": [
+   7851,
+   7887,
+   7852
+  ],
+  "masters": [
+   "Konar",
+   "Nieve",
+   "Duradel"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "the-grotesque-guardians--slayer-tower-roof"
+  ]
+ },
+ {
+  "id": "the-kalphite-queen",
+  "name": "The Kalphite Queen",
+  "monsterIds": [
+   963,
+   965
+  ],
+  "masters": [
+   "Konar",
+   "Nieve",
+   "Duradel"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "the-kalphite-queen--kalphite-lair"
+  ]
+ },
+ {
+  "id": "the-king-black-dragon",
+  "name": "The King Black Dragon",
+  "monsterIds": [
+   239
+  ],
+  "masters": [
+   "Konar",
+   "Nieve",
+   "Duradel"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [
+   {
+    "name": "Dragonfire protection"
+   }
+  ],
+  "locationIds": [
+   "the-king-black-dragon--king-black-dragon-lair"
+  ]
+ },
+ {
+  "id": "the-leviathan",
+  "name": "The Leviathan",
+  "monsterIds": [
+   12214
+  ],
+  "masters": [
+   "Konar",
+   "Nieve",
+   "Duradel"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "the-leviathan--the-scar"
+  ]
+ },
+ {
+  "id": "the-maggot-king",
+  "name": "The Maggot King",
+  "monsterIds": [
+   15742
+  ],
+  "masters": [
+   "Konar",
+   "Nieve",
+   "Duradel"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "the-maggot-king--vampyrium-maggot-king-s-lair"
+  ]
+ },
+ {
+  "id": "the-phantom-muspah",
+  "name": "The Phantom Muspah",
+  "monsterIds": [
+   12077,
+   12078,
+   12079,
+   12080,
+   12082
+  ],
+  "masters": [
+   "Konar",
+   "Nieve",
+   "Duradel"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "the-phantom-muspah--ghorrock-dungeon"
+  ]
+ },
+ {
+  "id": "the-shellbane-gryphon",
+  "name": "The Shellbane Gryphon",
+  "monsterIds": [
+   14860
+  ],
+  "masters": [
+   "Konar",
+   "Nieve",
+   "Duradel"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "the-shellbane-gryphon--shellbane-gryphon-cave"
+  ]
+ },
+ {
+  "id": "the-thermonuclear-smoke-devil",
+  "name": "The Thermonuclear Smoke Devil",
+  "monsterIds": [
+   499
+  ],
+  "masters": [
+   "Konar",
+   "Nieve",
+   "Duradel"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "the-thermonuclear-smoke-devil--smoke-devil-dungeon"
+  ]
+ },
+ {
+  "id": "the-whisperer",
+  "name": "The Whisperer",
+  "monsterIds": [
+   12204
+  ],
+  "masters": [
+   "Konar",
+   "Nieve",
+   "Duradel"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "the-whisperer--lassar-undercity"
   ]
  },
  {
@@ -1008,7 +3618,11 @@
    5826
   ],
   "masters": [
-   "Chaeldar"
+   "Vannaka",
+   "Chaeldar",
+   "Konar",
+   "Nieve",
+   "Duradel"
   ],
   "requiredItems": [],
   "recommendedSupplies": [],
@@ -1032,7 +3646,11 @@
    430
   ],
   "masters": [
-   "Chaeldar"
+   "Vannaka",
+   "Chaeldar",
+   "Konar",
+   "Nieve",
+   "Mortimer"
   ],
   "requiredItems": [
    {
@@ -1067,7 +3685,9 @@
    2169
   ],
   "masters": [
-   "Chaeldar"
+   "Chaeldar",
+   "Nieve",
+   "Duradel"
   ],
   "requiredItems": [],
   "recommendedSupplies": [],
@@ -1076,6 +3696,40 @@
    "tzhaar--tzhaar-city-tzhaar-xil",
    "tzhaar--tzhaar-city-tzhaar-mej",
    "tzhaar--mor-ul-rek-inner-city-tzhaar-ket-lvl-221"
+  ]
+ },
+ {
+  "id": "tzkal-zuk",
+  "name": "TzKal-Zuk",
+  "monsterIds": [
+   7706
+  ],
+  "masters": [
+   "Chaeldar",
+   "Nieve",
+   "Duradel"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "tzkal-zuk--the-inferno"
+  ]
+ },
+ {
+  "id": "tztok-jad",
+  "name": "TzTok-Jad",
+  "monsterIds": [
+   3127
+  ],
+  "masters": [
+   "Chaeldar",
+   "Nieve",
+   "Duradel"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "tztok-jad--tzhaar-fight-cave"
   ]
  },
  {
@@ -1109,7 +3763,12 @@
    15769
   ],
   "masters": [
-   "Chaeldar"
+   "Mazchna",
+   "Vannaka",
+   "Chaeldar",
+   "Konar",
+   "Nieve",
+   "Duradel"
   ],
   "requiredItems": [],
   "recommendedSupplies": [],
@@ -1126,6 +3785,226 @@
   ]
  },
  {
+  "id": "vardorvis",
+  "name": "Vardorvis",
+  "monsterIds": [
+   12223
+  ],
+  "masters": [
+   "Konar",
+   "Nieve",
+   "Duradel"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "vardorvis--the-stranglewood"
+  ]
+ },
+ {
+  "id": "venators",
+  "name": "Venators",
+  "monsterIds": [
+   15765,
+   15766,
+   15767,
+   15768,
+   15769,
+   15770
+  ],
+  "masters": [
+   "Mortimer"
+  ],
+  "requiredItems": [
+   {
+    "name": "Ivandis flail or better",
+    "itemIds": [
+     22398,
+     24699,
+     33718,
+     33722,
+     33716
+    ]
+   }
+  ],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "venators--virer-hunting-ground",
+   "venators--apsul-hunting-ground"
+  ]
+ },
+ {
+  "id": "venenatis",
+  "name": "Venenatis",
+  "monsterIds": [
+   6610,
+   11998
+  ],
+  "masters": [
+   "Konar",
+   "Nieve",
+   "Duradel",
+   "Krystilia"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "venenatis--silk-chasm",
+   "venenatis--web-chasm-spindel"
+  ]
+ },
+ {
+  "id": "vet-ion",
+  "name": "Vet'ion",
+  "monsterIds": [
+   6611,
+   6612,
+   11993,
+   11994
+  ],
+  "masters": [
+   "Konar",
+   "Nieve",
+   "Duradel",
+   "Krystilia"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "vet-ion--vet-ion-s-rest",
+   "vet-ion--skeletal-tomb-calvar-ion"
+  ]
+ },
+ {
+  "id": "vorkath",
+  "name": "Vorkath",
+  "monsterIds": [
+   8059
+  ],
+  "masters": [
+   "Konar",
+   "Nieve",
+   "Duradel"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [
+   {
+    "name": "anti-dragon shield, dragonfire shield/ward or ancient wyvern shield",
+    "itemIds": [
+     1540,
+     11283,
+     11284,
+     22002,
+     22003,
+     21633,
+     21634
+    ]
+   },
+   {
+    "name": "antifire potion (any kind)",
+    "itemIds": [
+     2452,
+     2454,
+     2456,
+     2458,
+     11951,
+     11953,
+     11955,
+     11957,
+     21978,
+     21981,
+     21984,
+     21987,
+     22209,
+     22212,
+     22215,
+     22218,
+     11505,
+     11507,
+     11960,
+     11962,
+     21994,
+     21997,
+     22221,
+     22224
+    ]
+   }
+  ],
+  "locationIds": [
+   "vorkath--ungael"
+  ]
+ },
+ {
+  "id": "wall-beasts",
+  "name": "Wall beasts",
+  "monsterIds": [
+   475,
+   476
+  ],
+  "masters": [
+   "Mazchna"
+  ],
+  "requiredItems": [
+   {
+    "name": "spiny helmet or Slayer helmet",
+    "itemIds": [
+     4551,
+     11864,
+     11865,
+     19639,
+     19641,
+     19643,
+     19645,
+     19647,
+     19649,
+     21264,
+     21266,
+     21888,
+     21890,
+     23073,
+     23075,
+     24370,
+     24444,
+     25898,
+     25900,
+     25904,
+     25906,
+     25910,
+     25912,
+     29816,
+     29818
+    ]
+   },
+   {
+    "name": "light source",
+    "itemIds": [
+     33,
+     32,
+     4531,
+     4534,
+     4524,
+     4539,
+     4550,
+     4702,
+     9065,
+     5013,
+     594,
+     13137,
+     13138,
+     13139,
+     13140,
+     9804,
+     9805,
+     13342
+    ]
+   }
+  ],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "wall-beasts--lumbridge-swamp-caves"
+  ]
+ },
+ {
   "id": "warped-creatures",
   "name": "Warped creatures",
   "monsterIds": [
@@ -1134,13 +4013,111 @@
    12499
   ],
   "masters": [
-   "Chaeldar"
+   "Mortimer",
+   "Chaeldar",
+   "Konar",
+   "Nieve",
+   "Duradel"
   ],
   "requiredItems": [],
   "recommendedSupplies": [],
   "locationIds": [
    "warped-creatures--poison-waste-dungeon-main-level-tortoises",
    "warped-creatures--poison-waste-dungeon-main-level-terrorbirds"
+  ]
+ },
+ {
+  "id": "waterfiends",
+  "name": "Waterfiends",
+  "monsterIds": [
+   2916,
+   2917
+  ],
+  "masters": [
+   "Konar",
+   "Duradel"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "waterfiends--ancient-cavern",
+   "waterfiends--kraken-cove-task-only",
+   "waterfiends--iorwerth-dungeon"
+  ]
+ },
+ {
+  "id": "werewolves",
+  "name": "Werewolves",
+  "monsterIds": [
+   2593,
+   2594,
+   2595,
+   2596,
+   2597,
+   2598,
+   2599,
+   2600,
+   2601,
+   2602,
+   2603,
+   2604,
+   2605,
+   2606,
+   2607,
+   2608,
+   2609,
+   2610,
+   2611,
+   2612,
+   3135,
+   3136
+  ],
+  "masters": [
+   "Vannaka"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "werewolves--canifis",
+   "werewolves--god-wars-dungeon-zamorak-area",
+   "werewolves--wilderness-god-wars-dungeon"
+  ]
+ },
+ {
+  "id": "wolves",
+  "name": "Wolves",
+  "monsterIds": [
+   115,
+   109,
+   4649,
+   4650,
+   4651,
+   13812,
+   9181,
+   3426,
+   13813,
+   647,
+   645,
+   232,
+   107,
+   108,
+   2491,
+   2490,
+   110,
+   106,
+   3912
+  ],
+  "masters": [
+   "Turael",
+   "Spria",
+   "Mazchna"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "wolves--stronghold-of-security-vault-of-war",
+   "wolves--white-wolf-mountain",
+   "wolves--feldip-hills"
   ]
  },
  {
@@ -1156,7 +4133,11 @@
    13032
   ],
   "masters": [
-   "Chaeldar"
+   "Chaeldar",
+   "Konar",
+   "Nieve",
+   "Duradel",
+   "Mortimer"
   ],
   "requiredItems": [],
   "recommendedSupplies": [],
@@ -1167,6 +4148,199 @@
    "wyrms--wyrmscraig-cavern",
    "wyrms--charred-dungeon-lava-strykewyrms",
    "wyrms--neypotzli-earthbound-cavern-wyrmlings"
+  ]
+ },
+ {
+  "id": "zombies",
+  "name": "Zombies",
+  "monsterIds": [
+   12730,
+   12735,
+   14135,
+   14136,
+   12720,
+   12725,
+   14113,
+   14114,
+   14115,
+   14116,
+   14117,
+   14118,
+   14119,
+   14120,
+   14121,
+   14122,
+   2993,
+   2992,
+   8058,
+   8059,
+   64,
+   65,
+   66,
+   67,
+   68,
+   7486,
+   7485,
+   7488,
+   7487,
+   3980,
+   6741,
+   8069,
+   8067,
+   8068,
+   2501,
+   2502,
+   2503,
+   2504,
+   2505,
+   2506,
+   2507,
+   2508,
+   2509,
+   6465,
+   6449,
+   6450,
+   6451,
+   6452,
+   6453,
+   6454,
+   6455,
+   6456,
+   6457,
+   6458,
+   6459,
+   6466,
+   6460,
+   6461,
+   6462,
+   6463,
+   6464,
+   5647,
+   45,
+   46,
+   47,
+   48,
+   6596,
+   6597,
+   6598,
+   59,
+   60,
+   61,
+   62,
+   63,
+   880,
+   613,
+   614,
+   615,
+   616,
+   617,
+   618,
+   563,
+   575,
+   576,
+   577,
+   578,
+   579,
+   580,
+   581,
+   582,
+   584,
+   586,
+   565,
+   588,
+   590,
+   592,
+   593,
+   595,
+   597,
+   599,
+   567,
+   568,
+   569,
+   571,
+   572,
+   573,
+   574,
+   13489,
+   13490,
+   13492,
+   619,
+   620,
+   621,
+   622,
+   623,
+   624,
+   26,
+   38,
+   39,
+   40,
+   41,
+   27,
+   28,
+   29,
+   30,
+   31,
+   32,
+   34,
+   37,
+   42,
+   43,
+   44,
+   49,
+   50,
+   51,
+   52,
+   54,
+   55,
+   56,
+   57,
+   58
+  ],
+  "masters": [
+   "Krystilia",
+   "Turael",
+   "Spria",
+   "Mazchna"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [],
+  "locationIds": [
+   "zombies--stronghold-of-security-catacomb-of-famine",
+   "zombies--edgeville-dungeon",
+   "zombies--graveyard-of-shadows"
+  ]
+ },
+ {
+  "id": "zulrah",
+  "name": "Zulrah",
+  "monsterIds": [
+   2042,
+   2043,
+   2044
+  ],
+  "masters": [
+   "Konar",
+   "Nieve",
+   "Duradel"
+  ],
+  "requiredItems": [],
+  "recommendedSupplies": [
+   {
+    "name": "anti-venom",
+    "itemIds": [
+     12905,
+     12907,
+     12909,
+     12911,
+     12913,
+     12915,
+     12917,
+     12919
+    ]
+   }
+  ],
+  "locationIds": [
+   "zulrah--zul-andra-shrine"
   ]
  }
 ]

@@ -316,17 +316,55 @@ public class PrepModelTest
 		assertEquals(ItemID.SHARK, none.getItemId());
 	}
 
+	private static com.slayercompanion.data.ItemNeed itemNeed(String name, Integer... ids)
+	{
+		com.slayercompanion.data.ItemNeed n = new com.slayercompanion.data.ItemNeed();
+		n.setName(name);
+		n.setItemIds(java.util.Arrays.asList(ids));
+		return n;
+	}
+
 	@Test
-	public void taskSuppliesWinOverDerivedOnes()
+	public void taskSuppliesAddToFoodAndPrayer()
 	{
 		com.slayercompanion.data.SlayerTask t = Samples.fireGiants();
-		com.slayercompanion.data.ItemNeed shield = new com.slayercompanion.data.ItemNeed();
-		shield.setName("dragonfire protection");
-		shield.setItemIds(Collections.singletonList(1540));
-		t.setRecommendedSupplies(Collections.singletonList(shield));
+		t.setRecommendedSupplies(Collections.singletonList(itemNeed("icy breath protection shield", 2890, 9731)));
 		PrepModel m = PrepModel.build(Samples.task(t, 50, 50), Samples.fireGiant(), false, bankSeen(1),
 			Style.MELEE, Optional.empty(), Optional.empty(), false, NOW);
-		assertEquals(java.util.Arrays.asList("dragonfire protection"), bringNames(m));
+		assertEquals(java.util.Arrays.asList("Food: Shark", "Prayer potions", "icy breath protection shield"),
+			bringNames(m));
+	}
+
+	@Test
+	public void dragonTaskShowsOneDragonfireProtectionLine()
+	{
+		com.slayercompanion.data.Monster dragon = Samples.blackDragon();
+		// The task data also names it (no ids): still one line, using the shared list.
+		com.slayercompanion.data.SlayerTask t = Samples.fireGiants();
+		t.setRecommendedSupplies(Collections.singletonList(itemNeed("dragonfire protection")));
+		PrepModel missing = PrepModel.build(Samples.task(t, 50, 50), dragon, true, bankSeen(1),
+			Style.MELEE, Optional.empty(), Optional.empty(), false, NOW);
+		assertEquals(java.util.Arrays.asList("Food: Shark", "Dragonfire protection"), bringNames(missing));
+		assertEquals("Missing", missing.getBring().get(1).getStatus());
+		assertEquals("pictured as the best shield", ItemID.DRAGONFIRE_WARD, missing.getBring().get(1).getItemId());
+
+		// Any antifire satisfies it; so does a shield.
+		PrepModel potion = PrepModel.build(Samples.task(Samples.fireGiants(), 50, 50), dragon, true,
+			bank(ItemID.SHARK, 200, ItemID.EXTENDED_ANTIFIRE3, 4), Style.MELEE, Optional.empty(), Optional.empty(),
+			false, NOW);
+		PrepModel.BringLine line = potion.getBring().get(1);
+		assertEquals("Dragonfire protection", line.getName());
+		assertTrue(line.isHave());
+		assertEquals("4 in bank", line.getStatus());
+		assertEquals(ItemID.EXTENDED_ANTIFIRE3, line.getItemId());
+		assertTrue(PrepModel.build(Samples.task(Samples.fireGiants(), 50, 50), dragon, true,
+			bank(ItemID.ANTIDRAGON_SHIELD, 1), Style.MELEE, Optional.empty(), Optional.empty(), false, NOW)
+			.getBring().get(1).isHave());
+
+		// Wyverns and hydras are dragons in the data but don't breathe dragonfire.
+		dragon.setName("Spitting Wyvern");
+		assertFalse(bringNames(PrepModel.build(Samples.task(Samples.fireGiants(), 50, 50), dragon, true, bankSeen(1),
+			Style.MELEE, Optional.empty(), Optional.empty(), false, NOW)).contains("Dragonfire protection"));
 	}
 
 	private static PrepModel withUpgrade(com.slayercompanion.data.Equipment item, PrepModel.UpgradeFacts facts)

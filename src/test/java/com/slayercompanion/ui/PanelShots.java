@@ -164,6 +164,63 @@ public final class PanelShots
 				by == com.slayercompanion.locations.RankBy.FASTEST_XP ? "where-cannon-fastest.png"
 					: "where-cannon-profit.png"));
 		}
+
+		dragonShots(panel, dir, now);
+		panel.update(noBank, newTask("black-dragons", "Black dragons"), OnTaskModel.noTask());
+		shoot(panel, SlayerCompanionPanel.Tab.WHERE, new File(dir, "where-black-dragons.png"));
+	}
+
+	/**
+	 * Where to go for one of the tasks added beyond Chaeldar's list, ranked over its bundled spots with nothing
+	 * locked: 25k XP/hr at kill-speed 1.0, about 8 gp per XP, travel times rising down the list.
+	 */
+	private static WhereToGoModel newTask(String taskId, String name)
+	{
+		GameData data = GameData.load(GSON, "/com/slayercompanion");
+		java.util.List<com.slayercompanion.data.Location> spots = data.locations(taskId);
+		java.util.function.ToDoubleBiFunction<com.slayercompanion.data.Location, Boolean> xp = (l, cannon) ->
+			25_000 * (cannon ? l.getCannonSpeedFactor() : l.getKillSpeedFactor());
+		java.util.List<com.slayercompanion.locations.RankedLocation> ranked =
+			com.slayercompanion.locations.LocationRanker.rank(spots, Style.MELEE,
+				new net.runelite.api.coords.WorldPoint(3200, 3200, 0),
+				l -> Optional.empty(), Optional.empty(), l -> false,
+				l -> java.util.OptionalDouble.of(90 + 20 * spots.indexOf(l)),
+				com.slayercompanion.locations.RankBy.FASTEST_XP, true, 160,
+				xp, (l, cannon) -> xp.applyAsDouble(l, cannon) * 8.0);
+		return WhereToGoModel.build(ranked, null, name, Style.MELEE, com.slayercompanion.locations.RankBy.FASTEST_XP,
+			true, com.slayercompanion.session.CannonSetting.hint(com.slayercompanion.session.CannonSetting.Choice.AUTO,
+				com.slayercompanion.session.CannonOwnership.Source.BANK));
+	}
+
+	/**
+	 * Black dragons Prep tab with the real optimizer on bundled data. Without a super antifire the gear holds the
+	 * anti-dragon shield over the defender; with one the defender is back and the protection line is the potion.
+	 */
+	private static void dragonShots(SlayerCompanionPanel panel, File dir, Instant now) throws Exception
+	{
+		GameData data = GameData.load(GSON, "/com/slayercompanion");
+		GearOptimizer optimizer = new GearOptimizer(data.allEquipment());
+		Monster dragon = data.monster(252).orElseThrow(IllegalStateException::new);
+		CombatStats stats = new CombatStats(80, 85, 75, 80, 80, 85, 70, 80);
+		int[] gear = {4151, 12954, 11864, 10551, 1079, 6585, 7462, 11840, 2550, 1540};
+		for (boolean superAntifire : new boolean[]{false, true})
+		{
+			Map<Integer, Integer> bank = new HashMap<>();
+			for (int id : gear)
+			{
+				bank.put(id, 1);
+			}
+			bank.put(ItemID.SHARK, 300);
+			bank.put(superAntifire ? ItemID.SUPER_ANTIFIRE_POTION4 : ItemID.EXTENDED_ANTIFIRE4, 4);
+			OwnedItems owned = new OwnedItems();
+			owned.updateBank(bank, now.minus(Duration.ofMinutes(3)));
+			Optional<Loadout> best = optimizer.best(stats, Style.MELEE, dragon, true, owned);
+			PrepModel prep = PrepModel.build(Samples.task(Samples.blackDragons(), 120, 120), dragon, true, owned,
+				Style.MELEE, best, Optional.empty(), null, false, now, "Assumes Piety and a super combat");
+			panel.update(prep, WhereToGoModel.noTask(), OnTaskModel.noTask());
+			shoot(panel, SlayerCompanionPanel.Tab.PREP, new File(dir,
+				superAntifire ? "prep-dragon-super-antifire.png" : "prep-dragon-no-super-antifire.png"));
+		}
 	}
 
 	/**

@@ -61,6 +61,13 @@ public class GearOptimizer
 				pool.add(e);
 			}
 		}
+		if (owned.count(Dragonfire.ANTI_DRAGON_SHIELD.getItemId()) > 0
+			&& pool.stream().noneMatch(e -> e.getItemId() == Dragonfire.ANTI_DRAGON_SHIELD.getItemId()))
+		{
+			pool.add(Dragonfire.ANTI_DRAGON_SHIELD);
+		}
+		// Dragonfire without a super antifire: start in the best protecting shield and only swap to another one.
+		Equipment fireShield = Dragonfire.needsShield(m, owned) ? fireShield(pool) : null;
 		List<Map<String, Equipment>> seeds = new ArrayList<>();
 		seeds.add(Collections.emptyMap());
 		seeds.addAll(SetBonuses.ownedKits(style, pool));
@@ -69,9 +76,14 @@ public class GearOptimizer
 		double bestDps = -1;
 		for (Map<String, Equipment> seed : seeds)
 		{
-			for (boolean twoHanded : new boolean[]{false, true})
+			if (fireShield != null)
 			{
-				Loadout l = search(stats, style, m, onTask, pool, twoHanded, seed);
+				seed = new java.util.HashMap<>(seed);
+				seed.put("shield", fireShield);
+			}
+			for (boolean twoHanded : fireShield != null ? new boolean[]{false} : new boolean[]{false, true})
+			{
+				Loadout l = search(stats, style, m, onTask, pool, twoHanded, seed, fireShield != null);
 				if (l == null)
 				{
 					continue;
@@ -87,9 +99,29 @@ public class GearOptimizer
 		return Optional.of(best);
 	}
 
-	/** Greedy swaps from {@code seed} (a set to start in); null if the seed's weapon is the wrong hand count. */
+	/** First owned shield in {@link Dragonfire#SHIELDS} order (ward, dragonfire shield, wyvern, anti-dragon); null if none. */
+	private static Equipment fireShield(List<Equipment> pool)
+	{
+		for (int id : Dragonfire.SHIELDS)
+		{
+			for (Equipment e : pool)
+			{
+				if (e.getItemId() == id)
+				{
+					return e;
+				}
+			}
+		}
+		return null;
+	}
+
+	/**
+	 * Greedy swaps from {@code seed} (a set to start in); null if the seed's weapon is the wrong hand count.
+	 *
+	 * @param fireShieldOnly the shield slot may only hold a dragonfire shield
+	 */
 	private Loadout search(CombatStats stats, Style style, Monster m, boolean onTask, List<Equipment> pool, boolean twoHanded,
-		Map<String, Equipment> seed)
+		Map<String, Equipment> seed, boolean fireShieldOnly)
 	{
 		Loadout cur = new Loadout();
 		cur.setStyle(style);
@@ -130,7 +162,8 @@ public class GearOptimizer
 				}
 				for (Equipment e : pool)
 				{
-					if (!slot.equals(e.getSlot()) || ("ammo".equals(slot) && !ammoCompatible(cur.getBySlot().get("weapon"), e)))
+					if (!slot.equals(e.getSlot()) || ("ammo".equals(slot) && !ammoCompatible(cur.getBySlot().get("weapon"), e))
+						|| ("shield".equals(slot) && fireShieldOnly && !Dragonfire.SHIELDS.contains(e.getItemId())))
 					{
 						continue;
 					}
@@ -160,9 +193,18 @@ public class GearOptimizer
 		List<Equipment> ownedPool = ownedPool(owned);
 		Equipment bestItem = null;
 		double bestDps = baseDps;
+		// Gear held to a dragonfire shield stays that way: no other shields, no two-handers.
+		Equipment curShield = base.getBySlot().get("shield");
+		boolean fireLocked = Dragonfire.needsShield(m, owned) && curShield != null
+			&& Dragonfire.SHIELDS.contains(curShield.getItemId());
 		for (Equipment e : catalogue)
 		{
 			if (e.getSlot() == null || owned.count(e.getItemId()) > 0 || !meetsSkills(stats, e) || !meetsQuests(questsDone, e))
+			{
+				continue;
+			}
+			if (fireLocked && (("shield".equals(e.getSlot()) && !Dragonfire.SHIELDS.contains(e.getItemId()))
+				|| e.isTwoHanded()))
 			{
 				continue;
 			}

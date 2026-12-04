@@ -92,6 +92,38 @@ final class Samples
 		return new CurrentTask(t, remaining, initial, Optional.empty(), Optional.of("chaeldar"), 49);
 	}
 
+	static SlayerTask blackDragons()
+	{
+		SlayerTask t = new SlayerTask();
+		t.setId("black-dragons");
+		t.setName("Black dragons");
+		t.setMonsterIds(Arrays.asList(252, 7861));
+		return t;
+	}
+
+	/** Black dragon (Level 227), as in monsters.json: breathes dragonfire, max hit 21. */
+	static Monster blackDragon()
+	{
+		Monster m = new Monster();
+		m.setId(252);
+		m.setName("Black dragon (Level 227)");
+		m.setHitpoints(190);
+		m.setSlayerXp(190);
+		m.setMaxHit(21);
+		m.setDragon(true);
+		m.setDefenceLevel(200);
+		m.setMagicLevel(100);
+		m.setElementalWeakness("water");
+		m.setElementalWeaknessPercent(50);
+		m.setAttackStyles(Arrays.asList("slash", "dragonfire"));
+		Map<String, Integer> def = new HashMap<>();
+		def.put("stab", 0);
+		def.put("slash", 70);
+		def.put("crush", 70);
+		m.setDefensiveBonuses(def);
+		return m;
+	}
+
 	static Monster fireGiant()
 	{
 		Monster m = new Monster();

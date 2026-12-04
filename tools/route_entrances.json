@@ -29,5 +29,14 @@
   "Lizardman Caves": {"x": 1304, "y": 9944, "plane": 0},
   "Ungael": {"x": 2641, "y": 3697, "plane": 0},
   "Waterbirth Island Dungeon": {"x": 2519, "y": 3738, "plane": 0},
-  "Crash Site Cavern": {"x": 2436, "y": 3520, "plane": 0}
+  "Crash Site Cavern": {"x": 2436, "y": 3520, "plane": 0},
+  "Stronghold of Security": {"x": 3081, "y": 3421, "plane": 0},
+  "Taverley Dungeon (upper level": {"x": 2884, "y": 3397, "plane": 0},
+  "King Black Dragon Lair": {"x": 3069, "y": 3856, "plane": 0},
+  "Ancient Cavern": {"x": 2512, "y": 3508, "plane": 0},
+  "Sophanem Dungeon": {"x": 3315, "y": 2796, "plane": 0},
+  "Shade Catacombs": {"x": 3490, "y": 3317, "plane": 0},
+  "God Wars Dungeon (Bandos": {"x": 2864, "y": 5354, "plane": 2},
+  "God Wars Dungeon (Saradomin": {"x": 2912, "y": 5300, "plane": 2},
+  "Zul-Andra": {"x": 2213, "y": 3056, "plane": 0}
 }

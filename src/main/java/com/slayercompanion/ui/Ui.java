@@ -15,6 +15,8 @@ import java.awt.LayoutManager;
 import java.awt.RenderingHints;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.util.ArrayList;
+import java.util.List;
 import javax.swing.BorderFactory;
 import javax.swing.JComponent;
 import javax.swing.JLabel;
@@ -191,10 +193,25 @@ final class Ui
 	{
 		FontMetrics fm = new JLabel().getFontMetrics(font);
 		StringBuilder html = new StringBuilder(center ? "<html><center>" : "<html>");
-		StringBuilder line = new StringBuilder();
+		// A word too wide for the line ("Anti-dragon") may break after its hyphens. GLUE marks the pieces after
+		// the first, which join their line with no space.
+		final String glue = "\u0000";
+		List<String> words = new ArrayList<>();
 		for (String word : (text == null ? "" : text).split(" "))
 		{
-			String candidate = line.length() == 0 ? word : line + " " + word;
+			boolean first = true;
+			for (String piece : fm.stringWidth(word) > width ? word.split("(?<=-)(?=.)") : new String[]{word})
+			{
+				words.add(first ? piece : glue + piece);
+				first = false;
+			}
+		}
+		StringBuilder line = new StringBuilder();
+		for (String token : words)
+		{
+			boolean glued = token.startsWith(glue);
+			String word = glued ? token.substring(1) : token;
+			String candidate = line.length() == 0 ? word : line + (glued ? "" : " ") + word;
 			if (line.length() > 0 && fm.stringWidth(candidate) > width)
 			{
 				html.append(esc(line.toString())).append("<br>");

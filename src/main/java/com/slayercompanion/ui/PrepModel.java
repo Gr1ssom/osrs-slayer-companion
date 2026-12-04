@@ -4,6 +4,7 @@ import com.slayercompanion.data.Equipment;
 import com.slayercompanion.data.ItemNeed;
 import com.slayercompanion.data.Monster;
 import com.slayercompanion.data.SlayerTask;
+import com.slayercompanion.gear.Dragonfire;
 import com.slayercompanion.gear.GearOptimizer;
 import com.slayercompanion.gear.Loadout;
 import com.slayercompanion.gear.OwnedItems;
@@ -17,8 +18,10 @@ import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
@@ -232,15 +235,8 @@ public class PrepModel
 		List<BringLine> bring = new ArrayList<>();
 		List<Integer> bringIds = new ArrayList<>();
 		addBring(task.getRequiredItems(), owned, bring, highlight, bringIds);
-		if (task.getRecommendedSupplies().isEmpty())
-		{
-			addFood(owned, wilderness, bring, highlight, bringIds);
-			addBring(Supplies.derive(monster, hasSafespot), owned, bring, highlight, bringIds);
-		}
-		else
-		{
-			addBring(task.getRecommendedSupplies(), owned, bring, highlight, bringIds);
-		}
+		addFood(owned, wilderness, bring, highlight, bringIds);
+		addBring(supplies(task, monster, hasSafespot), owned, bring, highlight, bringIds);
 		Map<String, Integer> slotIds = new HashMap<>();
 
 		List<Slot> slots = new ArrayList<>();
@@ -335,6 +331,28 @@ public class PrepModel
 			setupIds.add(placeholder);
 			out.add(new BringLine(FOOD, "Missing", false, placeholder));
 		}
+	}
+
+	/**
+	 * Supplies after the food: derived ones (antipoison, prayer), then the task's own, then dragonfire protection
+	 * for dragons that breathe it. Task data adds to the derived list rather than replacing it; a task entry named
+	 * "Dragonfire protection" is expanded to the shared {@link Dragonfire#ALL} list. Each name is listed once.
+	 */
+	static List<ItemNeed> supplies(SlayerTask task, Monster monster, boolean hasSafespot)
+	{
+		List<ItemNeed> all = new ArrayList<>(Supplies.derive(monster, hasSafespot));
+		all.addAll(task.getRecommendedSupplies());
+		if (Dragonfire.breathes(monster))
+		{
+			all.add(Supplies.need(Dragonfire.NEED_NAME, Dragonfire.ALL));
+		}
+		Map<String, ItemNeed> byName = new LinkedHashMap<>();
+		for (ItemNeed n : all)
+		{
+			ItemNeed need = Dragonfire.isNeed(n.getName()) ? Supplies.need(Dragonfire.NEED_NAME, Dragonfire.ALL) : n;
+			byName.putIfAbsent(need.getName().toLowerCase(Locale.ROOT), need);
+		}
+		return new ArrayList<>(byName.values());
 	}
 
 	private static void addBring(List<ItemNeed> needs, OwnedItems owned, List<BringLine> out, Set<Integer> highlight,
