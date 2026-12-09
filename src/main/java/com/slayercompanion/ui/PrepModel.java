@@ -30,6 +30,8 @@ import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.function.ToIntFunction;
 import lombok.Value;
+import lombok.With;
+import com.slayercompanion.inventory.InventoryPlan;
 
 /** What the Prep tab shows, built from domain objects on the client thread. */
 @Value
@@ -146,11 +148,14 @@ public class PrepModel
 	String footer;
 	/** "Assumes Piety and a super combat" under the gear list; null when no gear is listed. */
 	String boostNote;
+	/** Suggested 28-slot inventory; null until the bank and best gear are known. Set with {@link #withInventory}. */
+	@With
+	InventoryPlan inventory;
 
 	public static PrepModel noTask()
 	{
 		return new PrepModel(true, NO_TASK, null, null, Collections.emptyList(), Collections.emptyList(), true,
-			Collections.emptyList(), Style.MELEE, Collections.emptyList(), null, false, null, 0, 0, null, null, Collections.emptyList(), false, Collections.emptySet(), new int[0], null, null);
+			Collections.emptyList(), Style.MELEE, Collections.emptyList(), null, false, null, 0, 0, null, null, Collections.emptyList(), false, Collections.emptySet(), new int[0], null, null, null);
 	}
 
 	public String getSetupButtonText()
@@ -287,7 +292,7 @@ public class PrepModel
 			upgrade.isPresent() && facts != null && facts.getPrice() <= 0 ? upgrade.get().getItem().getSource() : null,
 			upgrade.isPresent() && facts != null ? needs(upgrade.get().getItem(), facts) : Collections.emptyList(),
 			highlighting, Collections.unmodifiableSet(highlight), SetupLayout.build(slotIds, bringIds), footer,
-			slots.isEmpty() ? null : boostNote);
+			slots.isEmpty() ? null : boostNote, null);
 	}
 
 	static String cost(long price)
@@ -340,7 +345,7 @@ public class PrepModel
 	 * for dragons that breathe it. Task data adds to the derived list rather than replacing it; a task entry named
 	 * "Dragonfire protection" is expanded to the shared {@link Dragonfire#ALL} list. Each name is listed once.
 	 */
-	static List<ItemNeed> supplies(SlayerTask task, Monster monster, boolean hasSafespot)
+	public static List<ItemNeed> supplies(SlayerTask task, Monster monster, boolean hasSafespot)
 	{
 		List<ItemNeed> all = new ArrayList<>(Supplies.derive(monster, hasSafespot));
 		all.addAll(task.getRecommendedSupplies());

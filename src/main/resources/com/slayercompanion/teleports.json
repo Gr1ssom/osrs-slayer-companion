@@ -1,0 +1,27 @@
+[
+  {"name": "Varrock Teleport", "x": 3213, "y": 3424, "magicLevel": 25, "runes": {"563": 1, "556": 3, "554": 1}, "itemIds": [8007]},
+  {"name": "Lumbridge Teleport", "x": 3222, "y": 3218, "magicLevel": 31, "runes": {"563": 1, "556": 3, "557": 1}, "itemIds": [8008]},
+  {"name": "Falador Teleport", "x": 2965, "y": 3379, "magicLevel": 37, "runes": {"563": 1, "556": 3, "555": 1}, "itemIds": [8009]},
+  {"name": "Camelot Teleport", "x": 2757, "y": 3478, "magicLevel": 45, "runes": {"563": 1, "556": 5}, "itemIds": [8010]},
+  {"name": "Ardougne Teleport", "x": 2662, "y": 3305, "magicLevel": 51, "quests": ["PLAGUE_CITY"], "runes": {"563": 2, "555": 2}, "itemIds": [8011]},
+  {"name": "Trollheim Teleport", "x": 2891, "y": 3678, "magicLevel": 61, "quests": ["EADGARS_RUSE"], "runes": {"563": 2, "554": 2}},
+  {"name": "Kourend Castle Teleport", "x": 1643, "y": 3673, "magicLevel": 69, "quests": ["CLIENT_OF_KOUREND"], "runes": {"563": 2, "566": 2, "555": 4, "554": 5}, "itemIds": [28790]},
+
+  {"name": "Slayer ring: Slayer Tower", "x": 3422, "y": 3537, "itemIds": [11866, 11867, 11868, 11869, 11870, 11871, 11872, 11873, 21268]},
+  {"name": "Slayer ring: Fremennik Slayer Dungeon", "x": 2797, "y": 3615, "itemIds": [11866, 11867, 11868, 11869, 11870, 11871, 11872, 11873, 21268]},
+  {"name": "Slayer ring: Stronghold Slayer Cave", "x": 2433, "y": 3421, "itemIds": [11866, 11867, 11868, 11869, 11870, 11871, 11872, 11873, 21268]},
+
+  {"name": "Games necklace: Burthorpe", "x": 2898, "y": 3553, "itemIds": [3853, 3855, 3857, 3859, 3861, 3863, 3865, 3867]},
+  {"name": "Games necklace: Barbarian Outpost", "x": 2520, "y": 3571, "itemIds": [3853, 3855, 3857, 3859, 3861, 3863, 3865, 3867]},
+  {"name": "Games necklace: Wintertodt Camp", "x": 1624, "y": 3938, "itemIds": [3853, 3855, 3857, 3859, 3861, 3863, 3865, 3867]},
+
+  {"name": "Ring of dueling: Castle Wars", "x": 2440, "y": 3090, "itemIds": [2552, 2554, 2556, 2558, 2560, 2562, 2564, 2566]},
+  {"name": "Ring of dueling: Ferox Enclave", "x": 3151, "y": 3635, "itemIds": [2552, 2554, 2556, 2558, 2560, 2562, 2564, 2566]},
+
+  {"name": "Amulet of glory: Edgeville", "x": 3087, "y": 3496, "itemIds": [1706, 1708, 1710, 1712, 11976, 11978, 19707]},
+  {"name": "Amulet of glory: Karamja", "x": 2918, "y": 3176, "itemIds": [1706, 1708, 1710, 1712, 11976, 11978, 19707]},
+  {"name": "Amulet of glory: Draynor Village", "x": 3105, "y": 3251, "itemIds": [1706, 1708, 1710, 1712, 11976, 11978, 19707]},
+  {"name": "Amulet of glory: Al Kharid", "x": 3293, "y": 3163, "itemIds": [1706, 1708, 1710, 1712, 11976, 11978, 19707]},
+
+  {"name": "Ectophial", "x": 3660, "y": 3524, "quests": ["GHOSTS_AHOY"], "itemIds": [4251]}
+]

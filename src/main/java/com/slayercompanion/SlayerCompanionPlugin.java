@@ -14,6 +14,10 @@ import com.slayercompanion.gear.GearOptimizer;
 import com.slayercompanion.gear.Loadout;
 import com.slayercompanion.gear.OwnedItems;
 import com.slayercompanion.gear.Style;
+import com.slayercompanion.inventory.InventoryPlan;
+import com.slayercompanion.inventory.InventoryPlanner;
+import com.slayercompanion.inventory.Teleport;
+import com.slayercompanion.inventory.Teleports;
 import com.slayercompanion.integration.ShortestPath;
 import com.slayercompanion.integration.TravelTimes;
 import com.slayercompanion.locations.Estimates;
@@ -179,7 +183,9 @@ public class SlayerCompanionPlugin extends Plugin
 
 	private GameData data;
 	private GearOptimizer optimizer;
+	/** Quests worth asking the client about: gear requirements and teleports (locations add their own). */
 	private Set<String> equipmentQuests;
+	private List<Teleport> teleports;
 	private TaskTracker tracker;
 	private TaskSession session;
 	private OwnedItems owned;
@@ -261,6 +267,8 @@ public class SlayerCompanionPlugin extends Plugin
 		data = GameData.load(gson, "/com/slayercompanion");
 		optimizer = new GearOptimizer(data.allEquipment());
 		equipmentQuests = new HashSet<>();
+		teleports = Teleports.load(gson);
+		teleports.forEach(t -> equipmentQuests.addAll(t.getQuests()));
 		catalogueIds = new HashSet<>();
 		for (Equipment e : data.allEquipment())
 		{
@@ -1002,9 +1010,37 @@ public class SlayerCompanionPlugin extends Plugin
 		prepModel = PrepModel.build(c, selectedMonster, safespot, owned, style, best, upgrade, upgradeFacts,
 			highlighting, Instant.now(), Boosts.note(stats, style),
 			selectedLocation != null && selectedLocation.isWilderness());
+		if (best.isPresent() && selectedLocation != null)
+		{
+			prepModel = prepModel.withInventory(inventoryPlan(c, stats, questsDone, best.get(), safespot));
+		}
 		showSetupInBank();
 		whereModel = WhereToGoModel.build(ranked, selectedId, task.getName(), style, rankBy(), useCannon(),
 			cannonHint());
+	}
+
+	/** Suggested inventory for the selected spot, from the best gear, levels, quests and bank. */
+	private InventoryPlan inventoryPlan(CurrentTask c, CombatStats stats, Set<String> questsDone, Loadout best,
+		boolean safespot)
+	{
+		boolean cannonHere = useCannon();
+		double kph = Estimates.killsPerHour(DpsCalculator.dps(stats, best, selectedMonster, true), selectedMonster,
+			selectedLocation, cannonHere, safespotting(selectedLocation));
+		return InventoryPlanner.plan(InventoryPlanner.Request.builder()
+			.location(selectedLocation)
+			.monster(selectedMonster)
+			.loadout(best)
+			.stats(stats)
+			.questDone(questsDone::contains)
+			.owned(owned)
+			.teleports(teleports)
+			.requiredItems(c.getTask().getRequiredItems())
+			.supplies(PrepModel.supplies(c.getTask(), selectedMonster, safespot))
+			.killsLeft(c.getRemaining())
+			.killsPerHour(kph)
+			.useCannon(cannonHere)
+			.wilderness(selectedLocation.isWilderness())
+			.build());
 	}
 
 	/** Bank Tags tab when available, else the highlight overlay. */
