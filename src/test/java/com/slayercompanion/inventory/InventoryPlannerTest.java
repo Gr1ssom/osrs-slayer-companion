@@ -102,10 +102,11 @@ public class InventoryPlannerTest
 	@Test
 	public void ownedJewelleryWorksWithoutAnyMagicLevel()
 	{
-		Location tower = spot("Slayer Tower", 3428, 3543);
-		InventoryPlan p = InventoryPlanner.plan(request(tower, stats(1, 70), Set.of(), bank(ItemID.SLAYER_RING_8, 1)).build());
+		// The Stronghold Slayer Cave teleport has no quest requirement.
+		Location stronghold = spot("Stronghold Slayer Cave", 2431, 3425);
+		InventoryPlan p = InventoryPlanner.plan(request(stronghold, stats(1, 70), Set.of(), bank(ItemID.SLAYER_RING_8, 1)).build());
 		InventoryPlan.Line l = p.getLines().get(0);
-		assertEquals("Slayer ring: Slayer Tower", l.getLabel());
+		assertEquals("Slayer ring: Stronghold Slayer Cave", l.getLabel());
 		assertEquals(1, l.getSlots());
 		assertTrue(l.isHave());
 	}
@@ -117,6 +118,36 @@ public class InventoryPlannerTest
 		InventoryPlan p = InventoryPlanner.plan(request(spot("Camelot", 2757, 3478), stats(50, 70), Set.of(), owned).build());
 		InventoryPlan.Line l = line(p, "Camelot Teleport runes").get();
 		assertEquals(1, l.getSlots());
+	}
+
+	@Test
+	public void dungeonLandingTeleportsCompareByTheSurfaceAboveThem()
+	{
+		// The wiki gives the Fremennik Slayer Dungeon ring teleport inside the dungeon (2802, 9999).
+		Location dungeon = spot("Fremennik Slayer Dungeon", 2806, 10002);
+		InventoryPlan p = InventoryPlanner.plan(request(dungeon, stats(1, 70), Set.of(), bank(ItemID.SLAYER_RING_8, 1)).build());
+		assertEquals("Slayer ring: Fremennik Slayer Dungeon", p.getLines().get(0).getLabel());
+		assertTrue(p.getLines().get(0).getReason(), p.getLines().get(0).getReason().contains("~4 tiles"));
+	}
+
+	@Test
+	public void slayerTowerRingTeleportNeedsPriestInPeril()
+	{
+		Location tower = spot("Slayer Tower", 3428, 3543);
+		OwnedItems ring = bank(ItemID.SLAYER_RING_8, 1);
+		assertFalse(InventoryPlanner.plan(request(tower, stats(1, 70), Set.of(), ring).build()).getLines().stream()
+			.anyMatch(l -> l.getLabel().equals("Slayer ring: Slayer Tower")));
+		assertEquals("Slayer ring: Slayer Tower", InventoryPlanner.plan(request(tower, stats(1, 70),
+			Set.of(Quest.PRIEST_IN_PERIL.name()), ring).build()).getLines().get(0).getLabel());
+	}
+
+	@Test
+	public void kourendCastleTeleportUsesItsCurrentLevelAndRunes()
+	{
+		// Changed in January 2024: level 69 -> 48, runes 2 law, 1 water, 1 fire.
+		Teleport k = TELEPORTS.stream().filter(t -> t.getName().startsWith("Kourend")).findFirst().get();
+		assertEquals(48, k.getMagicLevel());
+		assertEquals(Map.of(ItemID.LAWRUNE, 2, ItemID.WATERRUNE, 1, ItemID.FIRERUNE, 1), k.getRunes());
 	}
 
 	@Test
@@ -239,7 +270,8 @@ public class InventoryPlannerTest
 		for (Teleport t : TELEPORTS)
 		{
 			t.getQuests().forEach(Quest::valueOf); // throws if not a RuneLite Quest constant
-			assertTrue(t.getName(), t.getY() < Teleports.SURFACE_MAX_Y);
+			assertTrue(t.getName() + " lands somewhere that maps to the surface",
+				Teleports.surfaceOf(t.getX(), t.getY()).isPresent());
 			assertTrue(t.getName(), t.isSpell() || !t.getItemIds().isEmpty());
 		}
 	}
