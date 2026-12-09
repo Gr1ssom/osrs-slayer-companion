@@ -72,23 +72,33 @@ public class GearOptimizer
 		seeds.add(Collections.emptyMap());
 		seeds.addAll(SetBonuses.ownedKits(style, pool));
 		// Shield vs two-hander interact, so search each family separately; keep the best over every start.
+		// With a dragonfire shield to wear, the one-handed family keeps it on and the two-handed family can't.
 		Loadout best = null;
 		double bestDps = -1;
-		for (Map<String, Equipment> seed : seeds)
+		Loadout shielded = null;
+		double shieldedDps = -1;
+		for (Map<String, Equipment> kit : seeds)
 		{
-			if (fireShield != null)
+			for (boolean twoHanded : new boolean[]{false, true})
 			{
-				seed = new java.util.HashMap<>(seed);
-				seed.put("shield", fireShield);
-			}
-			for (boolean twoHanded : fireShield != null ? new boolean[]{false} : new boolean[]{false, true})
-			{
-				Loadout l = search(stats, style, m, onTask, pool, twoHanded, seed, fireShield != null);
+				boolean lockShield = fireShield != null && !twoHanded;
+				Map<String, Equipment> seed = kit;
+				if (lockShield)
+				{
+					seed = new java.util.HashMap<>(kit);
+					seed.put("shield", fireShield);
+				}
+				Loadout l = search(stats, style, m, onTask, pool, twoHanded, seed, lockShield);
 				if (l == null)
 				{
 					continue;
 				}
 				double d = tune(stats, l, m, onTask);
+				if (lockShield && l.getBySlot().get("weapon") != null && (shielded == null || d > shieldedDps + 1e-9))
+				{
+					shielded = l;
+					shieldedDps = d;
+				}
 				if (best == null || d > bestDps + 1e-9)
 				{
 					best = l;
@@ -96,7 +106,9 @@ public class GearOptimizer
 				}
 			}
 		}
-		return Optional.of(best);
+		// Dragonfire protection beats damage, but only when a weapon fits beside the shield: every bow is
+		// two-handed, so a bow-only ranger would otherwise be told to bring no weapon at all.
+		return Optional.of(shielded != null ? shielded : best);
 	}
 
 	/** First owned shield in {@link Dragonfire#SHIELDS} order (ward, dragonfire shield, wyvern, anti-dragon); null if none. */

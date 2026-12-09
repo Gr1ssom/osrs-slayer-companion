@@ -229,10 +229,14 @@ public class SlayerCompanionPlugin extends Plugin
 	private ExecutorService gearExecutor;
 	/** Bumped on shutdown so results from a previous run are dropped. */
 	private int gearGeneration;
-	private final Map<Integer, Optional<Loadout>> bestByMonster = new HashMap<>();
-	private final Map<Integer, String> bestKeyByMonster = new HashMap<>();
-	private final Map<Integer, Optional<GearOptimizer.Upgrade>> upgradeByMonster = new HashMap<>();
-	private final Map<Integer, String> upgradeKeyByMonster = new HashMap<>();
+	/*
+	 * Keyed by "monsterId:style" ({@link #gearSlot}), so switching style never shows another style's gear while the
+	 * new search runs; switching back to a style already searched is instant.
+	 */
+	private final Map<String, Optional<Loadout>> bestByMonster = new HashMap<>();
+	private final Map<String, String> bestKeyByMonster = new HashMap<>();
+	private final Map<String, Optional<GearOptimizer.Upgrade>> upgradeByMonster = new HashMap<>();
+	private final Map<String, String> upgradeKeyByMonster = new HashMap<>();
 	private final Set<String> pendingGearJobs = new HashSet<>();
 	private OwnedItems gearSnapshot;
 	private String gearSnapshotKey;
@@ -1033,7 +1037,7 @@ public class SlayerCompanionPlugin extends Plugin
 		{
 			return Optional.empty();
 		}
-		int id = m.getId();
+		String id = gearSlot(m);
 		if (!key.equals(bestKeyByMonster.get(id)))
 		{
 			Style s = style;
@@ -1050,7 +1054,7 @@ public class SlayerCompanionPlugin extends Plugin
 	/** Latest biggest upgrade for the monster; computed once best gear for the current key is known. */
 	private Optional<GearOptimizer.Upgrade> upgrade(CombatStats stats, Set<String> questsDone, Monster m, String key)
 	{
-		int id = m.getId();
+		String id = gearSlot(m);
 		Optional<Loadout> best = bestByMonster.getOrDefault(id, Optional.empty());
 		if (owned.bankSeen() && best.isPresent() && key.equals(bestKeyByMonster.get(id))
 			&& !key.equals(upgradeKeyByMonster.get(id)))
@@ -1065,6 +1069,12 @@ public class SlayerCompanionPlugin extends Plugin
 				});
 		}
 		return upgradeByMonster.getOrDefault(id, Optional.empty());
+	}
+
+	/** Cache key for gear results: one entry per monster per combat style. */
+	private String gearSlot(Monster m)
+	{
+		return m.getId() + ":" + style;
 	}
 
 	/** Runs a gear search off the client thread on a snapshot of owned items; the result is applied on the client thread. */

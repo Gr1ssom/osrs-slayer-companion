@@ -535,6 +535,35 @@ public class GearOptimizerTest
 	}
 
 	@Test
+	public void dragonTaskWithOnlyABowStillRecommendsTheBow()
+	{
+		// Every bow is two-handed, so forcing the anti-dragon shield used to leave Ranged with no weapon at all.
+		Equipment bow = item(1, "Magic shortbow", "weapon", "Bow", 4, true, "ranged", 60);
+		Equipment arrows = item(3, "Rune arrow (Unpoisoned)", "ammo", "", 0, false, "ranged_str", 49);
+		GearOptimizer g = new GearOptimizer(List.of(bow, arrows));
+		Monster dragon = blackDragon();
+		Loadout l = g.best(stats(99), Style.RANGED, dragon, false, owned(List.of(bow, arrows), ANTI_DRAGON_SHIELD)).get();
+		assertEquals("Magic shortbow", l.getBySlot().get("weapon").getName());
+		assertEquals("Rune arrow (Unpoisoned)", l.getBySlot().get("ammo").getName());
+		assertFalse("a bow can't be worn with a shield", l.getBySlot().containsKey("shield"));
+	}
+
+	@Test
+	public void dragonTaskPrefersAOneHandedWeaponThatKeepsTheShield()
+	{
+		// A crossbow fits with the anti-dragon shield, so protection wins over the bow's extra damage.
+		Equipment bow = item(1, "Magic shortbow", "weapon", "Bow", 4, true, "ranged", 60);
+		Equipment xbow = item(2, "Rune crossbow", "weapon", "Crossbow", 6, false, "ranged", 90);
+		Equipment arrows = item(3, "Rune arrow (Unpoisoned)", "ammo", "", 0, false, "ranged_str", 49);
+		Equipment bolts = item(4, "Runite bolts", "ammo", "", 0, false, "ranged_str", 115);
+		GearOptimizer g = new GearOptimizer(List.of(bow, xbow, arrows, bolts));
+		Loadout l = g.best(stats(99), Style.RANGED, blackDragon(), false,
+			owned(List.of(bow, xbow, arrows, bolts), ANTI_DRAGON_SHIELD)).get();
+		assertEquals("Rune crossbow", l.getBySlot().get("weapon").getName());
+		assertEquals("Anti-dragon shield", l.getBySlot().get("shield").getName());
+	}
+
+	@Test
 	public void superAntifireLeavesTheShieldSlotFree()
 	{
 		GearOptimizer g = new GearOptimizer(List.of(WHIP, DEFENDER));

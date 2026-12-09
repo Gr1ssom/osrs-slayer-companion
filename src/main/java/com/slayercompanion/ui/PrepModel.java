@@ -37,6 +37,8 @@ public class PrepModel
 {
 	static final String NO_TASK = "No slayer task";
 	static final String OPEN_BANK = "Open your bank to load gear";
+	/** The bank has been read but the background gear search for this monster and style hasn't finished yet. */
+	static final String FINDING_GEAR = "Working out your best gear…";
 	static final String UNTRADEABLE = "Untradeable";
 	static final String NO_REQUIREMENTS = "No requirements";
 	static final String FOOD = "Food";
@@ -240,7 +242,7 @@ public class PrepModel
 		Map<String, Integer> slotIds = new HashMap<>();
 
 		List<Slot> slots = new ArrayList<>();
-		String gearMessage = owned.bankSeen() ? null : OPEN_BANK;
+		String gearMessage = !owned.bankSeen() ? OPEN_BANK : monster != null && !best.isPresent() ? FINDING_GEAR : null;
 		boolean gearWarning = false;
 		if (best.isPresent() && monster != null && WeaponEffects.isImmune(best.get(), monster))
 		{

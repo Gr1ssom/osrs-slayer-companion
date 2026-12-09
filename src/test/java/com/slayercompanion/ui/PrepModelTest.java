@@ -187,6 +187,19 @@ public class PrepModelTest
 	}
 
 	@Test
+	public void bankSeenButGearNotReadySaysSoInsteadOfShowingNothing()
+	{
+		// Right after a style switch the search runs in the background; a blank section looks broken.
+		OwnedItems owned = new OwnedItems();
+		owned.updateBank(Collections.singletonMap(Samples.WHIP, 1), NOW);
+		PrepModel m = PrepModel.build(Samples.task(Samples.fireGiants(), 142, 142), Samples.fireGiant(), true,
+			owned, Style.RANGED, Optional.empty(), Optional.empty(), false, NOW);
+		assertTrue(m.getSlots().isEmpty());
+		assertEquals(PrepModel.FINDING_GEAR, m.getGearMessage());
+		assertFalse(m.isGearWarning());
+	}
+
+	@Test
 	public void setupButtonTogglesLabel()
 	{
 		PrepModel off = PrepModel.build(Samples.task(Samples.fireGiants(), 142, 142), Samples.fireGiant(), true,
