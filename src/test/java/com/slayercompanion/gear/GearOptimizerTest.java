@@ -535,6 +535,23 @@ public class GearOptimizerTest
 	}
 
 	@Test
+	public void upgradeNeverSuggestsGearYouCantKeep()
+	{
+		// Gauntlet-only and Deadman variants are stronger on paper but can't be used in the normal game.
+		Equipment gauntlet = eq(9001, "Corrupted halberd (perfected)", "weapon", 4, "slash", 200, "str", 200, null);
+		Equipment deadman = eq(9002, "Voidwaker (Deadman)", "weapon", 4, "slash", 180, "str", 180, null);
+		Equipment real = eq(9003, "Blade of saeldor (c)", "weapon", 4, "slash", 120, "str", 110, null);
+		GearOptimizer g = new GearOptimizer(List.of(SCIM, gauntlet, deadman, real));
+		Loadout cur = g.best(stats(99), Style.MELEE, giant(), false, owned(SCIM)).get();
+		Optional<GearOptimizer.Upgrade> u = g.biggestUpgrade(stats(99), new HashSet<>(), cur, giant(), false, owned(SCIM));
+		assertEquals("Blade of saeldor (c)", u.get().getItem().getName());
+
+		assertFalse(GearOptimizer.obtainable(gauntlet));
+		assertFalse(GearOptimizer.obtainable(eq(9004, "Crystal bow (historical) (Full)", "weapon", 4, "slash", 1, "str", 1, null)));
+		assertTrue("ordinary variant tags are kept", GearOptimizer.obtainable(eq(9005, "Abyssal tentacle (or)", "weapon", 4, "slash", 1, "str", 1, null)));
+	}
+
+	@Test
 	public void superAntifireLeavesTheShieldSlotFree()
 	{
 		GearOptimizer g = new GearOptimizer(List.of(WHIP, DEFENDER));

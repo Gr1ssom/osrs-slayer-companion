@@ -31,6 +31,13 @@ public class GearOptimizer
 	/** Wiki: Magic Dart needs 50 Magic and 55 Slayer, and a staff from {@link WeaponEffects#canCastMagicDart}. */
 	private static final int MAGIC_DART_MAGIC = 50;
 	private static final int MAGIC_DART_SLAYER = 55;
+	/**
+	 * Name tags of variants a player can't get or keep in the normal game: Gauntlet gear (basic / attuned / perfected)
+	 * vanishes on leaving, Deadman variants exist only on Deadman worlds, and historical versions were replaced.
+	 */
+	private static final Set<String> UNOBTAINABLE_TAGS = Set.of("basic", "attuned", "perfected", "deadman",
+		"deadman mode", "historical");
+	private static final java.util.regex.Pattern TAG = java.util.regex.Pattern.compile("\\(([^)]*)\\)");
 
 	@Value
 	@AllArgsConstructor
@@ -199,7 +206,8 @@ public class GearOptimizer
 			&& Dragonfire.SHIELDS.contains(curShield.getItemId());
 		for (Equipment e : catalogue)
 		{
-			if (e.getSlot() == null || owned.count(e.getItemId()) > 0 || !meetsSkills(stats, e) || !meetsQuests(questsDone, e))
+			if (e.getSlot() == null || owned.count(e.getItemId()) > 0 || !meetsSkills(stats, e) || !meetsQuests(questsDone, e)
+				|| !obtainable(e))
 			{
 				continue;
 			}
@@ -248,6 +256,24 @@ public class GearOptimizer
 		// Both sides use the same assumed prayer and potion, so this is the gain the item gives a boosted player.
 		double gain = baseDps <= 0 ? 100.0 : (bestDps - baseDps) / baseDps * 100.0;
 		return Optional.of(new Upgrade(bestItem, gain));
+	}
+
+	/** False for variants no normal-game player can work towards ({@link #UNOBTAINABLE_TAGS}). */
+	static boolean obtainable(Equipment e)
+	{
+		if (e.getName() == null)
+		{
+			return true;
+		}
+		java.util.regex.Matcher m = TAG.matcher(e.getName());
+		while (m.find())
+		{
+			if (UNOBTAINABLE_TAGS.contains(m.group(1).trim().toLowerCase(Locale.ROOT)))
+			{
+				return false;
+			}
+		}
+		return true;
 	}
 
 	// ---- helpers ----
