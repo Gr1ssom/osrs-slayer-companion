@@ -14,6 +14,25 @@ public class SetupLayoutTest
 	private static final int E = SetupLayout.EMPTY;
 
 	@Test
+	public void appendContinuesAfterTheBringItems()
+	{
+		int[] base = SetupLayout.build(Collections.singletonMap("weapon", 5), java.util.List.of(20, 21));
+		int[] withInv = SetupLayout.append(base, java.util.List.of(21, 30, 31));
+		// Bring row starts at row 6 (index 48): 20, 21 already there; 21 isn't repeated; 30, 31 follow.
+		assertArrayEquals(new int[]{20, 21, 30, 31}, java.util.Arrays.copyOfRange(withInv, 48, 52));
+		assertEquals(52, withInv.length);
+	}
+
+	@Test
+	public void appendStartsTheBringRowWhenOnlyGearIsPlaced()
+	{
+		int[] doll = SetupLayout.build(Collections.singletonMap("weapon", 5), Collections.emptyList());
+		int[] withInv = SetupLayout.append(doll, java.util.List.of(30));
+		assertEquals(30, withInv[48]);
+		assertArrayEquals(new int[]{30}, SetupLayout.append(new int[0], java.util.List.of(30)));
+	}
+
+	@Test
 	public void paperDollMatchesEquipmentScreen()
 	{
 		Map<String, Integer> slots = new LinkedHashMap<>();
