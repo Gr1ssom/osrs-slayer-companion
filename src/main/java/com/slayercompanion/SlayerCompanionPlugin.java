@@ -1012,7 +1012,7 @@ public class SlayerCompanionPlugin extends Plugin
 			selectedLocation != null && selectedLocation.isWilderness());
 		if (best.isPresent() && selectedLocation != null)
 		{
-			prepModel = prepModel.withInventory(inventoryPlan(c, stats, questsDone, best.get(), safespot));
+			prepModel = prepModel.withSuggestedInventory(inventoryPlan(c, stats, questsDone, best.get(), safespot));
 		}
 		showSetupInBank();
 		whereModel = WhereToGoModel.build(ranked, selectedId, task.getName(), style, rankBy(), useCannon(),

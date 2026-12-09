@@ -160,7 +160,7 @@ public final class PanelShots
 				.supplies(PrepModel.supplies(task.getTask(), Samples.fireGiant(), false))
 				.killsLeft(87).killsPerHour(140).build());
 		panel.update(PrepModel.build(task, Samples.fireGiant(), true, invBank, Style.MELEE,
-			Optional.of(Samples.meleeLoadout()), Optional.empty(), false, now).withInventory(plan), where, onTask);
+			Optional.of(Samples.meleeLoadout()), Optional.empty(), false, now).withSuggestedInventory(plan), where, onTask);
 		shoot(panel, SlayerCompanionPanel.Tab.PREP, new File(dir, "prep-inventory.png"));
 
 		PrepModel shown = PrepModel.build(task, Samples.fireGiant(), true, owned, Style.MELEE,

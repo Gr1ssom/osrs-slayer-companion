@@ -142,20 +142,43 @@ public class PrepModel
 	List<Need> upgradeNeeds;
 	/** "Show setup in bank" is on (bank tab, or the highlight overlay when Bank Tags is unavailable). */
 	boolean highlighting;
+	@With(lombok.AccessLevel.PRIVATE)
 	Set<Integer> highlightIds;
 	/** {@link SetupLayout} of the recommended gear and bring items, for the bank tab. */
+	@With(lombok.AccessLevel.PRIVATE)
 	int[] setupLayout;
 	String footer;
 	/** "Assumes Piety and a super combat" under the gear list; null when no gear is listed. */
 	String boostNote;
-	/** Suggested 28-slot inventory; null until the bank and best gear are known. Set with {@link #withInventory}. */
-	@With
+	/** Suggested 28-slot inventory; null until the bank and best gear are known. Set with {@link #withSuggestedInventory}. */
+	@With(lombok.AccessLevel.PRIVATE)
 	InventoryPlan inventory;
 
 	public static PrepModel noTask()
 	{
 		return new PrepModel(true, NO_TASK, null, null, Collections.emptyList(), Collections.emptyList(), true,
 			Collections.emptyList(), Style.MELEE, Collections.emptyList(), null, false, null, 0, 0, null, null, Collections.emptyList(), false, Collections.emptySet(), new int[0], null, null, null);
+	}
+
+	/**
+	 * This model with the suggested inventory shown, and its owned items added to "Show setup in bank" (the bank
+	 * tab after the bring items, and the highlight overlay). Missing items are left out: there is nothing to find.
+	 */
+	public PrepModel withSuggestedInventory(InventoryPlan plan)
+	{
+		List<Integer> owned = new ArrayList<>();
+		for (InventoryPlan.Line l : plan.getLines())
+		{
+			if (l.isHave() && l.getItemId() > 0)
+			{
+				owned.add(l.getItemId());
+			}
+		}
+		Set<Integer> highlight = new LinkedHashSet<>(highlightIds);
+		highlight.addAll(owned);
+		return withInventory(plan)
+			.withSetupLayout(SetupLayout.append(setupLayout, owned))
+			.withHighlightIds(Collections.unmodifiableSet(highlight));
 	}
 
 	public String getSetupButtonText()
