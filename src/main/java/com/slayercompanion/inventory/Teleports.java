@@ -68,11 +68,24 @@ public final class Teleports
 
 	private static Optional<int[]> dungeonToSurface(WorldPointDto p)
 	{
-		if (p == null || p.getY() < DUNGEON_OFFSET || p.getY() - DUNGEON_OFFSET >= SURFACE_MAX_Y)
+		return p == null ? Optional.empty() : surfaceOf(p.getX(), p.getY());
+	}
+
+	/**
+	 * Any tile as its surface equivalent: surface tiles as they are, dungeon tiles moved down by
+	 * {@link #DUNGEON_OFFSET}; empty for tiles in neither band (instances, other planes of the map).
+	 */
+	static Optional<int[]> surfaceOf(int x, int y)
+	{
+		if (y < SURFACE_MAX_Y)
 		{
-			return Optional.empty();
+			return Optional.of(new int[]{x, y});
 		}
-		return Optional.of(new int[]{p.getX(), p.getY() - DUNGEON_OFFSET});
+		if (y >= DUNGEON_OFFSET && y - DUNGEON_OFFSET < SURFACE_MAX_Y)
+		{
+			return Optional.of(new int[]{x, y - DUNGEON_OFFSET});
+		}
+		return Optional.empty();
 	}
 
 	/**
@@ -98,11 +111,13 @@ public final class Teleports
 		Choice best = null;
 		for (Teleport t : all)
 		{
-			if (!t.usable(magic, questDone, owned))
+			// Teleports into a dungeon (wiki coordinates) compare by the surface tile above them, like the spots do.
+			Optional<int[]> land = surfaceOf(t.getX(), t.getY());
+			if (!land.isPresent() || !t.usable(magic, questDone, owned))
 			{
 				continue;
 			}
-			int d = tiles(t.getX(), t.getY(), tx, ty);
+			int d = tiles(land.get()[0], land.get()[1], tx, ty);
 			if (d > MAX_DISTANCE || (best != null && d >= best.getDistance()))
 			{
 				continue;

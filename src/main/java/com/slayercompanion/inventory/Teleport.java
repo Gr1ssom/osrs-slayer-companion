@@ -10,7 +10,9 @@ import lombok.Data;
 
 /**
  * One teleport destination from teleports.json: a standard spellbook spell (with its runes, and the tablet that
- * casts it) or a piece of teleport jewellery (any charge of it). Coordinates are the landing tile on the surface.
+ * casts it) or a piece of teleport jewellery (any charge of it). Coordinates, levels, runes and quests are taken from
+ * the OSRS Wiki pages' edit source (TeleportLocationLine / Map templates); a landing inside a dungeon keeps its
+ * dungeon coordinates and is compared through {@link Teleports#surfaceOf}.
  */
 @Data
 public class Teleport
