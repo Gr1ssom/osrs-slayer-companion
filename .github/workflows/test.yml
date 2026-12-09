@@ -1,0 +1,31 @@
+# Runs the unit tests on every push and pull request, so a change shows green or red before anyone installs it.
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # RuneLite plugins build for Java 11 (build.gradle sets release 11).
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 11
+          cache: gradle
+
+      - name: Run tests
+        run: ./gradlew test --no-daemon
+
+      # On failure, keep the HTML report so the failing assertion can be read from the run page.
+      - name: Upload test report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-report
+          path: build/reports/tests/test
