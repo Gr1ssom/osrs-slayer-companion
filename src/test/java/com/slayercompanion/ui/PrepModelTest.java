@@ -187,6 +187,37 @@ public class PrepModelTest
 	}
 
 	@Test
+	public void bankSeenButGearNotReadySaysSoInsteadOfShowingNothing()
+	{
+		// Right after a style switch the search runs in the background; a blank section looks broken.
+		OwnedItems owned = new OwnedItems();
+		owned.updateBank(Collections.singletonMap(Samples.WHIP, 1), NOW);
+		PrepModel m = PrepModel.build(Samples.task(Samples.fireGiants(), 142, 142), Samples.fireGiant(), true,
+			owned, Style.RANGED, Optional.empty(), Optional.empty(), false, NOW);
+		assertTrue(m.getSlots().isEmpty());
+		assertEquals(PrepModel.FINDING_GEAR, m.getGearMessage());
+		assertFalse(m.isGearWarning());
+	}
+
+	@Test
+	public void suggestedInventoryJoinsTheBankSetupOnlyForOwnedItems()
+	{
+		OwnedItems owned = new OwnedItems();
+		owned.updateBank(Collections.singletonMap(Samples.WHIP, 1), NOW);
+		PrepModel base = PrepModel.build(Samples.task(Samples.fireGiants(), 142, 142), Samples.fireGiant(), true,
+			owned, Style.MELEE, Optional.of(Samples.meleeLoadout()), Optional.empty(), true, NOW);
+		com.slayercompanion.inventory.InventoryPlan plan = new com.slayercompanion.inventory.InventoryPlan(java.util.List.of(
+			new com.slayercompanion.inventory.InventoryPlan.Line("Games necklace", 3853, 1, true, ""),
+			new com.slayercompanion.inventory.InventoryPlan.Line("Super combat potion", 12695, 1, false, "")));
+		PrepModel m = base.withSuggestedInventory(plan);
+		assertTrue(m.getHighlightIds().contains(3853));
+		assertFalse("not owned, nothing to find in the bank", m.getHighlightIds().contains(12695));
+		assertTrue(java.util.Arrays.stream(m.getSetupLayout()).anyMatch(id -> id == 3853));
+		assertFalse(java.util.Arrays.stream(m.getSetupLayout()).anyMatch(id -> id == 12695));
+		assertEquals(plan, m.getInventory());
+	}
+
+	@Test
 	public void setupButtonTogglesLabel()
 	{
 		PrepModel off = PrepModel.build(Samples.task(Samples.fireGiants(), 142, 142), Samples.fireGiant(), true,

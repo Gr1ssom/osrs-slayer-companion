@@ -1,6 +1,7 @@
 package com.slayercompanion.ui;
 
 import com.slayercompanion.gear.Style;
+import com.slayercompanion.inventory.InventoryPlan;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
@@ -130,6 +131,17 @@ class PrepTab extends Ui.Column
 		}
 		addRow(gear);
 
+		if (m.getInventory() != null)
+		{
+			Ui.Column inv = Ui.section("Suggested inventory");
+			inv.addRow(Ui.label(m.getInventory().getSlotsText(), Ui.small(), Ui.FAINT));
+			for (InventoryPlan.Line line : m.getInventory().getLines())
+			{
+				inv.addRow(inventoryRow(line));
+			}
+			addRow(inv);
+		}
+
 		addRow(Ui.note(m.getFooter()));
 	}
 
@@ -209,6 +221,25 @@ class PrepTab extends Ui.Column
 		int nameWidth = Ui.INNER_WIDTH - ItemIcon.ROW.width - 14 - status.getPreferredSize().width - 4;
 		row.add(Ui.wrapped(Format.capitalize(line.getName()), ROW_FONT, Ui.TEXT, nameWidth), BorderLayout.CENTER);
 		row.add(status, BorderLayout.EAST);
+		return row;
+	}
+
+	/** Item icon (dimmed when not owned), what to take, slots on the right, and the reason in faint text below. */
+	private JPanel inventoryRow(InventoryPlan.Line line)
+	{
+		JPanel row = new JPanel(new BorderLayout(7, 0));
+		row.setOpaque(false);
+		row.setBorder(BorderFactory.createEmptyBorder(2, 0, 2, 0));
+		row.add(centred(ItemIcon.item(icons, line.getItemId(), ItemIcon.ROW).setDimmed(!line.isHave())),
+			BorderLayout.WEST);
+		JLabel slots = Ui.label(line.getSlots() == 1 ? "1 slot" : line.getSlots() + " slots", Ui.small(),
+			line.isHave() ? Ui.FAINT : Ui.BAD);
+		int textWidth = Ui.INNER_WIDTH - ItemIcon.ROW.width - 14 - slots.getPreferredSize().width - 4;
+		Ui.Column text = new Ui.Column(0);
+		text.addRow(Ui.wrapped(line.getLabel(), ROW_FONT, line.isHave() ? Ui.TEXT : Ui.BAD, textWidth));
+		text.addRow(Ui.wrapped(line.getReason(), Ui.small(), Ui.FAINT, textWidth));
+		row.add(text, BorderLayout.CENTER);
+		row.add(slots, BorderLayout.EAST);
 		return row;
 	}
 

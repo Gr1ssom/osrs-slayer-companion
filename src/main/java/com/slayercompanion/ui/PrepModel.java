@@ -30,6 +30,8 @@ import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.function.ToIntFunction;
 import lombok.Value;
+import lombok.With;
+import com.slayercompanion.inventory.InventoryPlan;
 
 /** What the Prep tab shows, built from domain objects on the client thread. */
 @Value
@@ -37,6 +39,8 @@ public class PrepModel
 {
 	static final String NO_TASK = "No slayer task";
 	static final String OPEN_BANK = "Open your bank to load gear";
+	/** The bank has been read but the background gear search for this monster and style hasn't finished yet. */
+	static final String FINDING_GEAR = "Working out your best gear…";
 	static final String UNTRADEABLE = "Untradeable";
 	static final String NO_REQUIREMENTS = "No requirements";
 	static final String FOOD = "Food";
@@ -138,17 +142,43 @@ public class PrepModel
 	List<Need> upgradeNeeds;
 	/** "Show setup in bank" is on (bank tab, or the highlight overlay when Bank Tags is unavailable). */
 	boolean highlighting;
+	@With(lombok.AccessLevel.PRIVATE)
 	Set<Integer> highlightIds;
 	/** {@link SetupLayout} of the recommended gear and bring items, for the bank tab. */
+	@With(lombok.AccessLevel.PRIVATE)
 	int[] setupLayout;
 	String footer;
 	/** "Assumes Piety and a super combat" under the gear list; null when no gear is listed. */
 	String boostNote;
+	/** Suggested 28-slot inventory; null until the bank and best gear are known. Set with {@link #withSuggestedInventory}. */
+	@With(lombok.AccessLevel.PRIVATE)
+	InventoryPlan inventory;
 
 	public static PrepModel noTask()
 	{
 		return new PrepModel(true, NO_TASK, null, null, Collections.emptyList(), Collections.emptyList(), true,
-			Collections.emptyList(), Style.MELEE, Collections.emptyList(), null, false, null, 0, 0, null, null, Collections.emptyList(), false, Collections.emptySet(), new int[0], null, null);
+			Collections.emptyList(), Style.MELEE, Collections.emptyList(), null, false, null, 0, 0, null, null, Collections.emptyList(), false, Collections.emptySet(), new int[0], null, null, null);
+	}
+
+	/**
+	 * This model with the suggested inventory shown, and its owned items added to "Show setup in bank" (the bank
+	 * tab after the bring items, and the highlight overlay). Missing items are left out: there is nothing to find.
+	 */
+	public PrepModel withSuggestedInventory(InventoryPlan plan)
+	{
+		List<Integer> owned = new ArrayList<>();
+		for (InventoryPlan.Line l : plan.getLines())
+		{
+			if (l.isHave() && l.getItemId() > 0)
+			{
+				owned.add(l.getItemId());
+			}
+		}
+		Set<Integer> highlight = new LinkedHashSet<>(highlightIds);
+		highlight.addAll(owned);
+		return withInventory(plan)
+			.withSetupLayout(SetupLayout.append(setupLayout, owned))
+			.withHighlightIds(Collections.unmodifiableSet(highlight));
 	}
 
 	public String getSetupButtonText()
@@ -240,7 +270,7 @@ public class PrepModel
 		Map<String, Integer> slotIds = new HashMap<>();
 
 		List<Slot> slots = new ArrayList<>();
-		String gearMessage = owned.bankSeen() ? null : OPEN_BANK;
+		String gearMessage = !owned.bankSeen() ? OPEN_BANK : monster != null && !best.isPresent() ? FINDING_GEAR : null;
 		boolean gearWarning = false;
 		if (best.isPresent() && monster != null && WeaponEffects.isImmune(best.get(), monster))
 		{
@@ -285,7 +315,7 @@ public class PrepModel
 			upgrade.isPresent() && facts != null && facts.getPrice() <= 0 ? upgrade.get().getItem().getSource() : null,
 			upgrade.isPresent() && facts != null ? needs(upgrade.get().getItem(), facts) : Collections.emptyList(),
 			highlighting, Collections.unmodifiableSet(highlight), SetupLayout.build(slotIds, bringIds), footer,
-			slots.isEmpty() ? null : boostNote);
+			slots.isEmpty() ? null : boostNote, null);
 	}
 
 	static String cost(long price)
@@ -338,7 +368,7 @@ public class PrepModel
 	 * for dragons that breathe it. Task data adds to the derived list rather than replacing it; a task entry named
 	 * "Dragonfire protection" is expanded to the shared {@link Dragonfire#ALL} list. Each name is listed once.
 	 */
-	static List<ItemNeed> supplies(SlayerTask task, Monster monster, boolean hasSafespot)
+	public static List<ItemNeed> supplies(SlayerTask task, Monster monster, boolean hasSafespot)
 	{
 		List<ItemNeed> all = new ArrayList<>(Supplies.derive(monster, hasSafespot));
 		all.addAll(task.getRecommendedSupplies());

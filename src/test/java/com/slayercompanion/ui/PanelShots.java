@@ -136,6 +136,33 @@ public final class PanelShots
 		components(new File(dir, "components.png"));
 		overlayShot(new File(dir, "overlay.png"), onTask, onTaskZygomites);
 
+		// Suggested inventory: fire giants in the Waterfall Dungeon, account with 60 Magic and a games necklace.
+		OwnedItems invBank = new OwnedItems();
+		java.util.Map<Integer, Integer> invItems = new java.util.HashMap<>();
+		invItems.put(Samples.SHARK, 214);
+		invItems.put(net.runelite.api.gameval.ItemID.NECKLACE_OF_MINIGAMES_8, 2);
+		invItems.put(net.runelite.api.gameval.ItemID._4DOSEPRAYERRESTORE, 40);
+		invItems.put(net.runelite.api.gameval.ItemID._4DOSE2COMBAT, 5);
+		invBank.updateBank(invItems, now.minus(Duration.ofMinutes(12)));
+		com.slayercompanion.data.Location waterfall = new com.slayercompanion.data.Location();
+		waterfall.setName("Waterfall Dungeon");
+		com.slayercompanion.data.WorldPointDto entrance = new com.slayercompanion.data.WorldPointDto();
+		entrance.setX(2511);
+		entrance.setY(3464);
+		waterfall.setEntrance(entrance);
+		com.slayercompanion.inventory.InventoryPlan plan = com.slayercompanion.inventory.InventoryPlanner.plan(
+			com.slayercompanion.inventory.InventoryPlanner.Request.builder()
+				.location(waterfall).monster(Samples.fireGiant()).loadout(Samples.meleeLoadout())
+				.stats(new com.slayercompanion.gear.CombatStats(75, 75, 70, 70, 60, 75, 52, 70, true, true, false, false,
+					false, false))
+				.questDone(q -> true).owned(invBank)
+				.teleports(com.slayercompanion.inventory.Teleports.load(new com.google.gson.Gson()))
+				.supplies(PrepModel.supplies(task.getTask(), Samples.fireGiant(), false))
+				.killsLeft(87).killsPerHour(140).build());
+		panel.update(PrepModel.build(task, Samples.fireGiant(), true, invBank, Style.MELEE,
+			Optional.of(Samples.meleeLoadout()), Optional.empty(), false, now).withSuggestedInventory(plan), where, onTask);
+		shoot(panel, SlayerCompanionPanel.Tab.PREP, new File(dir, "prep-inventory.png"));
+
 		PrepModel shown = PrepModel.build(task, Samples.fireGiant(), true, owned, Style.MELEE,
 			Optional.of(Samples.meleeLoadout()), Optional.of(upgrade), true, now);
 		panel.update(shown, where, onTask);

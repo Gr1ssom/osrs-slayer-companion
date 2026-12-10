@@ -31,6 +31,13 @@ public class GearOptimizer
 	/** Wiki: Magic Dart needs 50 Magic and 55 Slayer, and a staff from {@link WeaponEffects#canCastMagicDart}. */
 	private static final int MAGIC_DART_MAGIC = 50;
 	private static final int MAGIC_DART_SLAYER = 55;
+	/**
+	 * Name tags of variants a player can't get or keep in the normal game: Gauntlet gear (basic / attuned / perfected)
+	 * vanishes on leaving, Deadman variants exist only on Deadman worlds, and historical versions were replaced.
+	 */
+	private static final Set<String> UNOBTAINABLE_TAGS = Set.of("basic", "attuned", "perfected", "deadman",
+		"deadman mode", "historical");
+	private static final java.util.regex.Pattern TAG = java.util.regex.Pattern.compile("\\(([^)]*)\\)");
 
 	@Value
 	@AllArgsConstructor
@@ -72,23 +79,33 @@ public class GearOptimizer
 		seeds.add(Collections.emptyMap());
 		seeds.addAll(SetBonuses.ownedKits(style, pool));
 		// Shield vs two-hander interact, so search each family separately; keep the best over every start.
+		// With a dragonfire shield to wear, the one-handed family keeps it on and the two-handed family can't.
 		Loadout best = null;
 		double bestDps = -1;
-		for (Map<String, Equipment> seed : seeds)
+		Loadout shielded = null;
+		double shieldedDps = -1;
+		for (Map<String, Equipment> kit : seeds)
 		{
-			if (fireShield != null)
+			for (boolean twoHanded : new boolean[]{false, true})
 			{
-				seed = new java.util.HashMap<>(seed);
-				seed.put("shield", fireShield);
-			}
-			for (boolean twoHanded : fireShield != null ? new boolean[]{false} : new boolean[]{false, true})
-			{
-				Loadout l = search(stats, style, m, onTask, pool, twoHanded, seed, fireShield != null);
+				boolean lockShield = fireShield != null && !twoHanded;
+				Map<String, Equipment> seed = kit;
+				if (lockShield)
+				{
+					seed = new java.util.HashMap<>(kit);
+					seed.put("shield", fireShield);
+				}
+				Loadout l = search(stats, style, m, onTask, pool, twoHanded, seed, lockShield);
 				if (l == null)
 				{
 					continue;
 				}
 				double d = tune(stats, l, m, onTask);
+				if (lockShield && l.getBySlot().get("weapon") != null && (shielded == null || d > shieldedDps + 1e-9))
+				{
+					shielded = l;
+					shieldedDps = d;
+				}
 				if (best == null || d > bestDps + 1e-9)
 				{
 					best = l;
@@ -96,7 +113,9 @@ public class GearOptimizer
 				}
 			}
 		}
-		return Optional.of(best);
+		// Dragonfire protection beats damage, but only when a weapon fits beside the shield: every bow is
+		// two-handed, so a bow-only ranger would otherwise be told to bring no weapon at all.
+		return Optional.of(shielded != null ? shielded : best);
 	}
 
 	/** First owned shield in {@link Dragonfire#SHIELDS} order (ward, dragonfire shield, wyvern, anti-dragon); null if none. */
@@ -199,7 +218,8 @@ public class GearOptimizer
 			&& Dragonfire.SHIELDS.contains(curShield.getItemId());
 		for (Equipment e : catalogue)
 		{
-			if (e.getSlot() == null || owned.count(e.getItemId()) > 0 || !meetsSkills(stats, e) || !meetsQuests(questsDone, e))
+			if (e.getSlot() == null || owned.count(e.getItemId()) > 0 || !meetsSkills(stats, e) || !meetsQuests(questsDone, e)
+				|| !obtainable(e))
 			{
 				continue;
 			}
@@ -248,6 +268,24 @@ public class GearOptimizer
 		// Both sides use the same assumed prayer and potion, so this is the gain the item gives a boosted player.
 		double gain = baseDps <= 0 ? 100.0 : (bestDps - baseDps) / baseDps * 100.0;
 		return Optional.of(new Upgrade(bestItem, gain));
+	}
+
+	/** False for variants no normal-game player can work towards ({@link #UNOBTAINABLE_TAGS}). */
+	static boolean obtainable(Equipment e)
+	{
+		if (e.getName() == null)
+		{
+			return true;
+		}
+		java.util.regex.Matcher m = TAG.matcher(e.getName());
+		while (m.find())
+		{
+			if (UNOBTAINABLE_TAGS.contains(m.group(1).trim().toLowerCase(Locale.ROOT)))
+			{
+				return false;
+			}
+		}
+		return true;
 	}
 
 	// ---- helpers ----

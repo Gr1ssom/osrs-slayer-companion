@@ -92,6 +92,43 @@ public final class SetupLayout
 		return layout;
 	}
 
+	/**
+	 * The layout with extra items after everything already placed: after the bring items, or on the bring row when
+	 * there are none yet. Items already in the layout are skipped.
+	 *
+	 * @param layout from {@link #build}
+	 * @param extra  item ids to add, in order
+	 */
+	public static int[] append(int[] layout, List<Integer> extra)
+	{
+		List<Integer> out = new ArrayList<>();
+		Set<Integer> placed = new HashSet<>();
+		for (int id : layout)
+		{
+			out.add(id);
+			if (id != EMPTY)
+			{
+				placed.add(id);
+			}
+		}
+		int bringRow = pos(DOLL_ROWS + 1, 0);
+		int next = placed.isEmpty() ? 0 : Math.max(out.size(), bringRow);
+		for (Integer id : extra)
+		{
+			if (id == null || id < 0 || !placed.add(id))
+			{
+				continue;
+			}
+			set(out, next++, id);
+		}
+		int[] result = new int[out.size()];
+		for (int i = 0; i < result.length; i++)
+		{
+			result[i] = out.get(i);
+		}
+		return result;
+	}
+
 	private static void set(List<Integer> out, int pos, int id)
 	{
 		while (out.size() <= pos)

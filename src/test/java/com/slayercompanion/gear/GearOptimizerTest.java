@@ -535,6 +535,52 @@ public class GearOptimizerTest
 	}
 
 	@Test
+	public void dragonTaskWithOnlyABowStillRecommendsTheBow()
+	{
+		// Every bow is two-handed, so forcing the anti-dragon shield used to leave Ranged with no weapon at all.
+		Equipment bow = item(1, "Magic shortbow", "weapon", "Bow", 4, true, "ranged", 60);
+		Equipment arrows = item(3, "Rune arrow (Unpoisoned)", "ammo", "", 0, false, "ranged_str", 49);
+		GearOptimizer g = new GearOptimizer(List.of(bow, arrows));
+		Monster dragon = blackDragon();
+		Loadout l = g.best(stats(99), Style.RANGED, dragon, false, owned(List.of(bow, arrows), ANTI_DRAGON_SHIELD)).get();
+		assertEquals("Magic shortbow", l.getBySlot().get("weapon").getName());
+		assertEquals("Rune arrow (Unpoisoned)", l.getBySlot().get("ammo").getName());
+		assertFalse("a bow can't be worn with a shield", l.getBySlot().containsKey("shield"));
+	}
+
+	@Test
+	public void dragonTaskPrefersAOneHandedWeaponThatKeepsTheShield()
+	{
+		// A crossbow fits with the anti-dragon shield, so protection wins over the bow's extra damage.
+		Equipment bow = item(1, "Magic shortbow", "weapon", "Bow", 4, true, "ranged", 60);
+		Equipment xbow = item(2, "Rune crossbow", "weapon", "Crossbow", 6, false, "ranged", 90);
+		Equipment arrows = item(3, "Rune arrow (Unpoisoned)", "ammo", "", 0, false, "ranged_str", 49);
+		Equipment bolts = item(4, "Runite bolts", "ammo", "", 0, false, "ranged_str", 115);
+		GearOptimizer g = new GearOptimizer(List.of(bow, xbow, arrows, bolts));
+		Loadout l = g.best(stats(99), Style.RANGED, blackDragon(), false,
+			owned(List.of(bow, xbow, arrows, bolts), ANTI_DRAGON_SHIELD)).get();
+		assertEquals("Rune crossbow", l.getBySlot().get("weapon").getName());
+		assertEquals("Anti-dragon shield", l.getBySlot().get("shield").getName());
+	}
+
+	@Test
+	public void upgradeNeverSuggestsGearYouCantKeep()
+	{
+		// Gauntlet-only and Deadman variants are stronger on paper but can't be used in the normal game.
+		Equipment gauntlet = eq(9001, "Corrupted halberd (perfected)", "weapon", 4, "slash", 200, "str", 200, null);
+		Equipment deadman = eq(9002, "Voidwaker (Deadman)", "weapon", 4, "slash", 180, "str", 180, null);
+		Equipment real = eq(9003, "Blade of saeldor (c)", "weapon", 4, "slash", 120, "str", 110, null);
+		GearOptimizer g = new GearOptimizer(List.of(SCIM, gauntlet, deadman, real));
+		Loadout cur = g.best(stats(99), Style.MELEE, giant(), false, owned(SCIM)).get();
+		Optional<GearOptimizer.Upgrade> u = g.biggestUpgrade(stats(99), new HashSet<>(), cur, giant(), false, owned(SCIM));
+		assertEquals("Blade of saeldor (c)", u.get().getItem().getName());
+
+		assertFalse(GearOptimizer.obtainable(gauntlet));
+		assertFalse(GearOptimizer.obtainable(eq(9004, "Crystal bow (historical) (Full)", "weapon", 4, "slash", 1, "str", 1, null)));
+		assertTrue("ordinary variant tags are kept", GearOptimizer.obtainable(eq(9005, "Abyssal tentacle (or)", "weapon", 4, "slash", 1, "str", 1, null)));
+	}
+
+	@Test
 	public void superAntifireLeavesTheShieldSlotFree()
 	{
 		GearOptimizer g = new GearOptimizer(List.of(WHIP, DEFENDER));
